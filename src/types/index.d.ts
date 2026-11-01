@@ -14,8 +14,8 @@ export type ApiResponse<T> = {
 export type Pagination = {
   limit: number;
   page: number;
-  total: 2;
-  totalPage: 1;
+  total: number;
+  totalPage: number;
 };
 
 export interface User {

@@ -1,11 +1,12 @@
 import type { ApiResponse, Book, EditProfileParams } from "@/types";
 import { api } from "../axiosInstance";
 
-type BookFilters = {
+export type BookFilters = {
   category?: string[];
   author?: string[];
-  page?: string;
-  limit?: string;
+  isAvailable?: boolean;
+  page?: number;
+  limit?: number;
 };
 
 type BorrowRecordFilter = {
@@ -26,7 +27,7 @@ export async function getBooks(
     if (Array.isArray(value)) {
       value.forEach((v) => params.append(key, v));
     } else if (value) {
-      params.append(key, value);
+      params.append(key, value.toString());
     }
   });
 
@@ -36,7 +37,6 @@ export async function getBooks(
 
 export async function getBookById(bookId: number | string) {
   const res = await api.get(`/books/${bookId}`);
-  console.log(res);
   return res.data;
 }
 
