@@ -13,6 +13,11 @@ const BookListByCategoryContainer = ({
   title: string;
 }) => {
   const { data: books } = useGetBooksByCategoryIdSuspense(categoryId, 1, 6);
+
+  if (!books.data || books.data.length === 0) {
+    return null;
+  }
+
   return <BookList title={title} books={books.data} />;
 };
 

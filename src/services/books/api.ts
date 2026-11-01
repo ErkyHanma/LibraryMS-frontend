@@ -1,4 +1,4 @@
-import type { EditProfileParams } from "@/types";
+import type { ApiResponse, Book, EditProfileParams } from "@/types";
 import { api } from "../axiosInstance";
 
 type BookFilters = {
@@ -15,7 +15,10 @@ type BorrowRecordFilter = {
   limit?: string;
 };
 
-export async function getBooks(searchTerm = "", filters: BookFilters = {}) {
+export async function getBooks(
+  searchTerm = "",
+  filters: BookFilters = {},
+): Promise<ApiResponse<Book[]>> {
   const params = new URLSearchParams();
   if (searchTerm) params.append("search", searchTerm);
 
@@ -33,6 +36,7 @@ export async function getBooks(searchTerm = "", filters: BookFilters = {}) {
 
 export async function getBookById(bookId: number | string) {
   const res = await api.get(`/books/${bookId}`);
+  console.log(res);
   return res.data;
 }
 
@@ -48,7 +52,7 @@ export async function getBooksByCategoryId(
   categoryId: number,
   page?: number,
   limit?: number,
-) {
+): Promise<ApiResponse<Book[]>> {
   const params = new URLSearchParams();
   if (page) params.append("page", page.toString());
   if (limit) params.append("limit", limit.toString());

@@ -6,6 +6,11 @@ export type UserStatus = "PENDING" | "APPROVED" | "BLOCKED";
 
 export type AccountRequestStatus = "PENDING" | "APPROVED" | "REJECTED";
 
+export type ApiResponse<T> = {
+  data: T;
+  meta?: Pagination;
+};
+
 export type Pagination = {
   limit: number;
   page: number;
@@ -79,6 +84,7 @@ export interface Book {
   totalCopies: number;
   availableCopies: number;
   createdAt: string | null;
+  updatedAt?: string | null;
 }
 
 export interface CreateBookParams {

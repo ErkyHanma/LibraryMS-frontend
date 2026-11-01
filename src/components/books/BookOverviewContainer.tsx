@@ -1,16 +1,10 @@
-import { useGetBookByIdSuspense } from "@/services/books/queries";
+import { useGetBooksSuspense } from "@/services/books/queries";
 import BookOverview from "./BookOverview";
 
-type Props = {
-  bookId: number;
-};
+const BookOverviewContainer = () => {
+  const { data } = useGetBooksSuspense("", { order: "desc", limit: 1 });
+  const book = data.data[0];
 
-// Suspense container component:
-// - Fetches the book data using useSuspenseQuery
-// - Delegates rendering to the BookOverview presentational component
-
-const BookOverviewContainer = ({ bookId }: Props) => {
-  const { data: book } = useGetBookByIdSuspense(bookId);
   return <BookOverview book={book} isHome={true} />;
 };
 
