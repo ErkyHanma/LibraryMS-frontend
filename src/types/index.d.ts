@@ -1,10 +1,20 @@
 import type { ReactNode } from "react";
 
+// Enums
+
 export type UserRole = "USER" | "ADMIN";
 
 export type UserStatus = "PENDING" | "APPROVED" | "BLOCKED";
 
 export type AccountRequestStatus = "PENDING" | "APPROVED" | "REJECTED";
+
+export type BorrowingRequestStatus =
+  | "Pending"
+  | "Approved"
+  | "Rejected"
+  | "Cancelled"
+  | "Expired"
+  | "Fulfilled";
 
 export type ApiResponse<T> = {
   data: T;
@@ -137,4 +147,73 @@ export type NavLink = {
 
 export type SidebarNavLink = NavLink & {
   image: ReactNode;
+};
+
+// BorrowingRequest
+
+export type BorrowingRequest = {
+  borrowingRequestId: number;
+  userId: string;
+  bookId: number;
+  status: BorrowingRequestStatus;
+  requestedAt: string;
+  reviewedByUserId: string | null;
+  reviewedAt: string | null;
+  pickupExpiresAt: string | null;
+  rejectionReason: string | null;
+  cancelledAt: string | null;
+  createdAt: string;
+  updatedAt: string | null;
+};
+
+export type BorrowingRequestDto = {
+  borrowingRequestId: number;
+  bookId: number;
+  book: Book | null;
+  user: User | null;
+  status: BorrowingRequestStatus;
+  requestedAt: string;
+  reviewedBy: User | null;
+  reviewedAt: string | null;
+  pickupExpiresAt: string | null;
+  rejectionReason: string | null;
+  cancelledAt: string | null;
+  createdAt: string;
+  updatedAt: string | null;
+  pickupPass: PickupPassDto | null;
+};
+
+export type CreateBorrowingRequestDto = {
+  bookId: number;
+};
+
+export type RejectBorrowingRequestDto = {
+  rejectionReason?: string | null;
+};
+
+export type CheckoutPickupPassDto = {
+  token: string;
+};
+
+// PickupPass
+
+/**
+ * tokenHash and encryptedToken are server-only and intentionally omitted.
+ */
+export type PickupPass = {
+  pickupPassId: number;
+  borrowingRequestId: number;
+  createdAt: string;
+  usedAt: string | null;
+  revokedAt: string | null;
+};
+
+export type PickupPassDto = {
+  pickupPassId: number;
+  borrowingRequestId: number;
+  token: string | null;
+  createdAt: string;
+  usedAt: string | null;
+  revokedAt: string | null;
+  expiresAt: string | null;
 };

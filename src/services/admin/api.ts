@@ -1,7 +1,9 @@
 import type {
   AccountRequest,
   AccountRequestStatus,
+  ApiResponse,
   Book,
+  BorrowingRequestDto,
   CategoryParams,
   CreateBookParams,
   EditBookParams,
@@ -248,5 +250,31 @@ export async function ChangeAccountRequestStatus(
 
 export async function returnBorrowedBook(borrowedBookId: number) {
   const res = await api.patch(`/borrowRecords/${borrowedBookId}/return`);
+  return res.data;
+}
+
+// Borrowing Request
+
+export async function getBorrowingRequests(
+  searchTerm = "",
+  filters: FilterWithStatus = {},
+): Promise<ApiResponse<BorrowingRequestDto[]>> {
+  const params = new URLSearchParams();
+  if (searchTerm) params.set("search", searchTerm);
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (Array.isArray(value)) {
+      value.forEach((v) => params.append(key, v));
+    } else if (value) {
+      params.append(key, value);
+    }
+  });
+
+  const queryString = params.toString();
+  const url = queryString
+    ? `/borrowingRequests?${queryString}`
+    : `/borrowingRequests`;
+
+  const res = await api.get(url);
   return res.data;
 }

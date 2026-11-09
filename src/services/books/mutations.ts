@@ -1,33 +1,8 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import {
-  invalidateBooksQueries,
-  invalidateBorrowedBooksQueries,
-  invalidateUserQueries,
-} from "../admin/queryInvalidation";
-import { BorrowBookAction, EditProfile } from "./api";
+import { invalidateUserQueries } from "../admin/queryInvalidation";
+import { createBorrowingRequest, EditProfile } from "./api";
 import type { EditProfileParams } from "@/types";
-
-export const useBorrowBookAction = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async ({
-      bookId,
-      userId,
-    }: {
-      bookId: number;
-      userId: string;
-    }) => {
-      return await BorrowBookAction(bookId, userId);
-    },
-    onSuccess: () => {
-      invalidateUserQueries(queryClient);
-      invalidateBorrowedBooksQueries(queryClient);
-      invalidateBooksQueries(queryClient);
-    },
-  });
-};
 
 export const useEditProfile = () => {
   const queryClient = useQueryClient();
@@ -47,3 +22,6 @@ export const useEditProfile = () => {
     },
   });
 };
+
+export const useCreateBorrowingRequest = () =>
+  useMutation({ mutationFn: createBorrowingRequest });

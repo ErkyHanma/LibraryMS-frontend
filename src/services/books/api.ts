@@ -1,4 +1,10 @@
-import type { ApiResponse, Book, EditProfileParams } from "@/types";
+import type {
+  ApiResponse,
+  Book,
+  BorrowingRequestDto,
+  CreateBorrowingRequestDto,
+  EditProfileParams,
+} from "@/types";
 import { api } from "../axiosInstance";
 
 export type BookFilters = {
@@ -91,8 +97,10 @@ export async function getBorrowedBookByUserId(
   return res.data;
 }
 
-export async function BorrowBookAction(BookId: number, userId: string) {
-  const res = await api.post("/borrowRecords", { bookId: BookId, userId });
+export async function createBorrowingRequest({
+  bookId,
+}: CreateBorrowingRequestDto): Promise<BorrowingRequestDto> {
+  const res = await api.post("/borrowingRequests", { bookId });
   return res.data;
 }
 
