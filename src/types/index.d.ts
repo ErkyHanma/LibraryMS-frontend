@@ -16,9 +16,9 @@ export type BorrowingRequestStatus =
   | "Expired"
   | "Fulfilled";
 
-export type ApiResponse<T> = {
-  data: T;
-  meta?: Pagination;
+export type PaginatedResult<T> = {
+  data: T[];
+  meta: Pagination;
 };
 
 export type Pagination = {

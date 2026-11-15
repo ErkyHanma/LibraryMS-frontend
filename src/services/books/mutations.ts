@@ -1,6 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { invalidateUserQueries } from "../admin/queryInvalidation";
+import {
+  invalidateBorrowingRequestQueries,
+  invalidateUserQueries,
+} from "../admin/queryInvalidation";
 import { createBorrowingRequest, EditProfile } from "./api";
 import type { EditProfileParams } from "@/types";
 
@@ -23,5 +26,13 @@ export const useEditProfile = () => {
   });
 };
 
-export const useCreateBorrowingRequest = () =>
-  useMutation({ mutationFn: createBorrowingRequest });
+export const useCreateBorrowingRequest = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: createBorrowingRequest,
+    onSuccess: () => {
+      invalidateBorrowingRequestQueries(queryClient);
+    },
+  });
+};

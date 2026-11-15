@@ -1,5 +1,5 @@
 import type {
-  ApiResponse,
+  PaginatedResult,
   Book,
   BorrowingRequestDto,
   CreateBorrowingRequestDto,
@@ -22,10 +22,17 @@ type BorrowRecordFilter = {
   limit?: string;
 };
 
+export type BorrowingRequestFilter = {
+  status?: string;
+  order?: string;
+  page?: number;
+  limit?: number;
+};
+
 export async function getBooks(
   searchTerm = "",
   filters: BookFilters = {},
-): Promise<ApiResponse<Book[]>> {
+): Promise<PaginatedResult<Book>> {
   const params = new URLSearchParams();
   if (searchTerm) params.append("search", searchTerm);
 
@@ -58,7 +65,7 @@ export async function getBooksByCategoryId(
   categoryId: number,
   page?: number,
   limit?: number,
-): Promise<ApiResponse<Book[]>> {
+): Promise<PaginatedResult<Book>> {
   const params = new URLSearchParams();
   if (page) params.append("page", page.toString());
   if (limit) params.append("limit", limit.toString());
@@ -94,6 +101,23 @@ export async function getBorrowedBookByUserId(
     : `/borrowRecords/user/${userId}`;
 
   const res = await api.get(url);
+  return res.data;
+}
+
+// Borrowing Requests
+
+export async function getMyBorrowingRequests(
+  searchTerm = "",
+  filters: BorrowingRequestFilter = {},
+): Promise<PaginatedResult<BorrowingRequestDto>> {
+  const params = new URLSearchParams();
+  if (searchTerm) params.append("search", searchTerm);
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value) params.append(key, value.toString());
+  });
+
+  const res = await api.get("/borrowingRequests/my", { params });
   return res.data;
 }
 

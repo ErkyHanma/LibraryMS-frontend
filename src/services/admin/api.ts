@@ -1,7 +1,7 @@
 import type {
   AccountRequest,
   AccountRequestStatus,
-  ApiResponse,
+  PaginatedResult,
   Book,
   BorrowingRequestDto,
   CategoryParams,
@@ -258,7 +258,7 @@ export async function returnBorrowedBook(borrowedBookId: number) {
 export async function getBorrowingRequests(
   searchTerm = "",
   filters: FilterWithStatus = {},
-): Promise<ApiResponse<BorrowingRequestDto[]>> {
+): Promise<PaginatedResult<BorrowingRequestDto>> {
   const params = new URLSearchParams();
   if (searchTerm) params.set("search", searchTerm);
 

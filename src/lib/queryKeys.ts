@@ -6,6 +6,7 @@ export const QUERY_KEYS = {
   GET_BOOKS_BY_CATEGORYID: "get-books-by-categoryid",
   GET_USER_PROFILE: "get-user-profile",
   GET_RECORDS_BOOK_BY_USERID: "get-borrowed-records-by-userid",
+  GET_MY_BORROWING_REQUESTS: "get-my-borrowing-requests",
 
   // ADMIN KEYS
   GET_DASHBOARD: "get-dashboard",

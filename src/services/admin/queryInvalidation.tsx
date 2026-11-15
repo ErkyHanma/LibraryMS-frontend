@@ -59,6 +59,14 @@ export function invalidateBorrowedBooksQueries(queryClient: QueryClient) {
   });
 }
 
+export function invalidateBorrowingRequestQueries(queryClient: QueryClient) {
+  queryClient.invalidateQueries({
+    queryKey: [QUERY_KEYS.GET_MY_BORROWING_REQUESTS],
+    exact: false,
+    refetchType: "active",
+  });
+}
+
 export function invalidateUserQueries(queryClient: QueryClient) {
   queryClient.invalidateQueries({
     queryKey: [QUERY_KEYS.GET_USERS],
