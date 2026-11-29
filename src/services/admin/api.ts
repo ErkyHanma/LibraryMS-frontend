@@ -4,9 +4,13 @@ import type {
   PaginatedResult,
   Book,
   BorrowingRequestDto,
+  BorrowingRequestStatus,
   CategoryParams,
+  CheckoutPickupPassDto,
   CreateBookParams,
   EditBookParams,
+  PickupPassDto,
+  RejectBorrowingRequestDto,
   UserStatus,
 } from "@/types";
 import { api } from "../axiosInstance";
@@ -19,6 +23,13 @@ type PaginationFilter = {
 
 type FilterWithStatus = PaginationFilter & {
   status?: string;
+};
+
+export type BorrowingRequestFilter = {
+  status?: BorrowingRequestStatus;
+  order?: string;
+  page?: number;
+  limit?: number;
 };
 
 export async function getDashboard() {
@@ -257,17 +268,13 @@ export async function returnBorrowedBook(borrowedBookId: number) {
 
 export async function getBorrowingRequests(
   searchTerm = "",
-  filters: FilterWithStatus = {},
+  filters: BorrowingRequestFilter = {},
 ): Promise<PaginatedResult<BorrowingRequestDto>> {
   const params = new URLSearchParams();
   if (searchTerm) params.set("search", searchTerm);
 
   Object.entries(filters).forEach(([key, value]) => {
-    if (Array.isArray(value)) {
-      value.forEach((v) => params.append(key, v));
-    } else if (value) {
-      params.append(key, value);
-    }
+    if (value) params.append(key, value.toString());
   });
 
   const queryString = params.toString();
@@ -277,4 +284,46 @@ export async function getBorrowingRequests(
 
   const res = await api.get(url);
   return res.data;
+}
+
+export async function getBorrowingRequestById(
+  borrowingRequestId: number,
+): Promise<BorrowingRequestDto> {
+  const res = await api.get(`/borrowingRequests/${borrowingRequestId}`);
+  return res.data;
+}
+
+export async function approveBorrowingRequest(
+  borrowingRequestId: number,
+): Promise<BorrowingRequestDto> {
+  const res = await api.patch(
+    `/borrowingRequests/${borrowingRequestId}/approve`,
+  );
+  return res.data;
+}
+
+export async function rejectBorrowingRequest(
+  borrowingRequestId: number,
+  dto: RejectBorrowingRequestDto,
+): Promise<BorrowingRequestDto> {
+  const res = await api.patch(
+    `/borrowingRequests/${borrowingRequestId}/reject`,
+    dto,
+  );
+  return res.data;
+}
+
+export async function getBorrowingRequestPickupPass(
+  borrowingRequestId: number,
+): Promise<PickupPassDto> {
+  const res = await api.get(
+    `/borrowingRequests/${borrowingRequestId}/pickup-pass`,
+  );
+  return res.data;
+}
+
+export async function checkoutBorrowingRequest(
+  dto: CheckoutPickupPassDto,
+): Promise<void> {
+  await api.post("/borrowingRequests/checkout", dto);
 }

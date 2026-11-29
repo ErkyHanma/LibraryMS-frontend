@@ -65,6 +65,18 @@ export function invalidateBorrowingRequestQueries(queryClient: QueryClient) {
     exact: false,
     refetchType: "active",
   });
+
+  queryClient.invalidateQueries({
+    queryKey: [QUERY_KEYS.GET_BORROWING_REQUESTS],
+    exact: false,
+    refetchType: "active",
+  });
+
+  queryClient.invalidateQueries({
+    queryKey: [QUERY_KEYS.GET_BORROWING_REQUEST_BY_ID],
+    exact: false,
+    refetchType: "active",
+  });
 }
 
 export function invalidateUserQueries(queryClient: QueryClient) {

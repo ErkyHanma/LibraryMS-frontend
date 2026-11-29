@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import {
   getAccountRequest,
   getBorrowedBooks,
+  getBorrowingRequestById,
+  getBorrowingRequests,
   getDashboard,
   getBooks,
   getUsers,
@@ -11,6 +13,7 @@ import {
   getAccountRequestById,
   getCategoriesWithPagination,
 } from "./api";
+import type { BorrowingRequestFilter } from "./api";
 import { QUERY_KEYS } from "@/lib/queryKeys";
 
 export function useGetDashboard(enabled = true) {
@@ -154,6 +157,41 @@ export function useGetAccountRequestById(
   return useQuery({
     queryKey: [QUERY_KEYS.GET_ACCOUNT_REQUEST_BY_ID, accountRequestId],
     queryFn: async () => getAccountRequestById(accountRequestId),
+    enabled: enabled && isAuthenticated,
+    staleTime: Infinity,
+    gcTime: 5 * 60 * 1000,
+    retry: 1,
+    refetchOnMount: true,
+  });
+}
+
+export function useGetBorrowingRequests(
+  searchTerm = "",
+  filters: BorrowingRequestFilter = {},
+  enabled = true,
+) {
+  const { isAuthenticated } = useAuth();
+
+  return useQuery({
+    queryKey: [QUERY_KEYS.GET_BORROWING_REQUESTS, searchTerm, filters],
+    queryFn: async () => getBorrowingRequests(searchTerm, filters),
+    enabled: enabled && isAuthenticated,
+    staleTime: Infinity,
+    gcTime: 5 * 60 * 1000,
+    retry: 1,
+    refetchOnMount: true,
+  });
+}
+
+export function useGetBorrowingRequestById(
+  borrowingRequestId: number,
+  enabled = true,
+) {
+  const { isAuthenticated } = useAuth();
+
+  return useQuery({
+    queryKey: [QUERY_KEYS.GET_BORROWING_REQUEST_BY_ID, borrowingRequestId],
+    queryFn: async () => getBorrowingRequestById(borrowingRequestId),
     enabled: enabled && isAuthenticated,
     staleTime: Infinity,
     gcTime: 5 * 60 * 1000,

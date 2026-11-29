@@ -15,6 +15,8 @@ export const QUERY_KEYS = {
   GET_ACCOUNT_REQUESTS: "get-account-requests",
   GET_ACCOUNT_REQUEST_BY_ID: "get-account-request-by-id",
   GET_BORROWED_BOOKS: "get-borrowed-books",
+  GET_BORROWING_REQUESTS: "get-borrowing-requests",
+  GET_BORROWING_REQUEST_BY_ID: "get-borrowing-request-by-id",
   GET_USERS: "get-users",
   GET_CATEGORIES: "get-categories",
   GET_CATEGORIES_WITH_PAGINATION: "get-categories-with-pagination",

@@ -8,10 +8,14 @@ import type {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   ChangeAccountRequestStatus,
+  approveBorrowingRequest,
   changeUserRole,
   changeUserStatus,
+  checkoutBorrowingRequest,
   createBook,
   deleteBook,
+  getBorrowingRequestPickupPass,
+  rejectBorrowingRequest,
   returnBorrowedBook,
   editBook,
   deleteCategory,
@@ -22,6 +26,7 @@ import {
   invalidateAccountRequestQueries,
   invalidateBooksQueries,
   invalidateBorrowedBooksQueries,
+  invalidateBorrowingRequestQueries,
   invalidateCategoriesQueries,
   invalidateUserQueries,
 } from "./queryInvalidation";
@@ -192,6 +197,65 @@ export const useReturnBorrowedBookAction = () => {
       invalidateUserQueries(queryClient);
       invalidateBooksQueries(queryClient);
       invalidateBorrowedBooksQueries(queryClient);
+    },
+  });
+};
+
+export const useApproveBorrowingRequest = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (borrowingRequestId: number) => {
+      return await approveBorrowingRequest(borrowingRequestId);
+    },
+    onSuccess: () => {
+      invalidateBorrowingRequestQueries(queryClient);
+      invalidateBorrowedBooksQueries(queryClient);
+    },
+  });
+};
+
+export const useRejectBorrowingRequest = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({
+      borrowingRequestId,
+      rejectionReason,
+    }: {
+      borrowingRequestId: number;
+      rejectionReason?: string;
+    }) => {
+      return await rejectBorrowingRequest(borrowingRequestId, {
+        rejectionReason,
+      });
+    },
+    onSuccess: () => {
+      invalidateBorrowingRequestQueries(queryClient);
+      invalidateBorrowedBooksQueries(queryClient);
+    },
+  });
+};
+
+export const useLoadBorrowingRequestPickupPass = () => {
+  return useMutation({
+    mutationFn: async (borrowingRequestId: number) => {
+      return await getBorrowingRequestPickupPass(borrowingRequestId);
+    },
+  });
+};
+
+export const useCheckoutBorrowingRequest = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (token: string) => {
+      return await checkoutBorrowingRequest({ token });
+    },
+    onSuccess: () => {
+      invalidateBorrowingRequestQueries(queryClient);
+      invalidateBorrowedBooksQueries(queryClient);
+      invalidateBooksQueries(queryClient);
     },
   });
 };
