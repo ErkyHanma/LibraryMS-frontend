@@ -15,6 +15,7 @@ import {
 import type {
   AccountRequest,
   Book,
+  BorrowingRequestDto,
   BorrowRecord,
   Category,
   TableUser,
@@ -23,16 +24,34 @@ import { FileX } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface DataTableProps<
-  TData extends Book | BorrowRecord | TableUser | AccountRequest | Category,
+  TData extends
+    | Book
+    | BorrowRecord
+    | BorrowingRequestDto
+    | TableUser
+    | AccountRequest
+    | Category,
   TValue,
 > {
   columns: ColumnDef<TData, TValue>[];
   table: TableType<TData>;
-  type: "Books" | "Users" | "BorrowedBooks" | "AccountRequests" | "Categories";
+  type:
+    | "Books"
+    | "Users"
+    | "BorrowedBooks"
+    | "BorrowingRequests"
+    | "AccountRequests"
+    | "Categories";
 }
 
 export function DataTable<
-  TData extends Book | BorrowRecord | TableUser | AccountRequest | Category,
+  TData extends
+    | Book
+    | BorrowRecord
+    | BorrowingRequestDto
+    | TableUser
+    | AccountRequest
+    | Category,
   TValue,
 >({ columns, table, type }: DataTableProps<TData, TValue>) {
   return (
@@ -128,7 +147,9 @@ export function DataTable<
                         ? "Try creating your first book"
                         : type === "Users"
                           ? "No users match your criteria"
-                          : "No records found"}
+                          : type === "BorrowingRequests"
+                            ? "No borrowing requests match your criteria"
+                            : "No records found"}
                     </p>
                   </div>
                 </div>

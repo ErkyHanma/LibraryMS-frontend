@@ -3,6 +3,7 @@
 import type {
   AccountRequest,
   Book,
+  BorrowingRequestDto,
   BorrowRecord,
   Category,
   TableUser,
@@ -15,10 +16,12 @@ import BookActionsCell from "./BookActionCell";
 import {
   ACCOUNT_REQUEST_STATUS_STYLES,
   BORROWED_BOOK_STATUS_STYLES,
+  BORROWING_REQUEST_STATUS_STYLES,
 } from "@/constants";
 import UserActionCell from "./UserActionCell";
 import AccountRequestActionCell from "./AccountRequestActionCell";
 import BorrowedBooksActionCell from "./BorrowedBooksActionCell";
+import BorrowingRequestActionCell from "./BorrowingRequestActionCell";
 import CategoryActionCell from "./CategoryActionCell";
 import RoleCell from "./RoleCell";
 
@@ -193,7 +196,7 @@ export const borrowedBooksColumns: ColumnDef<BorrowRecord>[] = [
       return (
         <div className="flex items-center gap-2">
           <img
-            className="h-auto w-10 min-h-12 rounded-xs object-cover"
+            className="h-auto min-h-12 w-10 rounded-xs object-cover"
             src={coverUrl}
             alt={`${title} cover`}
           />
@@ -280,6 +283,82 @@ export const borrowedBooksColumns: ColumnDef<BorrowRecord>[] = [
 
       return <BorrowedBooksActionCell borrowedBookId={id} status={status} />;
     },
+  },
+];
+
+export const borrowingRequestsColumns: ColumnDef<BorrowingRequestDto>[] = [
+  {
+    header: "Book",
+    cell: ({ row }) => {
+      const book = row.original.book;
+
+      return (
+        <h5 className={book ? "truncate font-semibold" : "text-gray-400"}>
+          {book?.title ?? "Unknown book"}
+        </h5>
+      );
+    },
+  },
+  {
+    header: "User",
+    cell: ({ row }) => {
+      const user = row.original.user;
+
+      if (!user) {
+        return <span className="text-gray-400">Unknown user</span>;
+      }
+
+      return (
+        <div className="flex flex-row items-center gap-2">
+          <UserAvatar
+            fullname={`${user.name} ${user.lastName}`}
+            profileImageUrl={user.profileImageUrl}
+          />
+          <div className="flex flex-col">
+            <h5 className="font-semibold">{`${user.name} ${user.lastName}`}</h5>
+            <p className="text-sm text-gray-400">{user.email}</p>
+          </div>
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "status",
+    header: "Status",
+    cell: ({ row }) => {
+      const style = BORROWING_REQUEST_STATUS_STYLES[row.original.status];
+
+      return (
+        <span
+          className={`${style.bg} ${style.text} rounded-2xl px-2.5 py-0.5 text-sm font-medium`}
+        >
+          {row.original.status}
+        </span>
+      );
+    },
+  },
+  {
+    accessorKey: "requestedAt",
+    header: "Request Date",
+    cell: ({ row }) => <div>{formatDate(row.getValue("requestedAt"))}</div>,
+  },
+  {
+    accessorKey: "reviewedAt",
+    header: "Review Date",
+    cell: ({ row }) => <div>{formatDate(row.getValue("reviewedAt"))}</div>,
+  },
+  {
+    accessorKey: "pickupExpiresAt",
+    header: "Pickup Deadline",
+    cell: ({ row }) => <div>{formatDate(row.getValue("pickupExpiresAt"))}</div>,
+  },
+  {
+    header: "Action",
+    cell: ({ row }) => (
+      <BorrowingRequestActionCell
+        borrowingRequestId={row.original.borrowingRequestId}
+      />
+    ),
   },
 ];
 
