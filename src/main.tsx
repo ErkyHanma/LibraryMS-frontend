@@ -15,7 +15,7 @@ const queryClient = new QueryClient({
       refetchOnWindowFocus: false,
       refetchOnReconnect: false,
       refetchOnMount: false, // Default: false, but we override to true per query
-      placeholderData: (previousData: any) => previousData,
+      placeholderData: (previousData: unknown) => previousData,
       networkMode: "online",
     },
     mutations: {

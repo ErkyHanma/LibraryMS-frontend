@@ -45,7 +45,7 @@ api.interceptors.response.use(
           `Bearer ${res.data.accessToken}`;
 
         return api(originalRequest);
-      } catch (_refreshError) {
+      } catch {
         // Refresh failed — clear tokens and redirect to login
         localStorage.removeItem("accessToken");
         localStorage.removeItem("refreshToken");
