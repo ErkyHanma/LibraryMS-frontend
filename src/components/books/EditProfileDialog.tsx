@@ -19,6 +19,7 @@ import { editUserSchema } from "@/lib/validation";
 import type z from "zod";
 import { DialogTitle } from "@radix-ui/react-dialog";
 import { useAuth } from "@/contexts/AuthContext";
+import { ApiError } from "@/services/apiError";
 
 const EditProfileDialog = ({
   user,
@@ -96,8 +97,12 @@ const EditProfileDialog = ({
         onSuccess: () => {
           toast.success("Profile updated successfully");
         },
-        onError: (error: Error) => {
-          toast.error(`Update Failed ${error.message}`);
+        onError: (error) => {
+          toast.error(
+            error instanceof ApiError
+              ? error.getUserMessage()
+              : "Could not update your profile. Please try again.",
+          );
         },
         onSettled: () => {
           setOpen(false);

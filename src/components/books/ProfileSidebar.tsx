@@ -8,7 +8,11 @@ import EditProfileDialog from "./EditProfileDialog";
 import { useAuth } from "@/contexts/AuthContext";
 
 const ProfileSidebar = ({ user }: { user: User }) => {
-  const { isDemo } = useAuth();
+  const { user: authenticatedUser, isDemo } = useAuth();
+
+  const canEdit =
+    !!authenticatedUser &&
+    (authenticatedUser.id === user.id || authenticatedUser.role === "ADMIN");
 
   const statusStyles = {
     approved: {
@@ -48,16 +52,18 @@ const ProfileSidebar = ({ user }: { user: User }) => {
               profileImageUrl={user.profileImageUrl}
               fullname={`${user.name} ${user.lastName}`}
             />
-            <EditProfileDialog user={user}>
-              <button
-                type="button"
-                disabled={isDemo}
-                className="bg-primary absolute -right-1 -bottom-1 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-white shadow-md transition-all duration-200 hover:scale-110 hover:shadow-lg active:scale-95"
-                aria-label="Edit profile picture"
-              >
-                <Edit3Icon className="h-3.5 w-3.5" />
-              </button>
-            </EditProfileDialog>
+            {canEdit && (
+              <EditProfileDialog user={user}>
+                <button
+                  type="button"
+                  disabled={isDemo}
+                  className="bg-primary absolute -right-1 -bottom-1 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-white shadow-md transition-all duration-200 hover:scale-110 hover:shadow-lg active:scale-95"
+                  aria-label="Edit profile picture"
+                >
+                  <Edit3Icon className="h-3.5 w-3.5" />
+                </button>
+              </EditProfileDialog>
+            )}
           </div>
 
           <h2 className="text-xl font-bold text-gray-900">
@@ -99,15 +105,17 @@ const ProfileSidebar = ({ user }: { user: User }) => {
             </div>
           </div>
 
-          <div className="border- mt-6 flex w-full space-y-4 border-t pt-6">
-            <div className="flex w-full items-center justify-center">
-              <EditProfileDialog user={user}>
-                <Button disabled={isDemo} className="w-full">
-                  Edit Profile
-                </Button>
-              </EditProfileDialog>
+          {canEdit && (
+            <div className="border- mt-6 flex w-full space-y-4 border-t pt-6">
+              <div className="flex w-full items-center justify-center">
+                <EditProfileDialog user={user}>
+                  <Button disabled={isDemo} className="w-full">
+                    Edit Profile
+                  </Button>
+                </EditProfileDialog>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>
