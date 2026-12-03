@@ -79,6 +79,12 @@ export function invalidateBorrowingRequestQueries(queryClient: QueryClient) {
   });
 }
 
+export function invalidateCheckoutQueries(queryClient: QueryClient) {
+  invalidateBorrowingRequestQueries(queryClient);
+  invalidateBorrowedBooksQueries(queryClient);
+  invalidateBooksQueries(queryClient);
+}
+
 export function invalidateUserQueries(queryClient: QueryClient) {
   queryClient.invalidateQueries({
     queryKey: [QUERY_KEYS.GET_USERS],

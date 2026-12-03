@@ -182,6 +182,7 @@ export const mockUser3: User = {
 export const mockBorrowedBooks: BorrowRecord[] = [
   {
     borrowRecordId: 1,
+    receiptId: "BR-20231015-0001",
     borrowDate: "Oct 15, 2023",
     dueDate: "Nov 01, 2023",
     createdAt: "Oct 15, 2023",
@@ -190,6 +191,7 @@ export const mockBorrowedBooks: BorrowRecord[] = [
   },
   {
     borrowRecordId: 2,
+    receiptId: "BR-20231020-0002",
     borrowDate: "Oct 20, 2023",
     dueDate: "Nov 05, 2023",
     createdAt: "Oct 15, 2023",
@@ -198,6 +200,7 @@ export const mockBorrowedBooks: BorrowRecord[] = [
   },
   {
     borrowRecordId: 3,
+    receiptId: "BR-20231020-0003",
     borrowDate: "Oct 20, 2023",
     dueDate: "Nov 05, 2023",
     createdAt: "Oct 15, 2023",
@@ -207,6 +210,7 @@ export const mockBorrowedBooks: BorrowRecord[] = [
   },
   {
     borrowRecordId: 4,
+    receiptId: "BR-20230810-0004",
     borrowDate: "Aug 10, 2023",
     dueDate: "Sept 15, 2023",
     returnDate: "Sept 15, 2023",

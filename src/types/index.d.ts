@@ -127,6 +127,10 @@ export type BorrowStatus = "BORROWED" | "RETURNED" | "OVERDUE" | "LATE RETURN";
 
 export type BorrowRecord = {
   borrowRecordId: number;
+  receiptId: string;
+  borrowingRequestId?: number | null;
+  processedByUserId?: string | null;
+  returnedByUserId?: string | null;
   borrowDate: string;
   dueDate: string;
   returnDate?: string;

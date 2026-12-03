@@ -13,6 +13,7 @@ import Profile from "./pages/books/Profile.tsx";
 import Users from "./pages/admin/Users.tsx";
 import Books from "./pages/admin/Books.tsx";
 import BorrowedBooks from "./pages/admin/BorrowedBooks.tsx";
+import Checkout from "./pages/admin/Checkout.tsx";
 import BorrowingRequests from "./pages/admin/BorrowingRequests.tsx";
 import BorrowingRequestDetail from "./pages/admin/BorrowingRequestDetail.tsx";
 import AccountRequest from "./pages/admin/AccountRequest.tsx";
@@ -58,6 +59,7 @@ const router = createBrowserRouter([
           { path: "admin/books/:id", Component: AdminBookDetails },
           { path: "admin/books/edit/:id", Component: EditBook },
           { path: "admin/borrowed-books", Component: BorrowedBooks },
+          { path: "admin/checkout", Component: Checkout },
           {
             path: "admin/borrowing-requests",
             Component: BorrowingRequests,

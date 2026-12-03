@@ -6,6 +6,7 @@ import {
   FileText,
   UserPlus,
   LibraryBig,
+  ScanLine,
 } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import type { SidebarNavLink } from "@/types";
@@ -40,6 +41,11 @@ const Sidebar = () => {
       image: <FileText className="h-5 w-5" />,
       route: "/admin/borrowed-books",
       label: "Borrowed Books",
+    },
+    {
+      image: <ScanLine className="h-5 w-5" />,
+      route: "/admin/checkout",
+      label: "Checkout",
     },
     {
       image: <UserPlus className="h-5 w-5" />,

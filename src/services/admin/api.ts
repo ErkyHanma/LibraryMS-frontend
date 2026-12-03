@@ -3,6 +3,7 @@ import type {
   AccountRequestStatus,
   PaginatedResult,
   Book,
+  BorrowRecord,
   BorrowingRequestDto,
   BorrowingRequestStatus,
   CategoryParams,
@@ -322,6 +323,7 @@ export async function getBorrowingRequestPickupPass(
 
 export async function checkoutBorrowingRequest(
   dto: CheckoutPickupPassDto,
-): Promise<void> {
-  await api.post("/borrowingRequests/checkout", dto);
+): Promise<BorrowRecord> {
+  const res = await api.post("/borrowingRequests/checkout", dto);
+  return res.data;
 }

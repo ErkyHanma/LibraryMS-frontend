@@ -28,6 +28,7 @@ import {
   invalidateBorrowedBooksQueries,
   invalidateBorrowingRequestQueries,
   invalidateCategoriesQueries,
+  invalidateCheckoutQueries,
   invalidateUserQueries,
 } from "./queryInvalidation";
 
@@ -250,9 +251,7 @@ export const useCheckoutBorrowingRequest = () => {
       return await checkoutBorrowingRequest({ token });
     },
     onSuccess: () => {
-      invalidateBorrowingRequestQueries(queryClient);
-      invalidateBorrowedBooksQueries(queryClient);
-      invalidateBooksQueries(queryClient);
+      invalidateCheckoutQueries(queryClient);
     },
   });
 };
