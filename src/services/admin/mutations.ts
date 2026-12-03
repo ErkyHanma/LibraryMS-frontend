@@ -164,18 +164,15 @@ export const useChangeAccountRequestStatus = () => {
     mutationFn: async ({
       accountRequestId,
       status,
-      userId,
       rejectionReason,
     }: {
       accountRequestId: number;
       status: AccountRequestStatus;
-      userId: string;
       rejectionReason?: string;
     }) => {
       return await ChangeAccountRequestStatus(
         accountRequestId,
         status,
-        userId,
         rejectionReason,
       );
     },

@@ -248,12 +248,10 @@ export async function changeUserRole(userId: string, role: string) {
 export async function ChangeAccountRequestStatus(
   accountRequestId: number,
   status: AccountRequestStatus,
-  userId: string,
   rejectionReason?: string,
 ) {
   await api.patch(`/accountRequests/${accountRequestId}/change-status`, {
     status,
-    userId,
     rejectionReason,
   });
   return { success: true };
