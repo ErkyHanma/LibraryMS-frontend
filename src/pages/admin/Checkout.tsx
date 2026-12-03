@@ -2,14 +2,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
+import { formatDate } from "@/lib/utils";
 import { checkoutBorrowingRequest } from "@/services/admin/api";
 import { invalidateCheckoutQueries } from "@/services/admin/queryInvalidation";
 import { ApiError } from "@/services/apiError";
 import type { BorrowRecord } from "@/types";
 import { useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, ScanLine } from "lucide-react";
+import { CheckCircle2, Copy, ScanLine } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
+import { toast } from "sonner";
 
 type CheckoutState =
   | { phase: "idle"; token: string }
@@ -77,6 +79,15 @@ const Checkout = () => {
     }
   };
 
+  const handleCopyReceipt = async (receiptId: string) => {
+    try {
+      await navigator.clipboard.writeText(receiptId);
+      toast.success("Receipt ID copied.");
+    } catch {
+      toast.error("Could not copy the receipt ID.");
+    }
+  };
+
   const successRecord = state.phase === "success" ? state.record : null;
   const token = state.phase === "success" ? "" : state.token;
   const isSubmitting = state.phase === "submitting";
@@ -95,12 +106,12 @@ const Checkout = () => {
       <div className="max-w-2xl">
         {successRecord ? (
           <div className="rounded-lg border border-green-200 bg-green-50 p-6 shadow-sm">
-            <div className="flex items-start gap-4">
+            <div className="flex items-start gap-4 border-b border-green-200 pb-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-800">
                 <CheckCircle2 className="h-6 w-6 text-white" />
               </div>
 
-              <div className="min-w-0 flex-1">
+              <div>
                 <h2 className="text-lg font-bold text-gray-900">
                   Book checked out
                 </h2>
@@ -108,38 +119,100 @@ const Checkout = () => {
                   The reservation is now fulfilled and the loan appears in
                   Borrowed Books.
                 </p>
+              </div>
+            </div>
 
-                <div className="mt-4">
-                  <p className="text-xs font-medium tracking-wider text-gray-500 uppercase">
-                    Receipt ID
-                  </p>
-                  <code className="mt-1 block rounded bg-white p-3 font-mono text-sm break-all text-gray-900">
-                    {successRecord.receiptId}
-                  </code>
-                </div>
+            <div className="mt-6">
+              <p className="text-xs font-medium tracking-wider text-gray-500 uppercase">
+                Receipt ID
+              </p>
+              <div className="mt-1 flex items-center gap-2">
+                <code className="min-w-0 flex-1 rounded bg-white p-3 font-mono text-sm break-all text-gray-900">
+                  {successRecord.receiptId}
+                </code>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  aria-label="Copy receipt ID"
+                  className="shrink-0"
+                  onClick={() => handleCopyReceipt(successRecord.receiptId)}
+                >
+                  <Copy className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
 
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Button
-                    onClick={() => setState({ phase: "idle", token: "" })}
-                  >
-                    Check out another
-                  </Button>
+            <div className="mt-6 flex flex-col gap-5 sm:flex-row">
+              <img
+                src={successRecord.book.coverUrl}
+                alt={successRecord.book.title}
+                className="h-40 w-28 rounded object-cover shadow-sm"
+              />
 
-                  {successRecord.borrowingRequestId && (
-                    <Button variant="outline" asChild>
-                      <Link
-                        to={`/admin/borrowing-requests/${successRecord.borrowingRequestId}`}
-                      >
-                        View request
-                      </Link>
-                    </Button>
-                  )}
+              <div className="min-w-0 flex-1">
+                <h3 className="text-xl font-bold text-gray-900">
+                  {successRecord.book.title}
+                </h3>
+                <p className="mt-1 text-sm text-gray-500">
+                  {successRecord.book.author}
+                </p>
 
-                  <Button variant="outline" asChild>
-                    <Link to="/admin/borrowed-books">Borrowed books</Link>
-                  </Button>
+                <div className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+                  <div>
+                    <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                      Borrower
+                    </p>
+                    <p className="mt-1 text-gray-900">
+                      {successRecord.user.name} {successRecord.user.lastName}
+                    </p>
+                    <p className="font-mono text-gray-500">
+                      {successRecord.user.universityId}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                      Borrowed
+                    </p>
+                    <p className="mt-1 text-gray-900">
+                      {formatDate(successRecord.borrowDate)}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                      Due
+                    </p>
+                    <p className="mt-1 text-gray-900">
+                      {formatDate(successRecord.dueDate)}
+                    </p>
+                  </div>
                 </div>
               </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3 border-t border-green-200 pt-4">
+              <Button
+                type="button"
+                onClick={() => setState({ phase: "idle", token: "" })}
+              >
+                Check out another
+              </Button>
+
+              {successRecord.borrowingRequestId && (
+                <Button variant="outline" asChild>
+                  <Link
+                    to={`/admin/borrowing-requests/${successRecord.borrowingRequestId}`}
+                  >
+                    Request #{successRecord.borrowingRequestId}
+                  </Link>
+                </Button>
+              )}
+
+              <Button variant="outline" asChild>
+                <Link to="/admin/borrowed-books">Borrowed books</Link>
+              </Button>
             </div>
           </div>
         ) : (
