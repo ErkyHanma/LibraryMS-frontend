@@ -128,6 +128,15 @@ export async function createBorrowingRequest({
   return res.data;
 }
 
+export async function cancelBorrowingRequest(
+  borrowingRequestId: number,
+): Promise<BorrowingRequestDto> {
+  const res = await api.patch(
+    `/borrowingRequests/${borrowingRequestId}/cancel`,
+  );
+  return res.data;
+}
+
 export async function EditProfile(userId: string, params: EditProfileParams) {
   const formData = new FormData();
   formData.append("name", params.name);

@@ -140,6 +140,19 @@ export type BorrowRecord = {
   user: User;
 };
 
+export type BorrowRecordVerification = {
+  borrowRecordId: number;
+  receiptId: string;
+  universityId: string;
+  userFullName: string;
+  bookTitle: string;
+  bookAuthor: string;
+  borrowDate: string;
+  dueDate: string;
+  returnDate: string | null;
+  isOverdue: boolean;
+};
+
 export interface TableUser extends User {
   borrowedBooksCount: number;
 }

@@ -1,6 +1,10 @@
 import { formatDate } from "@/lib/utils";
+import { useCancelBorrowingRequest } from "@/services/books/mutations";
 import type { BorrowingRequestDto, BorrowingRequestStatus } from "@/types";
 import { BookOpen, Calendar, Clock, MessageSquareX } from "lucide-react";
+import { toast } from "sonner";
+import DialogWrapper from "../admin/DialogWrapper";
+import { Button } from "../ui/button";
 import {
   Dialog,
   DialogContent,
@@ -28,7 +32,26 @@ const BorrowingRequestDetailDialog = ({
   request,
   onOpenChange,
 }: BorrowingRequestDetailDialogProps) => {
+  const { mutate: cancel, isPending: isCancelling } =
+    useCancelBorrowingRequest();
+
   const hint = request ? statusHints[request.status] : "";
+  const canCancel =
+    request?.status === "Pending" || request?.status === "Approved";
+
+  const handleCancel = () => {
+    if (!request) return;
+
+    cancel(request.borrowingRequestId, {
+      onSuccess: () => {
+        toast.success("Borrowing request cancelled.");
+        onOpenChange(false);
+      },
+      onError: (error: Error) => {
+        toast.error(`Unable to cancel request: ${error.message}`);
+      },
+    });
+  };
 
   return (
     <Dialog open={Boolean(request)} onOpenChange={onOpenChange}>
@@ -98,6 +121,31 @@ const BorrowingRequestDetailDialog = ({
                 <p className="mt-2 text-red-600">
                   {request.rejectionReason || "No reason provided"}
                 </p>
+              </div>
+            )}
+
+            {canCancel && (
+              <div className="border-t pt-4">
+                <DialogWrapper
+                  type="DANGER"
+                  title="Cancel Borrowing Request"
+                  description={
+                    request.status === "Approved"
+                      ? "Cancelling this approved request releases the reserved copy and revokes its pickup pass."
+                      : "This request will be cancelled and can no longer be approved."
+                  }
+                  btnText={isCancelling ? "Cancelling..." : "Cancel request"}
+                  onConfirm={handleCancel}
+                  disabled={isCancelling}
+                >
+                  <Button
+                    variant="destructive"
+                    className="w-full"
+                    disabled={isCancelling}
+                  >
+                    Cancel request
+                  </Button>
+                </DialogWrapper>
               </div>
             )}
           </>

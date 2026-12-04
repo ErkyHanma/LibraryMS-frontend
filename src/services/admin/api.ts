@@ -4,6 +4,7 @@ import type {
   PaginatedResult,
   Book,
   BorrowRecord,
+  BorrowRecordVerification,
   BorrowingRequestDto,
   BorrowingRequestStatus,
   CategoryParams,
@@ -260,6 +261,15 @@ export async function ChangeAccountRequestStatus(
 
 export async function returnBorrowedBook(borrowedBookId: number) {
   const res = await api.patch(`/borrowRecords/${borrowedBookId}/return`);
+  return res.data;
+}
+
+export async function getBorrowRecordByReceiptId(
+  receiptId: string,
+): Promise<BorrowRecordVerification> {
+  const res = await api.get(
+    `/borrowRecords/receipt/${encodeURIComponent(receiptId)}`,
+  );
   return res.data;
 }
 
