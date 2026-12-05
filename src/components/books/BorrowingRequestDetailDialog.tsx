@@ -1,10 +1,24 @@
 import { formatDate } from "@/lib/utils";
+import { useLoadBorrowingRequestPickupPass } from "@/services/admin/mutations";
 import { useCancelBorrowingRequest } from "@/services/books/mutations";
-import type { BorrowingRequestDto, BorrowingRequestStatus } from "@/types";
-import { BookOpen, Calendar, Clock, MessageSquareX } from "lucide-react";
+import type {
+  BorrowingRequestDto,
+  BorrowingRequestStatus,
+  PickupPassDto,
+} from "@/types";
+import {
+  BookOpen,
+  Calendar,
+  Clock,
+  Copy,
+  MessageSquareX,
+  Ticket,
+} from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 import DialogWrapper from "../admin/DialogWrapper";
 import { Button } from "../ui/button";
+import { Spinner } from "../ui/spinner";
 import {
   Dialog,
   DialogContent,
@@ -34,10 +48,22 @@ const BorrowingRequestDetailDialog = ({
 }: BorrowingRequestDetailDialogProps) => {
   const { mutate: cancel, isPending: isCancelling } =
     useCancelBorrowingRequest();
+  const { mutate: loadPickupPass, isPending: isLoadingPickupPass } =
+    useLoadBorrowingRequestPickupPass();
+  const [pickupPass, setPickupPass] = useState<PickupPassDto | null>(null);
 
   const hint = request ? statusHints[request.status] : "";
   const canCancel =
     request?.status === "Pending" || request?.status === "Approved";
+  const activePass =
+    pickupPass?.borrowingRequestId === request?.borrowingRequestId
+      ? pickupPass
+      : null;
+
+  const handleOpenChange = (open: boolean) => {
+    if (!open) setPickupPass(null);
+    onOpenChange(open);
+  };
 
   const handleCancel = () => {
     if (!request) return;
@@ -45,7 +71,7 @@ const BorrowingRequestDetailDialog = ({
     cancel(request.borrowingRequestId, {
       onSuccess: () => {
         toast.success("Borrowing request cancelled.");
-        onOpenChange(false);
+        handleOpenChange(false);
       },
       onError: (error: Error) => {
         toast.error(`Unable to cancel request: ${error.message}`);
@@ -53,8 +79,30 @@ const BorrowingRequestDetailDialog = ({
     });
   };
 
+  const handleLoadPickupPass = () => {
+    if (!request) return;
+
+    loadPickupPass(request.borrowingRequestId, {
+      onSuccess: (pass) => setPickupPass(pass),
+      onError: (error: Error) => {
+        toast.error(`Unable to load pickup pass: ${error.message}`);
+      },
+    });
+  };
+
+  const handleCopyToken = async (token: string | null) => {
+    if (!token) return;
+
+    try {
+      await navigator.clipboard.writeText(token);
+      toast.success("Pickup pass token copied.");
+    } catch {
+      toast.error("Could not copy the pickup pass token.");
+    }
+  };
+
   return (
-    <Dialog open={Boolean(request)} onOpenChange={onOpenChange}>
+    <Dialog open={Boolean(request)} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
         {request && (
           <>
@@ -111,6 +159,66 @@ const BorrowingRequestDetailDialog = ({
                 </div>
               )}
             </div>
+
+            {request.status === "Approved" && (
+              <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm">
+                <p className="flex items-center gap-2 font-medium text-gray-700">
+                  <Ticket className="h-4 w-4" />
+                  Pickup pass
+                </p>
+
+                {activePass ? (
+                  <>
+                    <div className="mt-2 flex items-center gap-2">
+                      <code className="min-w-0 flex-1 rounded bg-white p-3 font-mono text-xs break-all text-gray-900">
+                        {activePass.token ?? "Unavailable"}
+                      </code>
+                      {activePass.token && (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon"
+                          aria-label="Copy pickup pass token"
+                          className="shrink-0"
+                          onClick={() => handleCopyToken(activePass.token)}
+                        >
+                          <Copy className="h-4 w-4" />
+                        </Button>
+                      )}
+                    </div>
+
+                    <p className="mt-3 text-gray-600">
+                      Expires: {formatDate(activePass.expiresAt)}
+                    </p>
+                    <p className="mt-2 text-gray-600">
+                      Show this at the desk to collect the book.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="mt-1 text-gray-600">
+                      Load your pickup pass when you are ready to collect the
+                      book.
+                    </p>
+                    <Button
+                      type="button"
+                      className="mt-3 w-full"
+                      disabled={isLoadingPickupPass}
+                      onClick={handleLoadPickupPass}
+                    >
+                      {isLoadingPickupPass ? (
+                        <>
+                          <Spinner className="size-4" />
+                          Loading...
+                        </>
+                      ) : (
+                        "Show pickup pass"
+                      )}
+                    </Button>
+                  </>
+                )}
+              </div>
+            )}
 
             {request.status === "Rejected" && (
               <div className="rounded-lg bg-red-50 p-3 text-sm">
