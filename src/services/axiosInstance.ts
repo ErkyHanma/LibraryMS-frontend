@@ -1,5 +1,10 @@
 import axios from "axios";
 import { ApiError } from "./apiError";
+import {
+  clearStoredSession,
+  getAccessToken,
+  refreshSession,
+} from "./auth/session";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -10,7 +15,7 @@ export const api = axios.create({
 
 // Request interceptor — attach access token to every request
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("accessToken");
+  const token = getAccessToken();
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
@@ -22,8 +27,6 @@ api.interceptors.response.use(
     const status = error.response?.status;
     const originalRequest = error.config;
 
-    console.log(error.response);
-
     // If 401 and not already retried, attempt refresh
     if (
       status === 401 &&
@@ -33,22 +36,14 @@ api.interceptors.response.use(
       originalRequest._retry = true;
 
       try {
-        const refreshToken = localStorage.getItem("refreshToken");
+        const accessToken = await refreshSession();
 
-        const res = await axios.post(`${API_URL}/auth/refresh-token`, {
-          refreshToken,
-        });
-
-        localStorage.setItem("accessToken", res.data.accessToken);
-        localStorage.setItem("refreshToken", res.data.refreshToken);
-        originalRequest.headers["Authorization"] =
-          `Bearer ${res.data.accessToken}`;
+        originalRequest.headers["Authorization"] = `Bearer ${accessToken}`;
 
         return api(originalRequest);
       } catch {
         // Refresh failed — clear tokens and redirect to login
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("refreshToken");
+        clearStoredSession();
         window.location.href = "/auth/login";
         return Promise.reject(
           new ApiError("Session expired, please log in again", 401),

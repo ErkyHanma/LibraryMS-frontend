@@ -1,8 +1,14 @@
 import { AuthContext } from "@/contexts/AuthContext";
 import { ApiError } from "@/services/apiError";
+import {
+  clearStoredSession,
+  getAccessToken,
+  getRefreshToken,
+  refreshSession,
+  storeSession,
+} from "@/services/auth/session";
 import { api } from "@/services/axiosInstance";
 import type { AuthUser } from "@/types";
-import axios from "axios";
 import { useState, useEffect, type ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -20,6 +26,22 @@ export type LoginResponse = {
   refreshToken: string;
 };
 
+const fetchCurrentUser = async (): Promise<AuthUser | null> => {
+  try {
+    const res = await api.get("/auth/me");
+    return res.data;
+  } catch (error) {
+    console.error("Failed to get user:", error);
+
+    // A 401 means the access token expired; the interceptor refreshes it.
+    if (error instanceof ApiError && error.status !== 401) {
+      toast.error(error.getUserMessage());
+    }
+
+    return null;
+  }
+};
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [token, setToken] = useState<string | null>(null);
@@ -27,72 +49,39 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [isDemo, setIsDemo] = useState(false);
 
-  const API_URL = import.meta.env.VITE_BACKEND_URL;
-
-  const fetchCurrentUser = async (): Promise<AuthUser | null> => {
-    try {
-      const res = await api.get("/auth/me");
-      return res.data;
-    } catch (error) {
-      console.error("Failed to get user:", error);
-      localStorage.removeItem("accessToken");
-
-      // Only show toast for non-401 errors (401 means token just expired)
-      if (error instanceof ApiError && error.status !== 401) {
-        toast.error(error.getUserMessage());
-      }
-
-      setIsDemo(false);
-      return null;
-    }
-  };
-
   useEffect(() => {
     const initAuth = async () => {
-      const storedToken = localStorage.getItem("accessToken");
-      const storedRefreshToken = localStorage.getItem("refreshToken");
+      const clearSession = () => {
+        clearStoredSession();
+        setUser(null);
+        setToken(null);
+        setIsDemo(false);
+      };
 
-      if (storedToken) {
+      try {
+        if (!getAccessToken() && !getRefreshToken()) return;
+
+        if (!getAccessToken()) {
+          await refreshSession();
+        }
+
         const userData = await fetchCurrentUser();
-        if (userData) {
-          if (userData?.role.toUpperCase() === "DEMO") {
-            setIsDemo(true);
-          }
-          setToken(storedToken);
-          setUser(userData);
+
+        if (!userData) {
+          clearSession();
+          window.location.href = "/auth/login";
+          return;
         }
-      } else if (storedRefreshToken) {
-        // No access token but refresh token exists — try to get a new access token
-        try {
-          const res = await axios.post(`${API_URL}/auth/refresh-token`, {
-            refreshToken: storedRefreshToken,
-          });
 
-          const refreshedUser = res.data.user;
-
-          localStorage.setItem("accessToken", res.data.accessToken);
-          localStorage.setItem("refreshToken", res.data.refreshToken);
-          setToken(res.data.accessToken);
-          setUser(refreshedUser); // only if refresh endpoint returns the user
-
-          const role = refreshedUser?.role.toUpperCase();
-
-          if (role === "DEMO") {
-            setIsDemo(true);
-            window.location.href = "/admin";
-          } else if (role === "ADMIN") {
-            window.location.href = "/admin";
-          } else {
-            window.location.href = "/home";
-          }
-        } catch {
-          // Refresh token is invalid/expired — clear everything
-          localStorage.removeItem("accessToken");
-          localStorage.removeItem("refreshToken");
-        }
+        setToken(getAccessToken());
+        setUser(userData);
+        setIsDemo(userData.role.toUpperCase() === "DEMO");
+      } catch {
+        clearSession();
+        window.location.href = "/auth/login";
+      } finally {
+        setIsLoading(false);
       }
-
-      setIsLoading(false);
     };
 
     initAuth();
@@ -109,8 +98,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
       setToken(res.data.accessToken);
       setUser(res.data.user);
-      localStorage.setItem("accessToken", res.data.accessToken);
-      localStorage.setItem("refreshToken", res.data.refreshToken);
+      storeSession(res.data.accessToken, res.data.refreshToken);
 
       toast.success("Logged in successfully");
       return res.data;
@@ -137,11 +125,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       // Log but don't block logout — always clear local state
       console.error("Revoke request failed:", error);
     } finally {
+      clearStoredSession();
       setUser(null);
       setToken(null);
       setIsDemo(false);
-      localStorage.removeItem("accessToken");
-      localStorage.removeItem("refreshToken");
       toast.success("Logged out successfully");
     }
   };
