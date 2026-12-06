@@ -14,6 +14,7 @@ import type {
   PickupPassDto,
   RejectBorrowingRequestDto,
   UserStatus,
+  WalkInCheckoutDto,
 } from "@/types";
 import { api } from "../axiosInstance";
 
@@ -335,5 +336,12 @@ export async function checkoutBorrowingRequest(
   dto: CheckoutPickupPassDto,
 ): Promise<BorrowRecord> {
   const res = await api.post("/borrowingRequests/checkout", dto);
+  return res.data;
+}
+
+export async function checkoutWalkIn(
+  dto: WalkInCheckoutDto,
+): Promise<BorrowRecord> {
+  const res = await api.post("/borrowRecords", dto);
   return res.data;
 }

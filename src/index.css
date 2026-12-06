@@ -262,3 +262,27 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  [data-print-receipt],
+  [data-print-receipt] * {
+    visibility: visible;
+  }
+
+  [data-print-receipt] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 24px;
+    background: white;
+    color: black;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

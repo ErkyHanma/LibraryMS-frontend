@@ -3,7 +3,6 @@ import { formatDate } from "@/lib/utils";
 import { getBorrowRecordByReceiptId } from "@/services/admin/api";
 import { ApiError } from "@/services/apiError";
 import type { BorrowRecordVerification, BorrowStatus } from "@/types";
-import { ReceiptText } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -104,11 +103,6 @@ const ReceiptVerification = () => {
         onSubmit={handleSubmit}
         className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
       >
-        <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-          <ReceiptText className="h-5 w-5 text-gray-600" />
-          <h2 className="text-lg font-bold text-gray-900">Verify a receipt</h2>
-        </div>
-
         <Label htmlFor="receipt-id">Receipt ID</Label>
         <Input
           id="receipt-id"

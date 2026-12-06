@@ -140,6 +140,11 @@ export type BorrowRecord = {
   user: User;
 };
 
+export type WalkInCheckoutDto = {
+  userId: string;
+  bookId: number;
+};
+
 export type BorrowRecordVerification = {
   borrowRecordId: number;
   receiptId: string;

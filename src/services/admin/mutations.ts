@@ -4,6 +4,7 @@ import type {
   CreateBookParams,
   EditBookParams,
   UserStatus,
+  WalkInCheckoutDto,
 } from "@/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
@@ -12,6 +13,7 @@ import {
   changeUserRole,
   changeUserStatus,
   checkoutBorrowingRequest,
+  checkoutWalkIn,
   createBook,
   deleteBook,
   getBorrowingRequestPickupPass,
@@ -249,6 +251,19 @@ export const useCheckoutBorrowingRequest = () => {
   return useMutation({
     mutationFn: async (token: string) => {
       return await checkoutBorrowingRequest({ token });
+    },
+    onSuccess: () => {
+      invalidateCheckoutQueries(queryClient);
+    },
+  });
+};
+
+export const useCheckoutWalkIn = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (dto: WalkInCheckoutDto) => {
+      return await checkoutWalkIn(dto);
     },
     onSuccess: () => {
       invalidateCheckoutQueries(queryClient);

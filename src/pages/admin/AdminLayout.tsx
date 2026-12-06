@@ -21,7 +21,7 @@ const AdminLayout = () => {
     <div className="bg-primary/5 flex min-h-screen w-full">
       <Sidebar />
 
-      <main className="w-full md:pl-80">
+      <main className="w-full md:pl-80 h-screen">
         <div className="px-6">
           <Outlet />
         </div>

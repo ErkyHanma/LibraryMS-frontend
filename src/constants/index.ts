@@ -11,6 +11,9 @@ export const HEADER_NAV_LINKS: NavLink[] = [
   { label: "Search", route: "/search" },
 ];
 
+// Display-only preview. The server calculates the real due date from LoanPolicy.
+export const LOAN_PERIOD_DAYS = 14;
+
 export const BORROWED_BOOK_STATUS_STYLES: Record<
   BorrowStatus,
   { bg: string; text: string }

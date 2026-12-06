@@ -83,6 +83,7 @@ export function invalidateCheckoutQueries(queryClient: QueryClient) {
   invalidateBorrowingRequestQueries(queryClient);
   invalidateBorrowedBooksQueries(queryClient);
   invalidateBooksQueries(queryClient);
+  invalidateUserQueries(queryClient);
 }
 
 export function invalidateUserQueries(queryClient: QueryClient) {
