@@ -1,25 +1,10 @@
-import BookTabNavigation from "@/components/admin/BookTabNavigation";
 import SearchInput from "@/components/admin/SearchInput";
 import TableSkeleton from "@/components/admin/TableSkeleton";
 import TableWrapper from "@/components/admin/TableWrapper";
 import useDebounce from "@/hooks/useDebounce";
 import { useGetBorrowingRequests } from "@/services/admin/queries";
 import type { BorrowingRequestStatus } from "@/types";
-import { BookOpen, ClipboardList } from "lucide-react";
 import { useMemo, useState } from "react";
-
-const tabs = [
-  {
-    path: "/admin/borrowed-books",
-    label: "Borrowed Books",
-    icon: BookOpen,
-  },
-  {
-    path: "/admin/borrowing-requests",
-    label: "Borrowing Requests",
-    icon: ClipboardList,
-  },
-];
 
 const BorrowingRequests = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -82,10 +67,6 @@ const BorrowingRequests = () => {
           searchValue={searchTerm}
           handleSearch={handleSearchChange}
         />
-      </div>
-
-      <div className="mb-2">
-        <BookTabNavigation tabs={tabs} />
       </div>
 
       {isFetching || !data ? (

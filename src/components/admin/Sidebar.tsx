@@ -7,6 +7,8 @@ import {
   UserPlus,
   LibraryBig,
   ScanLine,
+  FolderOpen,
+  ClipboardList,
 } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import type { SidebarNavLink } from "@/types";
@@ -30,17 +32,27 @@ const Sidebar = () => {
     {
       image: <Users className="h-5 w-5" />,
       route: "/admin/users",
-      label: "All Users",
+      label: "Users",
     },
     {
       image: <Book className="h-5 w-5" />,
       route: "/admin/books",
-      label: "All Books",
+      label: "Books",
+    },
+    {
+      image: <FolderOpen className="h-5 w-5" />,
+      route: "/admin/categories",
+      label: "Categories",
     },
     {
       image: <FileText className="h-5 w-5" />,
       route: "/admin/borrowed-books",
       label: "Borrowed Books",
+    },
+    {
+      image: <ClipboardList className="h-5 w-5" />,
+      route: "/admin/borrowing-requests",
+      label: "Borrowing Requests",
     },
     {
       image: <ScanLine className="h-5 w-5" />,

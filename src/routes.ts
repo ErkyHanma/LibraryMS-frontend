@@ -73,7 +73,7 @@ const router = createBrowserRouter([
             path: "admin/account-requests/:id",
             Component: AccountRequestDetail,
           },
-          { path: "admin/books/categories", Component: Categories },
+          { path: "admin/categories", Component: Categories },
         ],
       },
     ],
