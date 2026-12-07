@@ -5,9 +5,9 @@ import StatsSection from "@/components/admin/dashboard/StatsSection";
 
 const Dashboard = () => {
   return (
-    <div className="min-h-screen w-full pt-20 md:pt-4">
+    <div className="flex min-h-screen w-full flex-col pt-20 lg:h-dvh lg:min-h-0 lg:overflow-clip md:pt-4 pb-4">
       {/* Header Section */}
-      <div className="">
+      <div className="shrink-0">
         <h1 className="text-3xl font-semibold text-gray-900 lg:text-2xl">
           Dashboard
         </h1>
@@ -16,21 +16,29 @@ const Dashboard = () => {
         </p>
       </div>
 
-      <div className="flex flex-col">
+      <div className="flex min-h-0 flex-1 flex-col">
         {/* Stats card section */}
-        <StatsSection />
+        <div className="shrink-0">
+          <StatsSection />
+        </div>
 
-        <div className="flex flex-col justify-between gap-6 lg:flex-row">
-          <div className="flex w-full flex-col gap-4 lg:max-w-[60%]">
+        <div className="flex min-h-0 flex-1 flex-col gap-6 lg:flex-row">
+          <div className="flex min-h-0 w-full flex-1 flex-col gap-4 lg:max-w-[60%]">
             {/* Borrowed Books section */}
-            <BorrowedBooksSection />
+            <div className="flex min-h-0 flex-[2] flex-col">
+              <BorrowedBooksSection />
+            </div>
 
             {/* Account Requests Section */}
-            <AccountRequestSection />
+            <div className="flex min-h-0 flex-[1] flex-col">
+              <AccountRequestSection />
+            </div>
           </div>
 
           {/* Recently Added Books Section */}
-          <RecentBooksSection />
+          <div className="flex min-h-0 flex-1 flex-col">
+            <RecentBooksSection />
+          </div>
         </div>
       </div>
     </div>
