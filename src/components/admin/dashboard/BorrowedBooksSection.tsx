@@ -53,7 +53,6 @@ const BorrowedBooksSection = () => {
                         <span className="flex items-center gap-1 truncate">
                           <UserAvatar
                             fullname={book.user.name + " " + book.user.lastName}
-                            profileImageUrl={book.user.profileImageUrl}
                             width={26}
                             height={26}
                             textSize={13}

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 // Enums
 
-export type UserRole = "USER" | "ADMIN";
+export type UserRole = "USER" | "LIBRARIAN" | "ADMIN" | "DEMO";
 
 export type UserStatus = "PENDING" | "APPROVED" | "BLOCKED";
 
@@ -57,6 +57,43 @@ export type AuthUser = {
   role: UserRole;
   profileImageUrl?: string;
   status: UserStatus;
+};
+
+export type CirculationMember = Pick<User, "id" | "name" | "lastName" | "universityId">;
+
+export type MemberSearchResult = User | CirculationMember;
+
+export type StaffInvitationStatus = "Pending" | "Expired" | "Accepted" | "Revoked";
+
+export type StaffInvitation = {
+  id: string;
+  name: string;
+  lastName: string;
+  email: string;
+  universityId: string;
+  createdAtUtc: string;
+  expiresAtUtc: string;
+  acceptedAtUtc: string | null;
+  revokedAtUtc: string | null;
+  status: StaffInvitationStatus;
+};
+
+export type CreateStaffInvitationParams = {
+  name: string;
+  lastName: string;
+  email: string;
+  universityId: string;
+};
+
+export type SecurityAuditEvent = {
+  id: string;
+  actorUserId: string;
+  actorName: string;
+  targetUserId: string;
+  targetName: string;
+  action: string;
+  outcome: string;
+  occurredAtUtc: string;
 };
 
 export interface AccountRequest {
@@ -137,7 +174,7 @@ export type BorrowRecord = {
   createdAt: string;
   updateAt?: string;
   book: Book;
-  user: User;
+  user: CirculationMember;
 };
 
 export type WalkInCheckoutDto = {
@@ -192,10 +229,10 @@ export type BorrowingRequestDto = {
   borrowingRequestId: number;
   bookId: number;
   book: Book | null;
-  user: User | null;
+  user: CirculationMember | null;
   status: BorrowingRequestStatus;
   requestedAt: string;
-  reviewedBy: User | null;
+  reviewedBy: CirculationMember | null;
   reviewedAt: string | null;
   pickupExpiresAt: string | null;
   rejectionReason: string | null;

@@ -21,6 +21,7 @@ import UserAvatar from "../shared/UserAvatar";
 const Sidebar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { logout, user } = useAuth();
+  const isLibrarian = user?.role.toUpperCase() === "LIBRARIAN";
 
   const { pathname } = useLocation();
   const ADMIN_SIDEBAR_NAVLINKS: SidebarNavLink[] = [
@@ -55,6 +56,11 @@ const Sidebar = () => {
       label: "Borrowing Requests",
     },
     {
+      image: <Book className="h-5 w-5" />,
+      route: "/search",
+      label: "Browse Catalog",
+    },
+    {
       image: <ScanLine className="h-5 w-5" />,
       route: "/admin/checkout",
       label: "Checkout",
@@ -65,6 +71,20 @@ const Sidebar = () => {
       label: "Account Requests",
     },
   ];
+  const librarianNavLinks = ADMIN_SIDEBAR_NAVLINKS.filter((link) =>
+    [
+      "/admin/borrowed-books",
+      "/admin/borrowing-requests",
+      "/admin/checkout",
+      "/search",
+    ].includes(link.route),
+  );
+  const navLinks = isLibrarian ? librarianNavLinks : ADMIN_SIDEBAR_NAVLINKS;
+  const adminAuditLink = {
+    image: <FileText className="h-5 w-5" />,
+    route: "/admin/audit-log",
+    label: "Security Audit",
+  };
 
   return (
     <>
@@ -96,7 +116,7 @@ const Sidebar = () => {
             </div>
 
             <nav className="mt-6 flex flex-col gap-2">
-              {ADMIN_SIDEBAR_NAVLINKS.map((link) => {
+              {[...navLinks, ...(!isLibrarian ? [adminAuditLink] : [])].map((link) => {
                 const isActive =
                   link.route === "/admin"
                     ? pathname === "/admin"

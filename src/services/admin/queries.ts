@@ -12,6 +12,8 @@ import {
   getBookById,
   getAccountRequestById,
   getCategoriesWithPagination,
+  getStaffInvitations,
+  getSecurityAuditEvents,
 } from "./api";
 import type { BorrowingRequestFilter } from "./api";
 import { QUERY_KEYS } from "@/lib/queryKeys";
@@ -197,5 +199,25 @@ export function useGetBorrowingRequestById(
     gcTime: 5 * 60 * 1000,
     retry: 1,
     refetchOnMount: true,
+  });
+}
+
+export function useGetStaffInvitations(enabled = true) {
+  const { isAuthenticated } = useAuth();
+
+  return useQuery({
+    queryKey: [QUERY_KEYS.GET_STAFF_INVITATIONS],
+    queryFn: getStaffInvitations,
+    enabled: enabled && isAuthenticated,
+  });
+}
+
+export function useGetSecurityAuditEvents(page = 1, limit = 25, enabled = true) {
+  const { isAuthenticated } = useAuth();
+
+  return useQuery({
+    queryKey: [QUERY_KEYS.GET_SECURITY_AUDIT, page, limit],
+    queryFn: () => getSecurityAuditEvents(page, limit),
+    enabled: enabled && isAuthenticated,
   });
 }

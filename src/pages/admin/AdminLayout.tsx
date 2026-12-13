@@ -1,20 +1,45 @@
 import Sidebar from "@/components/admin/Sidebar";
 import { useAuth } from "@/contexts/AuthContext";
-import { Navigate, Outlet } from "react-router";
+import { Navigate, Outlet, useLocation } from "react-router";
 
 const AdminLayout = () => {
   const { isAuthenticated, user, isLoading } = useAuth();
+  const { pathname } = useLocation();
 
   if (isLoading) {
     return null;
   }
 
-  if (user && user.role.toLowerCase() !== "ADMIN".toLowerCase()) {
-    return <Navigate to="/auth/login" replace />;
+  const role = user?.role.toUpperCase();
+  const isLibrarian = role === "LIBRARIAN";
+
+  switch (role) {
+    case "ADMIN":
+    case "LIBRARIAN":
+      break;
+    default:
+      return <Navigate to="/auth/login" replace />;
   }
 
   if (!isAuthenticated) {
     return <Navigate to="/auth/login" replace />;
+  }
+
+  if (isLibrarian && pathname === "/admin") {
+    return <Navigate to="/admin/borrowing-requests" replace />;
+  }
+
+  const librarianRoutes = [
+    "/admin/borrowing-requests",
+    "/admin/borrowed-books",
+    "/admin/checkout",
+  ];
+  const canUseLibrarianRoute = librarianRoutes.some((route) =>
+    pathname.startsWith(route),
+  );
+
+  if (isLibrarian && !canUseLibrarianRoute) {
+    return <Navigate to="/admin/borrowing-requests" replace />;
   }
 
   return (

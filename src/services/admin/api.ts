@@ -8,11 +8,14 @@ import type {
   BorrowingRequestDto,
   BorrowingRequestStatus,
   CategoryParams,
+  CreateStaffInvitationParams,
   CheckoutPickupPassDto,
   CreateBookParams,
   EditBookParams,
   PickupPassDto,
   RejectBorrowingRequestDto,
+  SecurityAuditEvent,
+  StaffInvitation,
   UserStatus,
   WalkInCheckoutDto,
 } from "@/types";
@@ -246,6 +249,35 @@ export async function changeUserStatus(userId: string, status: UserStatus) {
 export async function changeUserRole(userId: string, role: string) {
   await api.patch(`/users/${userId}/role`, { role });
   return true;
+}
+
+export async function getStaffInvitations(): Promise<StaffInvitation[]> {
+  const res = await api.get("/staffInvitations");
+  return res.data;
+}
+
+export async function createStaffInvitation(
+  invitation: CreateStaffInvitationParams,
+): Promise<StaffInvitation> {
+  const res = await api.post("/staffInvitations", invitation);
+  return res.data;
+}
+
+export async function resendStaffInvitation(invitationId: string) {
+  const res = await api.post(`/staffInvitations/${invitationId}/resend`);
+  return res.data as StaffInvitation;
+}
+
+export async function revokeStaffInvitation(invitationId: string) {
+  await api.post(`/staffInvitations/${invitationId}/revoke`);
+}
+
+export async function getSecurityAuditEvents(
+  page = 1,
+  limit = 25,
+): Promise<PaginatedResult<SecurityAuditEvent>> {
+  const res = await api.get(`/securityAudit?page=${page}&limit=${limit}`);
+  return res.data;
 }
 
 export async function ChangeAccountRequestStatus(

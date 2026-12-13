@@ -11,9 +11,13 @@ const AuthLayout = () => {
   if (isAuthenticated) {
     if (user?.role.toUpperCase() === "ADMIN") {
       return <Navigate to="/admin" replace />;
-    } else {
-      return <Navigate to="/home" replace />;
     }
+
+    if (user?.role.toUpperCase() === "LIBRARIAN") {
+      return <Navigate to="/admin/borrowing-requests" replace />;
+    }
+
+    return <Navigate to="/home" replace />;
   }
 
   return (

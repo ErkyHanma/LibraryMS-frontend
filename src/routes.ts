@@ -24,6 +24,8 @@ import ErrorBoundary from "./components/shared/ErrorBoundary.tsx";
 import AccountRequestDetail from "./pages/admin/AccountRequestDetail.tsx";
 import Categories from "./pages/admin/Categories.tsx";
 import Landing from "./pages/Landing.tsx";
+import AcceptStaffInvitation from "./pages/auth/AcceptStaffInvitation.tsx";
+import AuditLog from "./pages/admin/AuditLog.tsx";
 
 const router = createBrowserRouter([
   {
@@ -32,6 +34,11 @@ const router = createBrowserRouter([
     ErrorBoundary: ErrorBoundary,
     children: [
       { index: true, path: "/", Component: Landing },
+
+      {
+        path: "auth/accept-staff-invitation",
+        Component: AcceptStaffInvitation,
+      },
 
       {
         Component: AuthLayout,
@@ -74,6 +81,7 @@ const router = createBrowserRouter([
             Component: AccountRequestDetail,
           },
           { path: "admin/categories", Component: Categories },
+          { path: "admin/audit-log", Component: AuditLog },
         ],
       },
     ],

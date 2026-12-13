@@ -12,6 +12,7 @@ import {
 import type { BorrowRecord } from "@/types";
 import { ReceiptText, ScanLine } from "lucide-react";
 import { useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
 
 type CheckoutResult = {
   record: BorrowRecord;
@@ -19,6 +20,8 @@ type CheckoutResult = {
 };
 
 const Checkout = () => {
+  const { user } = useAuth();
+  const canVerifyReceipt = user?.role.toUpperCase() === "ADMIN";
   const [result, setResult] = useState<CheckoutResult | null>(null);
   const [isScanOpen, setIsScanOpen] = useState(false);
   const [isVerifyOpen, setIsVerifyOpen] = useState(false);
@@ -48,7 +51,7 @@ const Checkout = () => {
         <div>
           <h1 className="text-3xl font-semibold text-gray-900">Checkout</h1>
           <p className="text-sm text-gray-600">
-            Check out a walk-in loan, scan a pickup pass, or verify a receipt.
+            Check out a walk-in loan or scan a pickup pass.
           </p>
         </div>
 
@@ -58,14 +61,16 @@ const Checkout = () => {
             Scan pickup pass
           </Button>
 
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => setIsVerifyOpen(true)}
-          >
-            <ReceiptText className="h-4 w-4" />
-            Verify receipt
-          </Button>
+          {canVerifyReceipt && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setIsVerifyOpen(true)}
+            >
+              <ReceiptText className="h-4 w-4" />
+              Verify receipt
+            </Button>
+          )}
         </div>
       </div>
 
@@ -81,14 +86,16 @@ const Checkout = () => {
         onSuccess={(record) => setResult({ record, mode: "reservation" })}
       />
 
-      <Dialog open={isVerifyOpen} onOpenChange={setIsVerifyOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Verify receipt</DialogTitle>
-          </DialogHeader>
-          <ReceiptVerification />
-        </DialogContent>
-      </Dialog>
+      {canVerifyReceipt && (
+        <Dialog open={isVerifyOpen} onOpenChange={setIsVerifyOpen}>
+          <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Verify receipt</DialogTitle>
+            </DialogHeader>
+            <ReceiptVerification />
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 };

@@ -189,13 +189,12 @@ const BorrowingRequestDetail = () => {
                       height={56}
                       textSize={22}
                       fullname={`${user.name} ${user.lastName}`}
-                      profileImageUrl={user.profileImageUrl}
                     />
                     <div>
                       <p className="text-base font-semibold text-gray-900">
                         {user.name} {user.lastName}
                       </p>
-                      <p className="text-sm text-gray-500">{user.email}</p>
+                      <p className="text-sm text-gray-500">{user.universityId}</p>
                     </div>
                   </div>
 
@@ -212,15 +211,6 @@ const BorrowingRequestDetail = () => {
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3">
-                      <Shield className="mt-1 h-5 w-5 text-gray-400" />
-                      <div>
-                        <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
-                          Account Status
-                        </p>
-                        <p className="mt-1 text-gray-900">{user.status}</p>
-                      </div>
-                    </div>
                   </div>
                 </div>
               ) : (

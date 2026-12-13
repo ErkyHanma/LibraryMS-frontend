@@ -26,6 +26,10 @@ const BorrowingRequestBtnAction = ({
   const [open, setOpen] = useState(false);
   const { user, isAuthenticated, isDemo } = useAuth();
 
+  if (!user || user.role.toUpperCase() !== "USER") {
+    return null;
+  }
+
   const handleCreateBorrowingRequest = () => {
     if (!user || !isAuthenticated) return;
 

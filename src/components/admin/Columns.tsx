@@ -62,7 +62,11 @@ export const usersColumns: ColumnDef<TableUser>[] = [
     accessorKey: "role",
     header: "Role",
     cell: ({ row }) => (
-      <RoleCell userId={row.original.id} userRole={row.getValue("role")} />
+      <RoleCell
+        userId={row.original.id}
+        userRole={row.getValue("role")}
+        userStatus={row.original.status}
+      />
     ),
   },
   {
@@ -210,18 +214,16 @@ export const borrowedBooksColumns: ColumnDef<BorrowRecord>[] = [
     cell: ({ row }) => {
       const name = row.original.user.name;
       const lastName = row.original.user.lastName;
-      const email = row.original.user.email;
-      const profileImageUrl = row.original.user.profileImageUrl;
+      const universityId = row.original.user.universityId;
 
       return (
         <div className="flex flex-row items-center gap-2">
           <UserAvatar
             fullname={name + " " + lastName}
-            profileImageUrl={profileImageUrl}
           />
           <div className="flex flex-col">
             <h5 className="font-semibold">{name + " " + lastName}</h5>
-            <p className="text-sm text-gray-400">{email}</p>
+            <p className="text-sm text-gray-400">{universityId}</p>
           </div>
         </div>
       );
@@ -312,11 +314,10 @@ export const borrowingRequestsColumns: ColumnDef<BorrowingRequestDto>[] = [
         <div className="flex flex-row items-center gap-2">
           <UserAvatar
             fullname={`${user.name} ${user.lastName}`}
-            profileImageUrl={user.profileImageUrl}
           />
           <div className="flex flex-col">
             <h5 className="font-semibold">{`${user.name} ${user.lastName}`}</h5>
-            <p className="text-sm text-gray-400">{user.email}</p>
+            <p className="text-sm text-gray-400">{user.universityId}</p>
           </div>
         </div>
       );

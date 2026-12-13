@@ -26,7 +26,7 @@ import { formatDate } from "@/lib/utils";
 import { useCheckoutWalkIn } from "@/services/admin/mutations";
 import { useGetBooks, useGetUsers } from "@/services/admin/queries";
 import { ApiError } from "@/services/apiError";
-import type { Book, BorrowRecord, User } from "@/types";
+import type { Book, BorrowRecord, MemberSearchResult } from "@/types";
 import { CalendarDays, UserRound } from "lucide-react";
 import { useState } from "react";
 
@@ -58,8 +58,9 @@ function getWalkInErrorMessage(error: unknown): string {
 
 const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
   const { user } = useAuth();
+  const isLibrarian = user?.role.toUpperCase() === "LIBRARIAN";
   const [memberSearch, setMemberSearch] = useState("");
-  const [selectedMember, setSelectedMember] = useState<User | null>(null);
+  const [selectedMember, setSelectedMember] = useState<MemberSearchResult | null>(null);
   const [bookSearch, setBookSearch] = useState("");
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -81,7 +82,7 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
 
   const { mutate: checkoutWalkIn, isPending } = useCheckoutWalkIn();
 
-  const members = memberQuery.data?.data ?? [];
+  const members = (memberQuery.data?.data ?? []) as MemberSearchResult[];
   const books = bookQuery.data?.data ?? [];
 
   const today = new Date();
@@ -93,7 +94,7 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
 
   const canSubmit = Boolean(selectedMember && selectedBook) && !isPending;
 
-  const handleMemberChange = (member: User | null) => {
+  const handleMemberChange = (member: MemberSearchResult | null) => {
     setSelectedMember(member);
     setMemberSearch("");
     setError(null);
@@ -148,13 +149,13 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
           <Combobox
             items={members}
             value={selectedMember}
-            onValueChange={(value) =>
-              handleMemberChange(value as User | null)
+              onValueChange={(value) =>
+              handleMemberChange(value as MemberSearchResult | null)
             }
-            itemToStringLabel={(member: User) =>
+            itemToStringLabel={(member: MemberSearchResult) =>
               `${member.name} ${member.lastName}`
             }
-            isItemEqualToValue={(item: User, value: User) =>
+            isItemEqualToValue={(item: MemberSearchResult, value: MemberSearchResult) =>
               item.id === value.id
             }
             filter={null}
@@ -168,7 +169,11 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
           >
             <ComboboxInput
               id="walk-in-member"
-              placeholder="Search approved members by name, university ID, or email"
+              placeholder={
+                isLibrarian
+                  ? "Search approved members by name or university ID"
+                  : "Search approved members by name, university ID, or email"
+              }
               showClear={Boolean(selectedMember)}
               className="mt-2 w-full"
             />
@@ -179,14 +184,15 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
                 <ComboboxEmpty>No approved members found.</ComboboxEmpty>
               )}
               <ComboboxList>
-                {(member: User) => (
+                {(member: MemberSearchResult) => (
                   <ComboboxItem key={member.id} value={member}>
                     <div className="flex min-w-0 flex-col">
                       <span className="truncate font-medium">
                         {member.name} {member.lastName}
                       </span>
                       <span className="truncate text-xs text-gray-500">
-                        {member.universityId} · {member.email}
+                          {member.universityId}
+                          {"email" in member && member.email ? ` · ${member.email}` : ""}
                       </span>
                     </div>
                   </ComboboxItem>
@@ -201,7 +207,10 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
                 {selectedMember.name} {selectedMember.lastName}
               </p>
               <p className="text-gray-500">
-                {selectedMember.universityId} · {selectedMember.email}
+                {selectedMember.universityId}
+                {"email" in selectedMember && selectedMember.email
+                  ? ` · ${selectedMember.email}`
+                  : ""}
               </p>
             </div>
           )}

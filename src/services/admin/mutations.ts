@@ -5,8 +5,10 @@ import type {
   EditBookParams,
   UserStatus,
   WalkInCheckoutDto,
+  CreateStaffInvitationParams,
 } from "@/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/lib/queryKeys";
 import {
   ChangeAccountRequestStatus,
   approveBorrowingRequest,
@@ -23,6 +25,9 @@ import {
   deleteCategory,
   createCategory,
   editCategory,
+  createStaffInvitation,
+  resendStaffInvitation,
+  revokeStaffInvitation,
 } from "./api";
 import {
   invalidateAccountRequestQueries,
@@ -267,6 +272,44 @@ export const useCheckoutWalkIn = () => {
     },
     onSuccess: () => {
       invalidateCheckoutQueries(queryClient);
+    },
+  });
+};
+
+export const useCreateStaffInvitation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (invitation: CreateStaffInvitationParams) =>
+      createStaffInvitation(invitation),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_STAFF_INVITATIONS] });
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_SECURITY_AUDIT] });
+      invalidateUserQueries(queryClient);
+    },
+  });
+};
+
+export const useResendStaffInvitation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (invitationId: string) => resendStaffInvitation(invitationId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_STAFF_INVITATIONS] });
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_SECURITY_AUDIT] });
+    },
+  });
+};
+
+export const useRevokeStaffInvitation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (invitationId: string) => revokeStaffInvitation(invitationId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_STAFF_INVITATIONS] });
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_SECURITY_AUDIT] });
     },
   });
 };

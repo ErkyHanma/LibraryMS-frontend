@@ -20,4 +20,6 @@ export const QUERY_KEYS = {
   GET_USERS: "get-users",
   GET_CATEGORIES: "get-categories",
   GET_CATEGORIES_WITH_PAGINATION: "get-categories-with-pagination",
+  GET_STAFF_INVITATIONS: "get-staff-invitations",
+  GET_SECURITY_AUDIT: "get-security-audit",
 };
