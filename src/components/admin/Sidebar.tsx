@@ -1,90 +1,156 @@
 import {
-  LogOut,
-  LucideLayoutDashboard,
-  Users,
+  ArrowLeftRight,
   Book,
-  FileText,
-  UserPlus,
-  LibraryBig,
-  ScanLine,
-  FolderOpen,
+  BookOpen,
   ClipboardList,
+  FileText,
+  FolderOpen,
+  LayoutDashboard,
+  LibraryBig,
+  LogOut,
+  ScanLine,
+  ScrollText,
+  UserCog,
+  UserPlus,
+  Users,
 } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import type { SidebarNavLink } from "@/types";
+import type { ReactNode } from "react";
 import Logo from "../shared/Logo";
 import { useState } from "react";
 import SidebarMobile from "./SidebarMobile";
 import { useAuth } from "@/contexts/AuthContext";
 import UserAvatar from "../shared/UserAvatar";
+import { cn } from "@/lib/utils";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+type SidebarNavGroup = {
+  id: string;
+  label: string;
+  icon: ReactNode;
+  links: SidebarNavLink[];
+};
+
+const LIBRARIAN_ROUTES = [
+  "/admin/borrowed-books",
+  "/admin/borrowing-requests",
+  "/admin/checkout",
+  "/search",
+];
+
+const DASHBOARD_LINK: SidebarNavLink = {
+  image: <LayoutDashboard className="h-5 w-5" />,
+  route: "/admin",
+  label: "Dashboard",
+};
+
+const ADMIN_SIDEBAR_NAV_GROUPS: SidebarNavGroup[] = [
+  {
+    id: "catalog",
+    label: "Catalog",
+    icon: <BookOpen className="h-5 w-5" />,
+    links: [
+      {
+        image: <Book className="h-5 w-5" />,
+        route: "/admin/books",
+        label: "Books",
+      },
+      {
+        image: <FolderOpen className="h-5 w-5" />,
+        route: "/admin/categories",
+        label: "Categories",
+      },
+      {
+        image: <LibraryBig className="h-5 w-5" />,
+        route: "/search",
+        label: "Browse Catalog",
+      },
+    ],
+  },
+  {
+    id: "circulation",
+    label: "Circulation",
+    icon: <ArrowLeftRight className="h-5 w-5" />,
+    links: [
+      {
+        image: <FileText className="h-5 w-5" />,
+        route: "/admin/borrowed-books",
+        label: "Borrowed Books",
+      },
+      {
+        image: <ClipboardList className="h-5 w-5" />,
+        route: "/admin/borrowing-requests",
+        label: "Borrowing Requests",
+      },
+      {
+        image: <ScanLine className="h-5 w-5" />,
+        route: "/admin/checkout",
+        label: "Checkout",
+      },
+    ],
+  },
+  {
+    id: "users",
+    label: "Management",
+    icon: <UserCog className="h-5 w-5" />,
+    links: [
+      {
+        image: <Users className="h-5 w-5" />,
+        route: "/admin/users",
+        label: "Users",
+      },
+      {
+        image: <UserPlus className="h-5 w-5" />,
+        route: "/admin/account-requests",
+        label: "Account Requests",
+      },
+    ],
+  },
+  {
+    id: "administration",
+    label: "Reports",
+    icon: <ScrollText className="h-5 w-5" />,
+    links: [
+      {
+        image: <FileText className="h-5 w-5" />,
+        route: "/admin/audit-log",
+        label: "Security Audit",
+      },
+    ],
+  },
+];
 
 const Sidebar = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { logout, user } = useAuth();
-  const isLibrarian = user?.role.toUpperCase() === "LIBRARIAN";
+  const isLibrarian = user?.role?.toUpperCase() === "LIBRARIAN";
 
   const { pathname } = useLocation();
-  const ADMIN_SIDEBAR_NAVLINKS: SidebarNavLink[] = [
-    {
-      image: <LucideLayoutDashboard className="h-5 w-5" />,
-      route: "/admin",
-      label: "Dashboard",
-    },
-    {
-      image: <Users className="h-5 w-5" />,
-      route: "/admin/users",
-      label: "Users",
-    },
-    {
-      image: <Book className="h-5 w-5" />,
-      route: "/admin/books",
-      label: "Books",
-    },
-    {
-      image: <FolderOpen className="h-5 w-5" />,
-      route: "/admin/categories",
-      label: "Categories",
-    },
-    {
-      image: <FileText className="h-5 w-5" />,
-      route: "/admin/borrowed-books",
-      label: "Borrowed Books",
-    },
-    {
-      image: <ClipboardList className="h-5 w-5" />,
-      route: "/admin/borrowing-requests",
-      label: "Borrowing Requests",
-    },
-    {
-      image: <Book className="h-5 w-5" />,
-      route: "/search",
-      label: "Browse Catalog",
-    },
-    {
-      image: <ScanLine className="h-5 w-5" />,
-      route: "/admin/checkout",
-      label: "Checkout",
-    },
-    {
-      image: <UserPlus className="h-5 w-5" />,
-      route: "/admin/account-requests",
-      label: "Account Requests",
-    },
-  ];
-  const librarianNavLinks = ADMIN_SIDEBAR_NAVLINKS.filter((link) =>
-    [
-      "/admin/borrowed-books",
-      "/admin/borrowing-requests",
-      "/admin/checkout",
-      "/search",
-    ].includes(link.route),
-  );
-  const navLinks = isLibrarian ? librarianNavLinks : ADMIN_SIDEBAR_NAVLINKS;
-  const adminAuditLink = {
-    image: <FileText className="h-5 w-5" />,
-    route: "/admin/audit-log",
-    label: "Security Audit",
-  };
+
+  const navGroups = isLibrarian
+    ? ADMIN_SIDEBAR_NAV_GROUPS.map((group) => ({
+        ...group,
+        links: group.links.filter((link) =>
+          LIBRARIAN_ROUTES.includes(link.route),
+        ),
+      })).filter((group) => group.links.length > 0)
+    : ADMIN_SIDEBAR_NAV_GROUPS;
+
+  const isLinkActive = (route: string) => pathname.startsWith(route);
+
+  const isDashboardActive = pathname === DASHBOARD_LINK.route;
+
+  const activeGroupId = navGroups.find((group) =>
+    group.links.some((link) => isLinkActive(link.route)),
+  )?.id;
+
+  const [openGroup, setOpenGroup] = useState(activeGroupId ?? "");
 
   return (
     <>
@@ -110,35 +176,113 @@ const Sidebar = () => {
         <div className="flex h-full w-full flex-col justify-between px-6 pt-4 pb-5">
           <div className="flex-1">
             <div className="flex w-full items-center justify-between border-b-2 border-gray-100 pb-4">
-              <div className={`overflow-hidden transition-all`}>
+              <div className="overflow-hidden transition-all">
                 <Logo route={"/admin"} />
               </div>
             </div>
 
-            <nav className="mt-6 flex flex-col gap-2">
-              {[...navLinks, ...(!isLibrarian ? [adminAuditLink] : [])].map((link) => {
-                const isActive =
-                  link.route === "/admin"
-                    ? pathname === "/admin"
-                    : pathname.startsWith(link.route);
+            <Link
+              to={DASHBOARD_LINK.route}
+              aria-current={isDashboardActive ? "page" : undefined}
+              className={cn(
+                "group mt-6 flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors duration-200 md:px-4",
+                isDashboardActive
+                  ? "bg-primary text-white shadow-md"
+                  : "hover:text-primary text-gray-700 hover:bg-transparent",
+              )}
+            >
+              <span
+                className={
+                  isDashboardActive
+                    ? "text-white"
+                    : "group-hover:text-primary text-gray-500 transition-colors"
+                }
+              >
+                {DASHBOARD_LINK.image}
+              </span>
+              <span>{DASHBOARD_LINK.label}</span>
+            </Link>
+
+            <Accordion
+              type="single"
+              collapsible
+              value={openGroup}
+              onValueChange={setOpenGroup}
+              className="mt-2 flex flex-col gap-1"
+            >
+              {navGroups.map((group) => {
+                const groupActive = group.id === activeGroupId;
+                const groupOpen = group.id === openGroup;
+                const triggerHighlighted = groupOpen || groupActive;
+
                 return (
-                  <Link
-                    to={link.route}
-                    key={link.route}
-                    className={`group flex items-center gap-3 rounded-lg px-3 py-3 font-medium transition-all duration-200 md:justify-normal md:px-4 ${
-                      isActive
-                        ? "bg-primary text-white shadow-md"
-                        : "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                    }`}
+                  <AccordionItem
+                    key={group.id}
+                    value={group.id}
+                    className="border-b-0"
                   >
-                    <div className={isActive ? "text-white" : "text-gray-500"}>
-                      {link.image}
-                    </div>
-                    <span className="text-sm">{link.label}</span>
-                  </Link>
+                    <AccordionTrigger
+                      className={cn(
+                        "group/trigger flex cursor-pointer items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium hover:no-underline md:px-4 [&>svg]:translate-y-0",
+                        triggerHighlighted
+                          ? "bg-primary text-white shadow-md hover:text-white [&>svg]:text-white"
+                          : "hover:text-primary text-gray-700 hover:bg-transparent [&>svg]:text-current",
+                      )}
+                    >
+                      <span className="flex items-center gap-3">
+                        <span
+                          className={
+                            triggerHighlighted
+                              ? "text-white"
+                              : "group-hover/trigger:text-primary text-gray-500 transition-colors"
+                          }
+                        >
+                          {group.icon}
+                        </span>
+                        <span>{group.label}</span>
+                      </span>
+                    </AccordionTrigger>
+
+                    <AccordionContent className="flex flex-col gap-1 pt-1 pb-1">
+                      <nav
+                        aria-label={group.label}
+                        className="ml-4 flex flex-col gap-1"
+                      >
+                        {group.links.map((link) => {
+                          const isActive = isLinkActive(link.route);
+
+                          return (
+                            <Link
+                              to={link.route}
+                              key={link.route}
+                              aria-current={isActive ? "page" : undefined}
+                              className={cn(
+                                "group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors duration-200 md:px-4",
+                                isActive
+                                  ? "text-primary"
+                                  : "hover:text-primary text-gray-700 hover:bg-transparent",
+                              )}
+                            >
+                              <span
+                                className={cn(
+                                  "transition-colors",
+                                  isActive
+                                    ? "text-primary"
+                                    : "group-hover:text-primary text-gray-500",
+                                )}
+                              >
+                                {link.image}
+                              </span>
+                              <span>{link.label}</span>
+                            </Link>
+                          );
+                        })}
+                      </nav>
+                    </AccordionContent>
+                  </AccordionItem>
                 );
               })}
-            </nav>
+            </Accordion>
           </div>
 
           {/* User Profile & Logout */}
@@ -149,7 +293,7 @@ const Sidebar = () => {
                 fullname={user?.name + " " + user?.lastName}
               />
 
-              <div className={`overflow-hidden transition-all`}>
+              <div className="overflow-hidden transition-all">
                 <p className="truncate text-sm font-semibold text-gray-900">
                   {user?.name + " " + user?.lastName}
                 </p>
@@ -167,9 +311,9 @@ const Sidebar = () => {
 
             <button
               onClick={logout}
-              className={`flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-red-50 px-3 py-3 text-sm font-medium text-red-600 transition-all duration-200 hover:bg-red-100 hover:shadow-sm active:scale-95 md:px-4`}
+              className="flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-red-50 px-3 py-3 text-sm font-medium text-red-600 transition-all duration-200 hover:bg-red-100 hover:shadow-sm active:scale-95 md:px-4"
             >
-              <span className={` `}>Logout</span>
+              <span>Logout</span>
               <LogOut className="h-auto w-4" />
             </button>
           </div>
