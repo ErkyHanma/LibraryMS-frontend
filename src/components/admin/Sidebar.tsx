@@ -97,7 +97,7 @@ const ADMIN_SIDEBAR_NAV_GROUPS: SidebarNavGroup[] = [
   },
   {
     id: "users",
-    label: "Management",
+    label: "Members",
     icon: <UserCog className="h-5 w-5" />,
     links: [
       {
