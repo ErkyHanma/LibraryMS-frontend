@@ -238,7 +238,12 @@ const TableWrapper = <
       </div>
 
       <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-        <div className="thin-scrollbar overflow-auto md:max-h-96 lg:max-h-105 xl:max-h-112">
+        <div
+          className="thin-scrollbar max-h-96 overflow-auto lg:max-h-105 xl:max-h-112"
+          role="region"
+          aria-label={PAGE_TITLES[type]}
+          tabIndex={0}
+        >
           <DataTable
             type={type}
             table={table}

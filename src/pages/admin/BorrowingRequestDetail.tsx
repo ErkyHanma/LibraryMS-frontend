@@ -63,7 +63,7 @@ const BorrowingRequestDetail = () => {
           variant="ghost"
         />
 
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-gray-900">
               Request #{borrowingRequestId}
@@ -84,9 +84,9 @@ const BorrowingRequestDetail = () => {
           </span>
         </div>
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-3">
-          <div className="space-y-6 lg:col-span-2">
-            <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="mt-8 flex flex-col gap-6">
+          <div className="flex flex-col gap-6 lg:flex-row">
+            <div className="min-w-0 rounded-lg border border-gray-200 bg-white p-6 shadow-sm lg:flex-2">
               <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
                 <BookOpen className="h-6 w-6 text-gray-600" />
                 <h2 className="text-lg font-bold text-gray-900">
@@ -173,146 +173,151 @@ const BorrowingRequestDetail = () => {
               )}
             </div>
 
-            <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-              <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-                <IdCard className="h-6 w-6 text-gray-600" />
-                <h2 className="text-lg font-bold text-gray-900">
-                  Requester Information
-                </h2>
-              </div>
+            <div className="flex min-w-0 flex-col gap-6 lg:flex-1">
+              <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+                <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
+                  <IdCard className="h-6 w-6 text-gray-600" />
+                  <h2 className="text-lg font-bold text-gray-900">
+                    Requester Information
+                  </h2>
+                </div>
 
-              {user ? (
-                <div className="space-y-5">
-                  <div className="flex items-center gap-4 border-b border-gray-50 pb-4">
-                    <UserAvatar
-                      width={56}
-                      height={56}
-                      textSize={22}
-                      fullname={`${user.name} ${user.lastName}`}
-                    />
-                    <div>
-                      <p className="text-base font-semibold text-gray-900">
-                        {user.name} {user.lastName}
-                      </p>
-                      <p className="text-sm text-gray-500">{user.universityId}</p>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-5 sm:grid-cols-2">
-                    <div className="flex items-start gap-3">
-                      <User className="mt-1 h-5 w-5 text-gray-400" />
+                {user ? (
+                  <div className="space-y-5">
+                    <div className="flex items-center gap-4 border-b border-gray-50 pb-4">
+                      <UserAvatar
+                        width={56}
+                        height={56}
+                        textSize={22}
+                        fullname={`${user.name} ${user.lastName}`}
+                      />
                       <div>
-                        <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
-                          University ID
+                        <p className="text-base font-semibold text-gray-900">
+                          {user.name} {user.lastName}
                         </p>
-                        <p className="mt-1 font-mono text-gray-900">
+                        <p className="text-sm text-gray-500">
                           {user.universityId}
                         </p>
                       </div>
                     </div>
 
+                    <div className="flex gap-5">
+                      <div className="flex items-start gap-3">
+                        <User className="mt-1 h-5 w-5 text-gray-400" />
+                        <div className="flex flex-col">
+                          <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                            University ID
+                          </p>
+                          <p className="mt-1 font-mono text-gray-900">
+                            {user.universityId}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <p className="text-sm text-gray-500">
-                  Requester details are unavailable.
-                </p>
-              )}
-            </div>
+                ) : (
+                  <p className="text-sm text-gray-500">
+                    Requester details are unavailable.
+                  </p>
+                )}
+              </div>
 
-            {rejectionReason && (
-              <div className="rounded-lg border border-red-200 bg-red-50 p-6 shadow-sm">
-                <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red-100">
-                    <span className="text-sm font-bold text-red-600">!</span>
+              {rejectionReason && (
+                <div className="rounded-lg border border-red-200 bg-red-50 p-6 shadow-sm">
+                  <div className="mb-4 flex items-center gap-3">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red-100">
+                      <span className="text-sm font-bold text-red-600">!</span>
+                    </div>
+                    <h2 className="text-lg font-bold text-red-900">
+                      Rejection Reason
+                    </h2>
                   </div>
-                  <h2 className="text-lg font-bold text-red-900">
-                    Rejection Reason
+                  <p className="text-sm leading-relaxed text-red-800">
+                    {rejectionReason}
+                  </p>
+                </div>
+              )}
+
+              <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+                <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
+                  <Shield className="h-5 w-5 text-gray-600" />
+                  <h2 className="text-lg font-bold text-gray-900">
+                    Request Details
                   </h2>
                 </div>
-                <p className="text-sm leading-relaxed text-red-800">
-                  {rejectionReason}
-                </p>
-              </div>
-            )}
-          </div>
 
-          <div className="space-y-6">
-            <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-              <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-                <Shield className="h-5 w-5 text-gray-600" />
-                <h2 className="text-lg font-bold text-gray-900">
-                  Request Details
-                </h2>
-              </div>
+                <div className="space-y-5 text-sm">
+                  <div>
+                    <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                      Request ID
+                    </p>
+                    <p className="mt-1 font-mono font-bold text-gray-900">
+                      #{borrowingRequestId}
+                    </p>
+                  </div>
 
-              <div className="space-y-5 text-sm">
-                <div>
-                  <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
-                    Request ID
-                  </p>
-                  <p className="mt-1 font-mono font-bold text-gray-900">
-                    #{borrowingRequestId}
-                  </p>
-                </div>
+                  <div>
+                    <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                      Requested On
+                    </p>
+                    <p className="mt-1 text-gray-900">
+                      {formatDate(requestedAt)} at {formatDateTime(requestedAt)}
+                    </p>
+                  </div>
 
-                <div>
-                  <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
-                    Requested On
-                  </p>
-                  <p className="mt-1 text-gray-900">
-                    {formatDate(requestedAt)} at {formatDateTime(requestedAt)}
-                  </p>
-                </div>
-
-                {reviewedAt && (
-                  <>
-                    <div>
-                      <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
-                        Reviewed On
-                      </p>
-                      <p className="mt-1 text-gray-900">
-                        {formatDate(reviewedAt)} at {formatDateTime(reviewedAt)}
-                      </p>
-                    </div>
-
-                    {reviewedBy && (
+                  {reviewedAt && (
+                    <>
                       <div>
                         <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
-                          Reviewed By
+                          Reviewed On
                         </p>
                         <p className="mt-1 text-gray-900">
-                          {reviewedBy.name} {reviewedBy.lastName}
+                          {formatDate(reviewedAt)} at{" "}
+                          {formatDateTime(reviewedAt)}
                         </p>
                       </div>
-                    )}
-                  </>
-                )}
 
-                {pickupExpiresAt && (
-                  <div>
-                    <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
-                      Pickup Deadline
-                    </p>
-                    <p className="mt-1 text-gray-900">
-                      {formatDate(pickupExpiresAt)}
-                    </p>
-                  </div>
-                )}
+                      {reviewedBy && (
+                        <div>
+                          <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                            Reviewed By
+                          </p>
+                          <p className="mt-1 text-gray-900">
+                            {reviewedBy.name} {reviewedBy.lastName}
+                          </p>
+                        </div>
+                      )}
+                    </>
+                  )}
 
-                {cancelledAt && (
-                  <div>
-                    <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
-                      Cancelled On
-                    </p>
-                    <p className="mt-1 text-gray-900">
-                      {formatDate(cancelledAt)} at {formatDateTime(cancelledAt)}
-                    </p>
-                  </div>
-                )}
+                  {pickupExpiresAt && (
+                    <div>
+                      <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                        Pickup Deadline
+                      </p>
+                      <p className="mt-1 text-gray-900">
+                        {formatDate(pickupExpiresAt)}
+                      </p>
+                    </div>
+                  )}
+
+                  {cancelledAt && (
+                    <div>
+                      <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                        Cancelled On
+                      </p>
+                      <p className="mt-1 text-gray-900">
+                        {formatDate(cancelledAt)} at{" "}
+                        {formatDateTime(cancelledAt)}
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
+          </div>
 
+          <div className="w-full lg:self-start">
             <BorrowingRequestActions
               borrowingRequestId={borrowingRequestId}
               status={status}
