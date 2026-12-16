@@ -11,6 +11,7 @@ import {
   Calendar,
   Clock,
   Copy,
+  Download,
   MessageSquareX,
   Ticket,
 } from "lucide-react";
@@ -48,9 +49,13 @@ const BorrowingRequestDetailDialog = ({
 }: BorrowingRequestDetailDialogProps) => {
   const { mutate: cancel, isPending: isCancelling } =
     useCancelBorrowingRequest();
-  const { mutate: loadPickupPass, isPending: isLoadingPickupPass } =
-    useLoadBorrowingRequestPickupPass();
+  const {
+    mutate: loadPickupPass,
+    mutateAsync: loadPickupPassAsync,
+    isPending: isLoadingPickupPass,
+  } = useLoadBorrowingRequestPickupPass();
   const [pickupPass, setPickupPass] = useState<PickupPassDto | null>(null);
+  const [isDownloadingPass, setIsDownloadingPass] = useState(false);
 
   const hint = request ? statusHints[request.status] : "";
   const canCancel =
@@ -98,6 +103,34 @@ const BorrowingRequestDetailDialog = ({
       toast.success("Pickup pass token copied.");
     } catch {
       toast.error("Could not copy the pickup pass token.");
+    }
+  };
+
+  const handleDownloadPass = async () => {
+    if (!request) return;
+
+    setIsDownloadingPass(true);
+
+    try {
+      const freshPass = await loadPickupPassAsync(request.borrowingRequestId);
+      setPickupPass(freshPass);
+
+      if (!freshPass.token) {
+        toast.error("No pickup pass token is available.");
+        return;
+      }
+
+      const { downloadPickupPassPdf } = await import("@/lib/pdf/pickupPassPdf");
+      await downloadPickupPassPdf(request, freshPass);
+      toast.success("Pickup pass PDF downloaded.");
+    } catch (error) {
+      const message =
+        error instanceof Error && error.message
+          ? error.message
+          : "Please try again.";
+      toast.error(`Unable to download pickup pass: ${message}`);
+    } finally {
+      setIsDownloadingPass(false);
     }
   };
 
@@ -190,6 +223,27 @@ const BorrowingRequestDetailDialog = ({
                     <p className="mt-3 text-gray-600">
                       Expires: {formatDate(activePass.expiresAt)}
                     </p>
+                    {activePass.token && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="mt-3 w-full"
+                        disabled={isDownloadingPass}
+                        onClick={handleDownloadPass}
+                      >
+                        {isDownloadingPass ? (
+                          <>
+                            <Spinner className="size-4" />
+                            Generating PDF...
+                          </>
+                        ) : (
+                          <>
+                            <Download className="h-4 w-4" />
+                            Download PDF
+                          </>
+                        )}
+                      </Button>
+                    )}
                     <p className="mt-2 text-gray-600">
                       Show this at the desk to collect the book.
                     </p>

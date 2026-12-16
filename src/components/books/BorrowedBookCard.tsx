@@ -1,13 +1,10 @@
 import { formatDate, getBorrowStatus } from "@/lib/utils";
 import type { BorrowRecord } from "@/types";
-import { Calendar, ReceiptText } from "lucide-react";
+import { Calendar } from "lucide-react";
 
 const BorrowedBookCard = ({ book }: { book: BorrowRecord }) => {
   return (
-    <div
-      key={book.book.bookId}
-      className="px-6 py-4 transition-colors hover:bg-gray-50"
-    >
+    <div className="px-6 py-4 transition-colors hover:bg-gray-50">
       <div className="flex items-start gap-4">
         <img
           src={book.book.coverUrl}
@@ -84,16 +81,10 @@ const BorrowedBookCard = ({ book }: { book: BorrowRecord }) => {
                   Late Return
                 </span>
               ) : (
-                <>
-                  <span className="bg-status-active text-status-active rounded px-3 py-1 text-xs font-medium">
-                    Borrowed
-                  </span>
-                </>
+                <span className="bg-status-active text-status-active rounded px-3 py-1 text-xs font-medium">
+                  Borrowed
+                </span>
               )}
-
-              <button className="absolute bottom-0 cursor-pointer rounded-md bg-gray-200 p-2 transition-all duration-200 hover:scale-105 hover:bg-gray-300 active:scale-95">
-                <ReceiptText className="size-4 text-gray-500" />
-              </button>
             </div>
           </div>
         </div>
