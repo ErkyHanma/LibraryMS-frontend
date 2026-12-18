@@ -46,7 +46,7 @@ const Categories = () => {
         />
       </div>
 
-      {isFetching ? (
+      {isFetching || !data ? (
         <TableSkeleton />
       ) : (
         <TableWrapper

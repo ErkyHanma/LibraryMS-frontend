@@ -71,19 +71,19 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
 
   const memberQuery = useGetUsers(debouncedMemberSearch, {
     status: "Approved",
-    limit: "20",
-    page: "1",
+    limit: 20,
+    page: 1,
   });
   const bookQuery = useGetBooks(debouncedBookSearch, {
-    isAvailable: "true",
-    limit: "20",
-    page: "1",
+    isAvailable: true,
+    limit: 20,
+    page: 1,
   });
 
   const { mutate: checkoutWalkIn, isPending } = useCheckoutWalkIn();
 
-  const members = (memberQuery.data?.data ?? []) as MemberSearchResult[];
-  const books = bookQuery.data?.data ?? [];
+  const members: MemberSearchResult[] = memberQuery.data?.data ?? [];
+  const books: Book[] = bookQuery.data?.data ?? [];
 
   const today = new Date();
   const dueDate = new Date(today);

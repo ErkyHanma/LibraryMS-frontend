@@ -1,4 +1,8 @@
-import axios from "axios";
+import axios, {
+  type AxiosError,
+  type InternalAxiosRequestConfig,
+} from "axios";
+import type { ApiProblemDetails, JwtResponseDto } from "@/types";
 import { ApiError } from "./apiError";
 import {
   clearStoredSession,
@@ -7,6 +11,15 @@ import {
 } from "./auth/session";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL;
+
+type ErrorResponseData = Partial<ApiProblemDetails> &
+  Partial<JwtResponseDto> & {
+    message?: string;
+  };
+
+type RetryableRequestConfig = InternalAxiosRequestConfig & {
+  _retry?: boolean;
+};
 
 export const api = axios.create({
   baseURL: API_URL,
@@ -23,14 +36,15 @@ api.interceptors.request.use((config) => {
 // Response interceptor to handle token refresh
 api.interceptors.response.use(
   (response) => response,
-  async (error) => {
+  async (error: AxiosError<ErrorResponseData>) => {
     const status = error.response?.status;
-    const originalRequest = error.config;
+    const originalRequest = error.config as RetryableRequestConfig | undefined;
 
     // If 401 and not already retried, attempt refresh
     if (
       status === 401 &&
-      error.response.data.Error === "You are not Authorized" &&
+      error.response?.data?.Error === "You are not Authorized" &&
+      originalRequest &&
       !originalRequest._retry
     ) {
       originalRequest._retry = true;

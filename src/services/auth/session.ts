@@ -1,4 +1,8 @@
 import axios from "axios";
+import type {
+  LoginRefreshTokenRequestDto,
+  LoginRefreshTokenResponseDto,
+} from "@/types";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL;
 const ACCESS_TOKEN_KEY = "accessToken";
@@ -31,9 +35,11 @@ async function requestNewAccessToken(): Promise<string> {
     throw new Error("No refresh token stored");
   }
 
-  const res = await axios.post(`${API_URL}/auth/refresh-token`, {
-    refreshToken,
-  });
+  const payload: LoginRefreshTokenRequestDto = { refreshToken };
+  const res = await axios.post<LoginRefreshTokenResponseDto>(
+    `${API_URL}/auth/refresh-token`,
+    payload,
+  );
 
   storeSession(res.data.accessToken, res.data.refreshToken);
   return res.data.accessToken;

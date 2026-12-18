@@ -47,7 +47,7 @@ const RoleCell = ({ userId, userRole, userStatus }: RoleCellProps) => {
   };
 
   const getDialogContent = (targetRole: UserRole) => {
-    if (targetRole === "ADMIN") {
+    if (targetRole.toUpperCase() === "ADMIN") {
       return {
         title: "Promote to Admin",
         description:
@@ -56,7 +56,7 @@ const RoleCell = ({ userId, userRole, userStatus }: RoleCellProps) => {
       };
     }
 
-    if (targetRole === "LIBRARIAN") {
+    if (targetRole.toUpperCase() === "LIBRARIAN") {
       return {
         title: "Promote to Librarian",
         description:

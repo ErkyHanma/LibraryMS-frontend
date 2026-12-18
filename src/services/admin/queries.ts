@@ -15,7 +15,12 @@ import {
   getStaffInvitations,
   getSecurityAuditEvents,
 } from "./api";
-import type { BorrowingRequestFilter } from "./api";
+import type {
+  AdminBookFilter,
+  BorrowingRequestFilter,
+  FilterWithStatus,
+  PaginationFilter,
+} from "./api";
 import { QUERY_KEYS } from "@/lib/queryKeys";
 
 export function useGetDashboard(enabled = true) {
@@ -32,7 +37,11 @@ export function useGetDashboard(enabled = true) {
   });
 }
 
-export function useGetBooks(searchTerm = "", filters = {}, enabled = true) {
+export function useGetBooks(
+  searchTerm = "",
+  filters: AdminBookFilter = {},
+  enabled = true,
+) {
   const { isAuthenticated } = useAuth();
 
   return useQuery({
@@ -64,7 +73,7 @@ export function useGetBookById(bookId: number | string, enabled = true) {
 
 export function useGetAccountRequest(
   searchTerm = "",
-  filters = {},
+  filters: FilterWithStatus = {},
   enabled = true,
 ) {
   const { isAuthenticated } = useAuth();
@@ -82,7 +91,7 @@ export function useGetAccountRequest(
 
 export function useGetBorrowedBooks(
   searchTerm = "",
-  filters = {},
+  filters: FilterWithStatus = {},
   enabled = true,
 ) {
   const { isAuthenticated } = useAuth();
@@ -100,7 +109,11 @@ export function useGetBorrowedBooks(
   });
 }
 
-export function useGetUsers(searchTerm = "", filters = {}, enabled = true) {
+export function useGetUsers(
+  searchTerm = "",
+  filters: FilterWithStatus = {},
+  enabled = true,
+) {
   const { isAuthenticated } = useAuth();
 
   return useQuery({
@@ -132,7 +145,7 @@ export function useGetCategories(enabled = true) {
 
 export function useGetCategoriesWithPagination(
   searchTerm = "",
-  filters = {},
+  filters: PaginationFilter = {},
   enabled = true,
 ) {
   const { isAuthenticated } = useAuth();

@@ -58,7 +58,7 @@ const BorrowedBooks = () => {
         />
       </div>
 
-      {isFetching ? (
+      {isFetching || !data ? (
         <TableSkeleton />
       ) : (
         <TableWrapper

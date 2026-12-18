@@ -1,12 +1,11 @@
-import type { LoginCredentials, LoginResponse } from "@/providers/AuthProvider";
-import type { AuthUser } from "@/types";
+import type { AuthUser, LoginDto, LoginResponseDto } from "@/types";
 import { createContext, useContext } from "react";
 
-type AuthContextType = {
+export type AuthContextType = {
   user: AuthUser | null;
   token: string | null;
-  login: (credentials: LoginCredentials) => Promise<LoginResponse | null>;
-  logout: () => void;
+  login: (credentials: LoginDto) => Promise<LoginResponseDto | null>;
+  logout: () => Promise<void>;
   isLoading: boolean;
   isLoggingIn: boolean;
   isAuthenticated: boolean;

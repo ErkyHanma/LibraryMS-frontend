@@ -1,4 +1,4 @@
-import { AuthContext } from "@/contexts/AuthContext";
+import { AuthContext, type AuthContextType } from "@/contexts/AuthContext";
 import { ApiError } from "@/services/apiError";
 import {
   clearStoredSession,
@@ -8,27 +8,21 @@ import {
   storeSession,
 } from "@/services/auth/session";
 import { api } from "@/services/axiosInstance";
-import type { AuthUser } from "@/types";
+import type {
+  AuthUser,
+  AuthUserDto,
+  LoginDto,
+  LoginResponseDto,
+} from "@/types";
 import { useState, useEffect, type ReactNode } from "react";
 import { toast } from "sonner";
 
 const DEMO_EMAIL = "demo@example.com";
 const DEMO_PASSWORD = "DemoPa$$word123";
 
-export type LoginCredentials = {
-  email: string;
-  password: string;
-};
-
-export type LoginResponse = {
-  user: AuthUser;
-  accessToken: string;
-  refreshToken: string;
-};
-
-const fetchCurrentUser = async (): Promise<AuthUser | null> => {
+const fetchCurrentUser = async (): Promise<AuthUserDto | null> => {
   try {
-    const res = await api.get("/auth/me");
+    const res = await api.get<AuthUserDto>("/auth/me");
     return res.data;
   } catch (error) {
     console.error("Failed to get user:", error);
@@ -88,17 +82,23 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const login = async (
-    credentials: LoginCredentials,
-  ): Promise<LoginResponse | null> => {
+    credentials: LoginDto,
+  ): Promise<LoginResponseDto | null> => {
     setIsLoggingIn(true);
     try {
-      const res = await api.post("/auth/login", credentials);
+      const res = await api.post<LoginResponseDto>(
+        "/auth/login",
+        credentials,
+      );
 
       if (res.data.user?.role.toUpperCase() === "DEMO") setIsDemo(true);
 
       setToken(res.data.accessToken);
       setUser(res.data.user);
-      storeSession(res.data.accessToken, res.data.refreshToken);
+
+      if (res.data.accessToken && res.data.refreshToken) {
+        storeSession(res.data.accessToken, res.data.refreshToken);
+      }
 
       toast.success("Logged in successfully");
       return res.data;
@@ -133,7 +133,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const value = {
+  const value: AuthContextType = {
     user,
     token,
     login,

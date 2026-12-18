@@ -57,7 +57,7 @@ const Users = () => {
         <StaffInvitationManagement />
       </div>
 
-      {isFetching ? (
+      {isFetching || !data ? (
         <TableSkeleton />
       ) : (
         <TableWrapper

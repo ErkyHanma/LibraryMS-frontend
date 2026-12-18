@@ -8,7 +8,7 @@ const StatsSection = () => {
 
   return (
     <section className="mt-2 mb-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
-      {isFetching ? (
+      {isFetching || !stats ? (
         <>
           <StatCardSkeleton />
           <StatCardSkeleton />

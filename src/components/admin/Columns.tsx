@@ -2,11 +2,13 @@
 
 import type {
   AccountRequest,
+  AccountRequestStatus,
   Book,
   BorrowingRequestDto,
   BorrowRecord,
   Category,
   TableUser,
+  UserStatus,
 } from "@/types";
 import { capitalize, formatDate, getBorrowStatus } from "@/lib/utils";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -64,7 +66,7 @@ export const usersColumns: ColumnDef<TableUser>[] = [
     cell: ({ row }) => (
       <RoleCell
         userId={row.original.id}
-        userRole={row.getValue("role")}
+        userRole={row.original.role}
         userStatus={row.original.status}
       />
     ),
@@ -77,27 +79,30 @@ export const usersColumns: ColumnDef<TableUser>[] = [
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => {
-      const status = row.getValue("status") as string;
+      const status = row.original.status.toUpperCase() as UserStatus;
 
-      const statusConfig = {
-        Approved: {
+      const statusConfig: Record<
+        UserStatus,
+        { bg: string; text: string; label: string }
+      > = {
+        APPROVED: {
           bg: "bg-green-100",
           text: "text-green-700",
           label: "Approved",
         },
-        Blocked: {
+        BLOCKED: {
           bg: "bg-red-100",
           text: "text-red-700",
           label: "Blocked",
         },
-        Pending: {
+        PENDING: {
           bg: "bg-yellow-100",
           text: "text-yellow-700",
           label: "Pending",
         },
       };
 
-      const config = statusConfig[status as keyof typeof statusConfig] || {
+      const config = statusConfig[status] ?? {
         bg: "bg-gray-100",
         text: "text-gray-700",
         label: status,
@@ -410,7 +415,7 @@ export const accountRequestsColumns: ColumnDef<AccountRequest>[] = [
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => {
-      const status = row.original.status.toUpperCase();
+      const status = row.original.status.toUpperCase() as AccountRequestStatus;
       const currentStyle = ACCOUNT_REQUEST_STATUS_STYLES[status];
 
       return (

@@ -1,5 +1,5 @@
 import { formatDate } from "@/lib/utils";
-import type { User } from "@/types";
+import type { UserProfileDto, UserStatus } from "@/types";
 import { Calendar, Edit3Icon, IdCard, Mail } from "lucide-react";
 import UserAvatar from "../shared/UserAvatar";
 import { Button } from "../ui/button";
@@ -7,34 +7,36 @@ import { Button } from "../ui/button";
 import EditProfileDialog from "./EditProfileDialog";
 import { useAuth } from "@/contexts/AuthContext";
 
-const ProfileSidebar = ({ user }: { user: User }) => {
+const statusStyles: Record<
+  UserStatus,
+  { bg: string; text: string; label: string }
+> = {
+  APPROVED: {
+    bg: "bg-green-100",
+    text: "text-green-700",
+    label: "Approved",
+  },
+  BLOCKED: {
+    bg: "bg-red-100",
+    text: "text-red-700",
+    label: "Blocked",
+  },
+  PENDING: {
+    bg: "bg-gray-100",
+    text: "text-gray-700",
+    label: "Pending",
+  },
+};
+
+const ProfileSidebar = ({ user }: { user: UserProfileDto }) => {
   const { user: authenticatedUser, isDemo } = useAuth();
 
   const canEdit =
     !!authenticatedUser &&
-    (authenticatedUser.id === user.id || authenticatedUser.role === "ADMIN");
+    (authenticatedUser.id === user.id ||
+      authenticatedUser.role.toUpperCase() === "ADMIN");
 
-  const statusStyles = {
-    approved: {
-      bg: "bg-green-100",
-      text: "text-green-700",
-      label: "Approved",
-    },
-    blocked: {
-      bg: "bg-red-100",
-      text: "text-red-700",
-      label: "Blocked",
-    },
-    pending: {
-      bg: "bg-gray-100",
-      text: "text-gray-700",
-      label: "Pending",
-    },
-  };
-
-  const status = statusStyles[
-    user.status.toLocaleLowerCase() as keyof typeof statusStyles
-  ] || {
+  const status = statusStyles[user.status.toUpperCase() as UserStatus] ?? {
     bg: "bg-gray-100",
     text: "text-gray-700",
     label: user.status,

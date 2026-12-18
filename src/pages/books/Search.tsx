@@ -34,7 +34,7 @@ const Search = () => {
     () => ({
       category: activeCategories || undefined,
       isAvailable: activeIsAvailable || undefined,
-      page: currentPage || "1",
+      page: currentPage || 1,
       limit: 12, // Default 12
     }),
     [activeCategories, activeIsAvailable, currentPage],

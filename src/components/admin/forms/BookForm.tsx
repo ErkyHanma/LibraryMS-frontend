@@ -44,6 +44,7 @@ const BookForm = ({ type = "CREATE", book }: BookFormProps) => {
   }, [book]);
 
   const { data: categories, isFetching } = useGetCategories();
+  const categoryOptions = categories ?? [];
 
   const {
     register,
@@ -167,7 +168,7 @@ const BookForm = ({ type = "CREATE", book }: BookFormProps) => {
           <div className="p-4 text-center text-sm text-gray-500">
             Loading categories...
           </div>
-        ) : categories.length === 0 ? (
+        ) : categoryOptions.length === 0 ? (
           <div className="p-4 text-center text-sm text-gray-500">
             No categories available
           </div>
@@ -181,7 +182,7 @@ const BookForm = ({ type = "CREATE", book }: BookFormProps) => {
                 setCategoryList((prev) => [...prev, categoryId]);
               }
             }}
-            items={categories}
+            items={categoryOptions}
             itemToStringValue={({ name }: Category) => name}
           >
             <ComboboxInput value={""} placeholder="Select Categories" />
@@ -205,7 +206,7 @@ const BookForm = ({ type = "CREATE", book }: BookFormProps) => {
         {categoryList.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {categoryList.map((categoryId) => {
-              const category = categories.find(
+              const category = categoryOptions.find(
                 (c: Category) => c.categoryId === categoryId,
               );
               return category ? (

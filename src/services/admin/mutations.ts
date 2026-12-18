@@ -3,6 +3,7 @@ import type {
   CategoryParams,
   CreateBookParams,
   EditBookParams,
+  UserRole,
   UserStatus,
   WalkInCheckoutDto,
   CreateStaffInvitationParams,
@@ -137,7 +138,7 @@ export const useChangeUserRole = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ userId, role }: { userId: string; role: string }) => {
+    mutationFn: async ({ userId, role }: { userId: string; role: UserRole }) => {
       return await changeUserRole(userId, role);
     },
     onSuccess: () => {

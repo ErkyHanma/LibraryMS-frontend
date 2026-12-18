@@ -28,7 +28,7 @@ const AccountRequestSection = () => {
             <UserCardSkeleton key={i} />
           ))}
         </div>
-      ) : accountRequest.data.length > 0 ? (
+      ) : accountRequest && accountRequest.data.length > 0 ? (
         <div className="hide-scrollbar grid min-h-0 flex-1 grid-cols-2 gap-4 overflow-y-auto overscroll-contain lg:grid-cols-3">
           {accountRequest.data.map((request: AccountRequest) => {
             if (!request.user) return null;

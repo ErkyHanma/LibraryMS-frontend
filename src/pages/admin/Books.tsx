@@ -43,7 +43,7 @@ const Books = () => {
         />
       </div>
 
-      {isFetching ? (
+      {isFetching || !data ? (
         <TableSkeleton />
       ) : (
         <TableWrapper

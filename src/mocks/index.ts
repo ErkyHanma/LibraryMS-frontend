@@ -353,7 +353,7 @@ export const mockTableAccountRequest: AccountRequest[] = [
     accountRequestId: 1,
     status: "PENDING",
     createdAt: "2025-01-10T10:15:30Z",
-    updateAt: "2025-01-10T10:15:30Z",
+    updatedAt: "2025-01-10T10:15:30Z",
     user: mockUser2,
   },
   {
@@ -362,7 +362,7 @@ export const mockTableAccountRequest: AccountRequest[] = [
     reviewedAt: "2025-01-12T14:22:00Z",
     reviewedBy: mockUser1,
     createdAt: "2025-01-11T09:05:10Z",
-    updateAt: "2025-01-12T14:22:00Z",
+    updatedAt: "2025-01-12T14:22:00Z",
     user: mockUser3,
   },
   {
@@ -372,7 +372,7 @@ export const mockTableAccountRequest: AccountRequest[] = [
     reviewedAt: "2025-01-15T16:40:45Z",
     reviewedBy: mockUser1,
     createdAt: "2025-01-14T08:30:00Z",
-    updateAt: "2025-01-15T16:40:45Z",
+    updatedAt: "2025-01-15T16:40:45Z",
     user: mockUser2,
   },
 ];

@@ -28,7 +28,7 @@ const BorrowedBooksSection = () => {
           Array.from({ length: 4 }).map((_, i) => (
             <AdminBookWithUserSkeleton key={i} />
           ))
-        ) : borrowedBooks.data.length > 0 ? (
+        ) : borrowedBooks && borrowedBooks.data.length > 0 ? (
           borrowedBooks.data.map((book: BorrowRecord) => (
             <div
               key={book.borrowRecordId}

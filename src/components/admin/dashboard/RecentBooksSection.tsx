@@ -41,7 +41,7 @@ const RecentBooksSection = () => {
           </>
         ) : (
           <>
-            {recentBooks.data.map((book: Book) => (
+            {recentBooks?.data.map((book: Book) => (
               <Link
                 to={`/admin/books/${book.bookId}`}
                 key={book.bookId}

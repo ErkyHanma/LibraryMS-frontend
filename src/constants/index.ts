@@ -37,7 +37,7 @@ export const BORROWED_BOOK_STATUS_STYLES: Record<
 };
 
 export const ACCOUNT_REQUEST_STATUS_STYLES: Record<
-  string | AccountRequestStatus,
+  AccountRequestStatus,
   { bg: string; text: string }
 > = {
   PENDING: {
