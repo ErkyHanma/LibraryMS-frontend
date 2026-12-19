@@ -1,6 +1,6 @@
 import PublicHeader from "@/components/shared/PublicHeader";
+import DemoLoading from "@/components/shared/DemoLoading";
 import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "@/contexts/AuthContext";
 import { ArrowUpRightIcon, BookOpen, Search, User } from "lucide-react";
 import { useEffect } from "react";
@@ -20,11 +20,7 @@ const Landing = () => {
   }, [isAuthenticated, isLoggingIn, navigate]);
 
   if (isLoggingIn) {
-    return (
-      <div className="bg-background text-foreground flex h-screen items-center justify-center">
-        <Spinner className="size-15 text-primary" />
-      </div>
-    );
+    return <DemoLoading />;
   }
 
   // Auto-login handler for the demo

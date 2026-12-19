@@ -9,7 +9,6 @@ import {
   LibraryBig,
   LogOut,
   ScanLine,
-  ScrollText,
   UserCog,
   UserPlus,
   Users,
@@ -48,6 +47,12 @@ const DASHBOARD_LINK: SidebarNavLink = {
   image: <LayoutDashboard className="h-5 w-5" />,
   route: "/admin",
   label: "Dashboard",
+};
+
+const SECURITY_AUDIT_LINK: SidebarNavLink = {
+  image: <FileText className="h-5 w-5" />,
+  route: "/admin/audit-log",
+  label: "Security Audit",
 };
 
 const ADMIN_SIDEBAR_NAV_GROUPS: SidebarNavGroup[] = [
@@ -112,18 +117,6 @@ const ADMIN_SIDEBAR_NAV_GROUPS: SidebarNavGroup[] = [
       },
     ],
   },
-  {
-    id: "administration",
-    label: "Reports",
-    icon: <ScrollText className="h-5 w-5" />,
-    links: [
-      {
-        image: <FileText className="h-5 w-5" />,
-        route: "/admin/audit-log",
-        label: "Security Audit",
-      },
-    ],
-  },
 ];
 
 const Sidebar = () => {
@@ -145,6 +138,8 @@ const Sidebar = () => {
   const isLinkActive = (route: string) => pathname.startsWith(route);
 
   const isDashboardActive = pathname === DASHBOARD_LINK.route;
+
+  const isSecurityAuditActive = isLinkActive(SECURITY_AUDIT_LINK.route);
 
   const activeGroupId = navGroups.find((group) =>
     group.links.some((link) => isLinkActive(link.route)),
@@ -283,6 +278,30 @@ const Sidebar = () => {
                 );
               })}
             </Accordion>
+
+            {!isLibrarian && (
+              <Link
+                to={SECURITY_AUDIT_LINK.route}
+                aria-current={isSecurityAuditActive ? "page" : undefined}
+                className={cn(
+                  "group mt-1 flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors duration-200 md:px-4",
+                  isSecurityAuditActive
+                    ? "bg-primary text-white shadow-md"
+                    : "hover:text-primary text-gray-700 hover:bg-transparent",
+                )}
+              >
+                <span
+                  className={
+                    isSecurityAuditActive
+                      ? "text-white"
+                      : "group-hover:text-primary text-gray-500 transition-colors"
+                  }
+                >
+                  {SECURITY_AUDIT_LINK.image}
+                </span>
+                <span>{SECURITY_AUDIT_LINK.label}</span>
+              </Link>
+            )}
           </div>
 
           {/* User Profile & Logout */}
