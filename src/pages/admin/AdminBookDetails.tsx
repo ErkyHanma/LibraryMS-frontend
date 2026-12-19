@@ -1,15 +1,20 @@
 import { Button } from "@/components/ui/button";
 
-import { BookOpen, Calendar, Edit } from "lucide-react";
-import { Link, useParams } from "react-router";
+import { BookOpen, Calendar, Edit, Trash2Icon } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router";
 import BackButton from "../../components/admin/BackButton";
 import { formatDate } from "@/lib/utils";
 import type { Category } from "@/types";
 import { useGetBookById } from "@/services/admin/queries";
+import { useDeleteBook } from "@/services/admin/mutations";
 import { Spinner } from "@/components/ui/spinner";
+import DialogWrapper from "@/components/admin/DialogWrapper";
+import { toast } from "sonner";
 
 const AdminBookDetails = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const { mutate: deleteBook, isPending } = useDeleteBook();
 
   const { data: book, isFetching } = useGetBookById(id ?? "0");
 
@@ -44,6 +49,19 @@ const AdminBookDetails = () => {
     author,
     summary,
   } = book;
+
+  const isBorrowed = availableCopies < totalCopies;
+
+  const handleDeleteBook = () => {
+    deleteBook(bookId, {
+      onSuccess: () => {
+        toast.success("Book deleted successfully!");
+        navigate("/admin/books");
+      },
+      onError: (error: Error) =>
+        toast.error(`Unable to delete book: ${error.message}`),
+    });
+  };
 
   return (
     <div className="min-h-screen w-full pt-20 pb-8 lg:pt-8">
@@ -103,12 +121,39 @@ const AdminBookDetails = () => {
                   ))}
                 </div>
               </div>
-              <Link to={`/admin/books/edit/${bookId}`}>
-                <Button className="w-full md:max-w-100" size="lg">
-                  <Edit className="mr-2 h-4 w-4" />
-                  Edit Book Details
-                </Button>
-              </Link>
+              <div className="flex flex-col gap-3 md:flex-row md:items-center">
+                <Link
+                  to={`/admin/books/edit/${bookId}`}
+                  className="md:max-w-100 md:flex-1"
+                >
+                  <Button className="w-full" size="lg">
+                    <Edit className="mr-2 h-4 w-4" />
+                    Edit Book Details
+                  </Button>
+                </Link>
+
+                <DialogWrapper
+                  type={isBorrowed ? "WARNING" : "DANGER"}
+                  title="Delete Book"
+                  description={
+                    isBorrowed
+                      ? `This book has ${totalCopies - availableCopies} copy(ies) currently borrowed. All active borrows must be returned before deleting.`
+                      : "Are you sure you want to permanently delete this book? This action cannot be undone."
+                  }
+                  btnText={isPending ? "Deleting..." : "Delete"}
+                  onConfirm={handleDeleteBook}
+                  disabled={isBorrowed || isPending}
+                >
+                  <Button
+                    variant="destructive"
+                    size="lg"
+                    className="w-full md:max-w-100 md:flex-1"
+                  >
+                    <Trash2Icon className="mr-2 h-4 w-4" />
+                    Delete Book
+                  </Button>
+                </DialogWrapper>
+              </div>
             </div>
           </section>
 
