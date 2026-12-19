@@ -1,21 +1,42 @@
-import type { EditProfileParams } from "@/types";
+import type {
+  Book,
+  BorrowingRequestDto,
+  BorrowRecord,
+  Category,
+  CreateBorrowingRequestDto,
+  EditProfileParams,
+  PaginatedResult,
+  UserProfileDto,
+} from "@/types";
 import { api } from "../axiosInstance";
 
-type BookFilters = {
+export type BookFilters = {
   category?: string[];
   author?: string[];
-  page?: string;
-  limit?: string;
+  isAvailable?: boolean;
+  order?: string;
+  page?: number;
+  limit?: number;
 };
 
-type BorrowRecordFilter = {
+export type BorrowRecordFilter = {
   order?: string;
   status?: string;
-  page?: string;
-  limit?: string;
+  page?: number;
+  limit?: number;
 };
 
-export async function getBooks(searchTerm = "", filters: BookFilters = {}) {
+export type BorrowingRequestFilter = {
+  status?: string;
+  order?: string;
+  page?: number;
+  limit?: number;
+};
+
+export async function getBooks(
+  searchTerm = "",
+  filters: BookFilters = {},
+): Promise<PaginatedResult<Book>> {
   const params = new URLSearchParams();
   if (searchTerm) params.append("search", searchTerm);
 
@@ -23,24 +44,26 @@ export async function getBooks(searchTerm = "", filters: BookFilters = {}) {
     if (Array.isArray(value)) {
       value.forEach((v) => params.append(key, v));
     } else if (value) {
-      params.append(key, value);
+      params.append(key, value.toString());
     }
   });
 
-  const res = await api.get("/books", { params });
+  const res = await api.get<PaginatedResult<Book>>("/books", { params });
   return res.data;
 }
 
-export async function getBookById(bookId: number | string) {
-  const res = await api.get(`/books/${bookId}`);
+export async function getBookById(bookId: number | string): Promise<Book> {
+  const res = await api.get<Book>(`/books/${bookId}`);
   return res.data;
 }
 
-export async function getPopularCategories(limit?: number) {
+export async function getPopularCategories(
+  limit?: number,
+): Promise<Category[]> {
   const params = new URLSearchParams();
   if (limit) params.append("limit", limit.toString());
 
-  const res = await api.get("/categories/popular", { params });
+  const res = await api.get<Category[]>("/categories/popular", { params });
   return res.data;
 }
 
@@ -48,17 +71,20 @@ export async function getBooksByCategoryId(
   categoryId: number,
   page?: number,
   limit?: number,
-) {
+): Promise<PaginatedResult<Book>> {
   const params = new URLSearchParams();
   if (page) params.append("page", page.toString());
   if (limit) params.append("limit", limit.toString());
 
-  const res = await api.get(`/books/category/${categoryId}`, { params });
+  const res = await api.get<PaginatedResult<Book>>(
+    `/books/category/${categoryId}`,
+    { params },
+  );
   return res.data;
 }
 
-export async function getUserProfile(userId: string) {
-  const res = await api.get(`/users/${userId}/profile`);
+export async function getUserProfile(userId: string): Promise<UserProfileDto> {
+  const res = await api.get<UserProfileDto>(`/users/${userId}/profile`);
   return res.data;
 }
 
@@ -66,7 +92,7 @@ export async function getBorrowedBookByUserId(
   userId: string,
   searchTerm = "",
   filters: BorrowRecordFilter = {},
-) {
+): Promise<PaginatedResult<BorrowRecord>> {
   const params = new URLSearchParams();
   if (searchTerm) params.append("search", searchTerm);
 
@@ -74,7 +100,7 @@ export async function getBorrowedBookByUserId(
     if (Array.isArray(value)) {
       value.forEach((v) => params.append(key, v));
     } else if (value) {
-      params.append(key, value);
+      params.append(key, value.toString());
     }
   });
 
@@ -83,25 +109,65 @@ export async function getBorrowedBookByUserId(
     ? `/borrowRecords/user/${userId}?${queryString}`
     : `/borrowRecords/user/${userId}`;
 
-  const res = await api.get(url);
+  const res = await api.get<PaginatedResult<BorrowRecord>>(url);
   return res.data;
 }
 
-export async function BorrowBookAction(BookId: number, userId: string) {
-  const res = await api.post("/borrowRecords", { bookId: BookId, userId });
+// Borrowing Requests
+
+export async function getMyBorrowingRequests(
+  searchTerm = "",
+  filters: BorrowingRequestFilter = {},
+): Promise<PaginatedResult<BorrowingRequestDto>> {
+  const params = new URLSearchParams();
+  if (searchTerm) params.append("search", searchTerm);
+
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value) params.append(key, value.toString());
+  });
+
+  const res = await api.get<PaginatedResult<BorrowingRequestDto>>(
+    "/borrowingRequests/my",
+    { params },
+  );
   return res.data;
 }
 
-export async function EditProfile(userId: string, params: EditProfileParams) {
+export async function createBorrowingRequest({
+  bookId,
+}: CreateBorrowingRequestDto): Promise<BorrowingRequestDto> {
+  const res = await api.post<BorrowingRequestDto>("/borrowingRequests", {
+    bookId,
+  });
+  return res.data;
+}
+
+export async function cancelBorrowingRequest(
+  borrowingRequestId: number,
+): Promise<BorrowingRequestDto> {
+  const res = await api.patch<BorrowingRequestDto>(
+    `/borrowingRequests/${borrowingRequestId}/cancel`,
+  );
+  return res.data;
+}
+
+export async function EditProfile(
+  userId: string,
+  params: EditProfileParams,
+): Promise<UserProfileDto> {
   const formData = new FormData();
   formData.append("name", params.name);
   formData.append("lastName", params.lastName);
-  if (params.ProfileImageFile) {
-    formData.append("profileImageFile", params.ProfileImageFile);
+  if (params.profileImageFile) {
+    formData.append("profileImageFile", params.profileImageFile);
   }
 
-  const res = await api.put(`/users/${userId}/profile`, formData, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
+  const res = await api.put<UserProfileDto>(
+    `/users/${userId}/profile`,
+    formData,
+    {
+      headers: { "Content-Type": "multipart/form-data" },
+    },
+  );
   return res.data;
 }

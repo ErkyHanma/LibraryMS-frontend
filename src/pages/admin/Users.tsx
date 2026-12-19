@@ -1,6 +1,7 @@
 import SearchInput from "@/components/admin/SearchInput";
 import TableSkeleton from "@/components/admin/TableSkeleton";
 import TableWrapper from "@/components/admin/TableWrapper";
+import StaffInvitationManagement from "@/components/admin/StaffInvitationManagement";
 import useDebounce from "@/hooks/useDebounce";
 import { useGetUsers } from "@/services/admin/queries";
 import { useMemo, useState } from "react";
@@ -52,7 +53,11 @@ const Users = () => {
         />
       </div>
 
-      {isFetching ? (
+      <div className="mb-8">
+        <StaffInvitationManagement />
+      </div>
+
+      {isFetching || !data ? (
         <TableSkeleton />
       ) : (
         <TableWrapper

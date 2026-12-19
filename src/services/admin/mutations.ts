@@ -3,26 +3,40 @@ import type {
   CategoryParams,
   CreateBookParams,
   EditBookParams,
+  UserRole,
   UserStatus,
+  WalkInCheckoutDto,
+  CreateStaffInvitationParams,
 } from "@/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { QUERY_KEYS } from "@/lib/queryKeys";
 import {
   ChangeAccountRequestStatus,
+  approveBorrowingRequest,
   changeUserRole,
   changeUserStatus,
+  checkoutBorrowingRequest,
+  checkoutWalkIn,
   createBook,
   deleteBook,
+  getBorrowingRequestPickupPass,
+  rejectBorrowingRequest,
   returnBorrowedBook,
   editBook,
   deleteCategory,
   createCategory,
   editCategory,
+  createStaffInvitation,
+  resendStaffInvitation,
+  revokeStaffInvitation,
 } from "./api";
 import {
   invalidateAccountRequestQueries,
   invalidateBooksQueries,
   invalidateBorrowedBooksQueries,
+  invalidateBorrowingRequestQueries,
   invalidateCategoriesQueries,
+  invalidateCheckoutQueries,
   invalidateUserQueries,
 } from "./queryInvalidation";
 
@@ -124,7 +138,7 @@ export const useChangeUserRole = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ userId, role }: { userId: string; role: string }) => {
+    mutationFn: async ({ userId, role }: { userId: string; role: UserRole }) => {
       return await changeUserRole(userId, role);
     },
     onSuccess: () => {
@@ -159,18 +173,15 @@ export const useChangeAccountRequestStatus = () => {
     mutationFn: async ({
       accountRequestId,
       status,
-      userId,
       rejectionReason,
     }: {
       accountRequestId: number;
       status: AccountRequestStatus;
-      userId: string;
       rejectionReason?: string;
     }) => {
       return await ChangeAccountRequestStatus(
         accountRequestId,
         status,
-        userId,
         rejectionReason,
       );
     },
@@ -192,6 +203,114 @@ export const useReturnBorrowedBookAction = () => {
       invalidateUserQueries(queryClient);
       invalidateBooksQueries(queryClient);
       invalidateBorrowedBooksQueries(queryClient);
+    },
+  });
+};
+
+export const useApproveBorrowingRequest = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (borrowingRequestId: number) => {
+      return await approveBorrowingRequest(borrowingRequestId);
+    },
+    onSuccess: () => {
+      invalidateBorrowingRequestQueries(queryClient);
+      invalidateBorrowedBooksQueries(queryClient);
+    },
+  });
+};
+
+export const useRejectBorrowingRequest = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({
+      borrowingRequestId,
+      rejectionReason,
+    }: {
+      borrowingRequestId: number;
+      rejectionReason?: string;
+    }) => {
+      return await rejectBorrowingRequest(borrowingRequestId, {
+        rejectionReason,
+      });
+    },
+    onSuccess: () => {
+      invalidateBorrowingRequestQueries(queryClient);
+      invalidateBorrowedBooksQueries(queryClient);
+    },
+  });
+};
+
+export const useLoadBorrowingRequestPickupPass = () => {
+  return useMutation({
+    mutationFn: async (borrowingRequestId: number) => {
+      return await getBorrowingRequestPickupPass(borrowingRequestId);
+    },
+  });
+};
+
+export const useCheckoutBorrowingRequest = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (token: string) => {
+      return await checkoutBorrowingRequest({ token });
+    },
+    onSuccess: () => {
+      invalidateCheckoutQueries(queryClient);
+    },
+  });
+};
+
+export const useCheckoutWalkIn = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (dto: WalkInCheckoutDto) => {
+      return await checkoutWalkIn(dto);
+    },
+    onSuccess: () => {
+      invalidateCheckoutQueries(queryClient);
+    },
+  });
+};
+
+export const useCreateStaffInvitation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (invitation: CreateStaffInvitationParams) =>
+      createStaffInvitation(invitation),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_STAFF_INVITATIONS] });
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_SECURITY_AUDIT] });
+      invalidateUserQueries(queryClient);
+    },
+  });
+};
+
+export const useResendStaffInvitation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (invitationId: string) => resendStaffInvitation(invitationId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_STAFF_INVITATIONS] });
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_SECURITY_AUDIT] });
+    },
+  });
+};
+
+export const useRevokeStaffInvitation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (invitationId: string) => revokeStaffInvitation(invitationId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_STAFF_INVITATIONS] });
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEYS.GET_SECURITY_AUDIT] });
     },
   });
 };

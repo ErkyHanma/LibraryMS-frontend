@@ -34,7 +34,7 @@ const Search = () => {
     () => ({
       category: activeCategories || undefined,
       isAvailable: activeIsAvailable || undefined,
-      page: currentPage || "1",
+      page: currentPage || 1,
       limit: 12, // Default 12
     }),
     [activeCategories, activeIsAvailable, currentPage],
@@ -132,6 +132,7 @@ const Search = () => {
 
   const resetAllModalFilters = () => {
     setTempCategories([]);
+    setTempIsAvailable(false);
   };
 
   const resetAllFilters = () => {
@@ -169,7 +170,11 @@ const Search = () => {
     );
   }
 
-  const hasResults = books.data.length > 0;
+  if (!books) {
+    return null;
+  }
+
+  const hasResults = books?.data.length > 0;
 
   return (
     <main className="w-full p-6 pb-24">
@@ -291,7 +296,7 @@ const Search = () => {
             <div className="my-8">
               <AppPagination
                 currentPage={currentPage}
-                totalPage={books.meta.totalPage}
+                totalPage={books?.meta?.totalPage ?? 1}
                 setPage={handleSetPage}
               />
             </div>

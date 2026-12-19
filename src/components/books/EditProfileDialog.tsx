@@ -1,4 +1,4 @@
-import type { EditProfileParams, User } from "@/types";
+import type { EditProfileParams, UserProfileDto } from "@/types";
 import { Edit2Icon } from "lucide-react";
 import UserAvatar from "../shared/UserAvatar";
 import { Button } from "../ui/button";
@@ -19,12 +19,13 @@ import { editUserSchema } from "@/lib/validation";
 import type z from "zod";
 import { DialogTitle } from "@radix-ui/react-dialog";
 import { useAuth } from "@/contexts/AuthContext";
+import { ApiError } from "@/services/apiError";
 
 const EditProfileDialog = ({
   user,
   children,
 }: {
-  user: User;
+  user: UserProfileDto;
   children: ReactNode;
 }) => {
   const [open, setOpen] = useState(false);
@@ -87,7 +88,7 @@ const EditProfileDialog = ({
     const payload: EditProfileParams = {
       name: data.name,
       lastName: data.lastName,
-      ProfileImageFile: file ?? undefined,
+      profileImageFile: file ?? undefined,
     };
 
     editProfile(
@@ -96,8 +97,12 @@ const EditProfileDialog = ({
         onSuccess: () => {
           toast.success("Profile updated successfully");
         },
-        onError: (error: Error) => {
-          toast.error(`Update Failed ${error.message}`);
+        onError: (error) => {
+          toast.error(
+            error instanceof ApiError
+              ? error.getUserMessage()
+              : "Could not update your profile. Please try again.",
+          );
         },
         onSettled: () => {
           setOpen(false);

@@ -32,6 +32,8 @@ const Login = () => {
 
       if (result?.user.role.toUpperCase() === "ADMIN") {
         navigate("/admin");
+      } else if (result?.user.role.toUpperCase() === "LIBRARIAN") {
+        navigate("/admin/borrowing-requests");
       } else {
         navigate("/home");
       }

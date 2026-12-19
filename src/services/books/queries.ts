@@ -7,11 +7,21 @@ import {
   getPopularCategories,
   getUserProfile,
   getBorrowedBookByUserId,
+  getMyBorrowingRequests,
+} from "./api";
+import type {
+  BookFilters,
+  BorrowingRequestFilter,
+  BorrowRecordFilter,
 } from "./api";
 import { QUERY_KEYS } from "@/lib/queryKeys";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
-export function useGetBooks(searchTerm = "", filters = {}, enabled = true) {
+export function useGetBooks(
+  searchTerm = "",
+  filters: BookFilters = {},
+  enabled = true,
+) {
   const { isAuthenticated } = useAuth();
 
   return useQuery({
@@ -25,7 +35,10 @@ export function useGetBooks(searchTerm = "", filters = {}, enabled = true) {
   });
 }
 
-export function useGetBooksSuspense(searchTerm = "", filters = {}) {
+export function useGetBooksSuspense(
+  searchTerm = "",
+  filters: BookFilters = {},
+) {
   return useSuspenseQuery({
     queryKey: [QUERY_KEYS.GET_BOOKS, searchTerm, filters],
     queryFn: () => getBooks(searchTerm, filters),
@@ -101,7 +114,7 @@ export function useGetUserProfile(userId: string, enabled = true) {
 export function useGetBorrowedRecordsByUserId(
   userId: string,
   searchTerm = "",
-  filters = {},
+  filters: BorrowRecordFilter = {},
   enabled = true,
 ) {
   const { isAuthenticated } = useAuth();
@@ -114,6 +127,30 @@ export function useGetBorrowedRecordsByUserId(
       filters,
     ],
     queryFn: () => getBorrowedBookByUserId(userId, searchTerm, filters),
+    enabled: enabled && isAuthenticated,
+    staleTime: Infinity,
+    gcTime: 5 * 60 * 1000,
+    retry: 1,
+    refetchOnMount: true,
+  });
+}
+
+export function useGetMyBorrowingRequests(
+  userId: string,
+  searchTerm = "",
+  filters: BorrowingRequestFilter = {},
+  enabled = true,
+) {
+  const { isAuthenticated } = useAuth();
+
+  return useQuery({
+    queryKey: [
+      QUERY_KEYS.GET_MY_BORROWING_REQUESTS,
+      userId,
+      searchTerm,
+      filters,
+    ],
+    queryFn: () => getMyBorrowingRequests(searchTerm, filters),
     enabled: enabled && isAuthenticated,
     staleTime: Infinity,
     gcTime: 5 * 60 * 1000,

@@ -59,24 +59,6 @@
   .thin-scrollbar::-webkit-scrollbar-thumb:hover {
     background: #9ca3af;
   }
-
-  /* 
-    ACTIVE: {
-      bg: "bg-indigo-50",
-      text: "text-indigo-700",
-    },
-    RETURNED: {
-      bg: "bg-green-50",
-      text: "text-green-700",
-    },
-    OVERDUE: {
-      bg: "bg-red-50",
-      text: "text-red-700",
-    },
-    "LATE RETURN": {
-      bg: "bg-pink-50",
-      text: "text-pink-700",
-    }, */
 }
 
 .glassmorphism {
@@ -111,9 +93,21 @@
   color: var(--color-white) !important;
 }
 
+.toast-error-custom [data-close-button]:hover {
+  background: var(--color-white) !important;
+  border-color: var(--normal-border) !important;
+  color: var(--color-red-600) !important;
+}
+
 /* Success toast close button */
 .toast-success-custom [data-close-button] {
   color: var(--color-white) !important;
+}
+
+.toast-success-custom [data-close-button]:hover {
+  background: var(--color-white) !important;
+  border-color: var(--normal-border) !important;
+  color: var(--color-green-700) !important;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -180,6 +174,26 @@
 
   --animate-fade-in: fade-in 1s ease-out forwards;
   --animate-slide-up: slide-up 1s ease-out forwards;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
 
   /* Status Colors - Background*/
   --background-color-status-active: #eef2ff;

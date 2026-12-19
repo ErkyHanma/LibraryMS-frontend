@@ -1,5 +1,5 @@
 import type { Book } from "@/types";
-import BorrowBookBtnAction from "./BorrowBookBtnAction";
+import BorrowingRequestBtnAction from "./BorrowingRequestBtnAction";
 import { Link } from "react-router";
 import { Button } from "../ui/button";
 
@@ -97,7 +97,7 @@ const BookOverview = ({ book, isHome = false }: Props) => {
         </p>
 
         <div className="flex gap-4 pt-2">
-          <BorrowBookBtnAction bookId={bookId} bookTitle={title} />
+          <BorrowingRequestBtnAction bookId={bookId} bookTitle={title} />
           {isHome && (
             <Link to={"/search"}>
               <Button className="px-3 py-5 sm:px-6" variant={"outline"}>

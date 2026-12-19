@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import {
   getAccountRequest,
   getBorrowedBooks,
+  getBorrowingRequestById,
+  getBorrowingRequests,
   getDashboard,
   getBooks,
   getUsers,
@@ -10,6 +12,14 @@ import {
   getBookById,
   getAccountRequestById,
   getCategoriesWithPagination,
+  getStaffInvitations,
+  getSecurityAuditEvents,
+} from "./api";
+import type {
+  AdminBookFilter,
+  BorrowingRequestFilter,
+  FilterWithStatus,
+  PaginationFilter,
 } from "./api";
 import { QUERY_KEYS } from "@/lib/queryKeys";
 
@@ -27,7 +37,11 @@ export function useGetDashboard(enabled = true) {
   });
 }
 
-export function useGetBooks(searchTerm = "", filters = {}, enabled = true) {
+export function useGetBooks(
+  searchTerm = "",
+  filters: AdminBookFilter = {},
+  enabled = true,
+) {
   const { isAuthenticated } = useAuth();
 
   return useQuery({
@@ -59,7 +73,7 @@ export function useGetBookById(bookId: number | string, enabled = true) {
 
 export function useGetAccountRequest(
   searchTerm = "",
-  filters = {},
+  filters: FilterWithStatus = {},
   enabled = true,
 ) {
   const { isAuthenticated } = useAuth();
@@ -77,7 +91,7 @@ export function useGetAccountRequest(
 
 export function useGetBorrowedBooks(
   searchTerm = "",
-  filters = {},
+  filters: FilterWithStatus = {},
   enabled = true,
 ) {
   const { isAuthenticated } = useAuth();
@@ -95,7 +109,11 @@ export function useGetBorrowedBooks(
   });
 }
 
-export function useGetUsers(searchTerm = "", filters = {}, enabled = true) {
+export function useGetUsers(
+  searchTerm = "",
+  filters: FilterWithStatus = {},
+  enabled = true,
+) {
   const { isAuthenticated } = useAuth();
 
   return useQuery({
@@ -127,7 +145,7 @@ export function useGetCategories(enabled = true) {
 
 export function useGetCategoriesWithPagination(
   searchTerm = "",
-  filters = {},
+  filters: PaginationFilter = {},
   enabled = true,
 ) {
   const { isAuthenticated } = useAuth();
@@ -159,5 +177,60 @@ export function useGetAccountRequestById(
     gcTime: 5 * 60 * 1000,
     retry: 1,
     refetchOnMount: true,
+  });
+}
+
+export function useGetBorrowingRequests(
+  searchTerm = "",
+  filters: BorrowingRequestFilter = {},
+  enabled = true,
+) {
+  const { isAuthenticated } = useAuth();
+
+  return useQuery({
+    queryKey: [QUERY_KEYS.GET_BORROWING_REQUESTS, searchTerm, filters],
+    queryFn: async () => getBorrowingRequests(searchTerm, filters),
+    enabled: enabled && isAuthenticated,
+    staleTime: Infinity,
+    gcTime: 5 * 60 * 1000,
+    retry: 1,
+    refetchOnMount: true,
+  });
+}
+
+export function useGetBorrowingRequestById(
+  borrowingRequestId: number,
+  enabled = true,
+) {
+  const { isAuthenticated } = useAuth();
+
+  return useQuery({
+    queryKey: [QUERY_KEYS.GET_BORROWING_REQUEST_BY_ID, borrowingRequestId],
+    queryFn: async () => getBorrowingRequestById(borrowingRequestId),
+    enabled: enabled && isAuthenticated,
+    staleTime: Infinity,
+    gcTime: 5 * 60 * 1000,
+    retry: 1,
+    refetchOnMount: true,
+  });
+}
+
+export function useGetStaffInvitations(enabled = true) {
+  const { isAuthenticated } = useAuth();
+
+  return useQuery({
+    queryKey: [QUERY_KEYS.GET_STAFF_INVITATIONS],
+    queryFn: getStaffInvitations,
+    enabled: enabled && isAuthenticated,
+  });
+}
+
+export function useGetSecurityAuditEvents(page = 1, limit = 25, enabled = true) {
+  const { isAuthenticated } = useAuth();
+
+  return useQuery({
+    queryKey: [QUERY_KEYS.GET_SECURITY_AUDIT, page, limit],
+    queryFn: () => getSecurityAuditEvents(page, limit),
+    enabled: enabled && isAuthenticated,
   });
 }

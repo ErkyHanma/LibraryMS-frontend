@@ -20,13 +20,20 @@ export function ErrorState({
 }: ErrorStateProps) {
   const navigate = useNavigate();
 
-  const isStatusKnow = status === 404 || status === 500;
+  const isPermissionError = status === 401 || status === 403;
+  const isStatusKnown = status === 403 || status === 404 || status === 500;
+
+  const getStatusTitle = () => {
+    if (status === 404) return "Not Found";
+    if (status === 403) return "Access denied";
+    return title;
+  };
 
   return (
     <main className="flex min-h-[60vh] items-center justify-center p-6">
       <div className="flex w-full max-w-md flex-col items-center justify-center text-center">
         {/* Show status if well-known, otherwise show icon */}
-        {isStatusKnow ? (
+        {isStatusKnown ? (
           <h1 className="text-destructive text-8xl leading-none font-bold md:text-9xl">
             {status}
           </h1>
@@ -42,7 +49,7 @@ export function ErrorState({
 
         {/* Title */}
         <p className="text-foreground text-2xl font-bold md:text-3xl">
-          {status === 404 ? "Not Found" : title}
+          {getStatusTitle()}
         </p>
 
         {/* Message */}
@@ -72,7 +79,7 @@ export function ErrorState({
             </button>
           )}
 
-          {onRetry && (
+          {onRetry && !isPermissionError && (
             <button
               onClick={onRetry}
               className="border-border hover:bg-muted text-foreground flex items-center gap-2 rounded-md border px-6 py-2.5 text-sm font-medium transition-all duration-150 active:scale-95"

@@ -16,7 +16,6 @@ import {
 import { Button } from "../ui/button";
 import { Textarea } from "../ui/textarea";
 import { Label } from "../ui/label";
-import { useAuth } from "@/contexts/AuthContext";
 
 const AccountRequestActionCell = ({
   status,
@@ -27,7 +26,6 @@ const AccountRequestActionCell = ({
 }) => {
   const [open, setOpen] = useState(false);
   const [rejectionReason, setRejectionReason] = useState<string | undefined>();
-  const { user } = useAuth();
   const { mutate: changeStatus, isPending } = useChangeAccountRequestStatus();
 
   const isNotResponded = status.toUpperCase() === "PENDING";
@@ -36,13 +34,12 @@ const AccountRequestActionCell = ({
     newStatus: AccountRequestStatus,
     rejectionReason?: string,
   ) => {
-    if (!isNotResponded || !user) return;
+    if (!isNotResponded) return;
 
     changeStatus(
       {
         accountRequestId,
         status: newStatus,
-        userId: user?.id,
         rejectionReason: rejectionReason,
       },
       {

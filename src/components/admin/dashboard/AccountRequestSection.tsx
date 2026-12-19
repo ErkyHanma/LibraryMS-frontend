@@ -11,8 +11,8 @@ const AccountRequestSection = () => {
   });
 
   return (
-    <section className="flex max-h-50 w-full flex-col rounded-lg bg-white px-4 py-4 shadow-sm">
-      <div className="mb-4 flex w-full items-center justify-between">
+    <section className="flex max-h-50 w-full flex-col rounded-lg bg-white px-4 py-4 shadow-sm md:max-h-none md:min-h-0 md:flex-1">
+      <div className="mb-2 flex w-full items-center justify-between">
         <h1 className="text-xl font-[550]">Account Requests</h1>
         <Link
           to={"/admin/account-requests"}
@@ -23,13 +23,13 @@ const AccountRequestSection = () => {
       </div>
 
       {isFetching ? (
-        <div className="hide-scrollbar grid grid-cols-2 gap-4 overflow-y-auto lg:grid-cols-3">
+        <div className="hide-scrollbar grid min-h-0 flex-1 grid-cols-2 gap-4 overflow-y-auto overscroll-contain lg:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
             <UserCardSkeleton key={i} />
           ))}
         </div>
-      ) : accountRequest.data.length > 0 ? (
-        <div className="hide-scrollbar grid grid-cols-2 gap-4 overflow-y-auto lg:grid-cols-3">
+      ) : accountRequest && accountRequest.data.length > 0 ? (
+        <div className="hide-scrollbar grid min-h-0 flex-1 grid-cols-2 gap-4 overflow-y-auto overscroll-contain lg:grid-cols-3">
           {accountRequest.data.map((request: AccountRequest) => {
             if (!request.user) return null;
 
@@ -48,10 +48,10 @@ const AccountRequestSection = () => {
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center text-center">
-          <div className="bg-primary/10 flex h-16 w-16 items-center justify-center rounded-full">
-            <UserRound className="size-10 text-white" />
+          <div className="bg-primary/10 flex h-13 w-13 items-center justify-center rounded-full">
+            <UserRound className="size-8 text-white" />
           </div>
-          <h3 className="mt-2 mb-1 text-xl font-semibold text-gray-900">
+          <h3 className="mt-1 text-lg font-semibold text-gray-900">
             No Pending Account Requests
           </h3>
           <p className="text-sm text-gray-500">

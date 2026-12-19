@@ -4,8 +4,11 @@ import TableWrapper from "@/components/admin/TableWrapper";
 import useDebounce from "@/hooks/useDebounce";
 import { useGetBorrowedBooks } from "@/services/admin/queries";
 import { useMemo, useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
 
 const BorrowedBooks = () => {
+  const { user } = useAuth();
+  const isLibrarian = user?.role.toUpperCase() === "LIBRARIAN";
   const [searchTerm, setSearchTerm] = useState("");
   const [page, setPage] = useState(1);
   const [order, setOrder] = useState("desc");
@@ -55,7 +58,7 @@ const BorrowedBooks = () => {
         />
       </div>
 
-      {isFetching ? (
+      {isFetching || !data ? (
         <TableSkeleton />
       ) : (
         <TableWrapper
@@ -64,8 +67,8 @@ const BorrowedBooks = () => {
           type="BorrowedBooks"
           setOrder={handleOrderChange}
           order={order}
-          status={status}
-          setStatus={handleStatusChange}
+          status={isLibrarian ? undefined : status}
+          setStatus={isLibrarian ? undefined : handleStatusChange}
           setPage={setPage}
         />
       )}

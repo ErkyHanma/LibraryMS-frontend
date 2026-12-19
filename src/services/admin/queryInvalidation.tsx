@@ -59,6 +59,33 @@ export function invalidateBorrowedBooksQueries(queryClient: QueryClient) {
   });
 }
 
+export function invalidateBorrowingRequestQueries(queryClient: QueryClient) {
+  queryClient.invalidateQueries({
+    queryKey: [QUERY_KEYS.GET_MY_BORROWING_REQUESTS],
+    exact: false,
+    refetchType: "active",
+  });
+
+  queryClient.invalidateQueries({
+    queryKey: [QUERY_KEYS.GET_BORROWING_REQUESTS],
+    exact: false,
+    refetchType: "active",
+  });
+
+  queryClient.invalidateQueries({
+    queryKey: [QUERY_KEYS.GET_BORROWING_REQUEST_BY_ID],
+    exact: false,
+    refetchType: "active",
+  });
+}
+
+export function invalidateCheckoutQueries(queryClient: QueryClient) {
+  invalidateBorrowingRequestQueries(queryClient);
+  invalidateBorrowedBooksQueries(queryClient);
+  invalidateBooksQueries(queryClient);
+  invalidateUserQueries(queryClient);
+}
+
 export function invalidateUserQueries(queryClient: QueryClient) {
   queryClient.invalidateQueries({
     queryKey: [QUERY_KEYS.GET_USERS],

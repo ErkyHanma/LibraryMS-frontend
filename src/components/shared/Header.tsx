@@ -8,6 +8,7 @@ import { ShieldCheck } from "lucide-react";
 const Header = () => {
   const { pathname } = useLocation();
   const { user, logout } = useAuth();
+  const isLibrarian = user?.role.toUpperCase() === "LIBRARIAN";
 
   return (
     <header className="fixed top-0 z-50 w-full bg-white">
@@ -23,7 +24,10 @@ const Header = () => {
               {label}
             </Link>
           ))}
-          <Link to={"/profile"} className="flex items-center gap-1">
+          <Link
+            to={isLibrarian ? "/admin/borrowing-requests" : "/profile"}
+            className="flex items-center gap-1"
+          >
             <UserAvatar
               fullname={user?.name + " " + (user?.lastName ?? "")}
               profileImageUrl={user?.profileImageUrl ?? ""}
@@ -36,7 +40,8 @@ const Header = () => {
           </Link>
 
           <div className="flex gap-1">
-            {user?.role.toUpperCase() === "ADMIN" && (
+            {(user?.role.toUpperCase() === "ADMIN" ||
+              user?.role.toUpperCase() === "LIBRARIAN") && (
               <>
                 <Link
                   to="/admin"
@@ -45,7 +50,7 @@ const Header = () => {
                 >
                   <ShieldCheck className="text-primary size-6 transition-transform duration-200 group-hover:scale-110" />
                   <span className="text-primary hidden text-sm font-semibold md:inline">
-                    Admin
+                    {user.role.toUpperCase() === "ADMIN" ? "Admin" : "Staff"}
                   </span>
                 </Link>
               </>

@@ -13,6 +13,9 @@ import Profile from "./pages/books/Profile.tsx";
 import Users from "./pages/admin/Users.tsx";
 import Books from "./pages/admin/Books.tsx";
 import BorrowedBooks from "./pages/admin/BorrowedBooks.tsx";
+import Checkout from "./pages/admin/Checkout.tsx";
+import BorrowingRequests from "./pages/admin/BorrowingRequests.tsx";
+import BorrowingRequestDetail from "./pages/admin/BorrowingRequestDetail.tsx";
 import AccountRequest from "./pages/admin/AccountRequest.tsx";
 import AdminBookDetails from "./pages/admin/AdminBookDetails.tsx";
 import CreateBook from "./pages/admin/CreateBook.tsx";
@@ -21,6 +24,8 @@ import ErrorBoundary from "./components/shared/ErrorBoundary.tsx";
 import AccountRequestDetail from "./pages/admin/AccountRequestDetail.tsx";
 import Categories from "./pages/admin/Categories.tsx";
 import Landing from "./pages/Landing.tsx";
+import AcceptStaffInvitation from "./pages/auth/AcceptStaffInvitation.tsx";
+import AuditLog from "./pages/admin/AuditLog.tsx";
 
 const router = createBrowserRouter([
   {
@@ -29,6 +34,11 @@ const router = createBrowserRouter([
     ErrorBoundary: ErrorBoundary,
     children: [
       { index: true, path: "/", Component: Landing },
+
+      {
+        path: "auth/accept-staff-invitation",
+        Component: AcceptStaffInvitation,
+      },
 
       {
         Component: AuthLayout,
@@ -56,12 +66,22 @@ const router = createBrowserRouter([
           { path: "admin/books/:id", Component: AdminBookDetails },
           { path: "admin/books/edit/:id", Component: EditBook },
           { path: "admin/borrowed-books", Component: BorrowedBooks },
+          { path: "admin/checkout", Component: Checkout },
+          {
+            path: "admin/borrowing-requests",
+            Component: BorrowingRequests,
+          },
+          {
+            path: "admin/borrowing-requests/:id",
+            Component: BorrowingRequestDetail,
+          },
           { path: "admin/account-requests", Component: AccountRequest },
           {
             path: "admin/account-requests/:id",
             Component: AccountRequestDetail,
           },
-          { path: "admin/books/categories", Component: Categories },
+          { path: "admin/categories", Component: Categories },
+          { path: "admin/audit-log", Component: AuditLog },
         ],
       },
     ],

@@ -1,7 +1,25 @@
-import axios from "axios";
+import axios, {
+  type AxiosError,
+  type InternalAxiosRequestConfig,
+} from "axios";
+import type { ApiProblemDetails, JwtResponseDto } from "@/types";
 import { ApiError } from "./apiError";
+import {
+  clearStoredSession,
+  getAccessToken,
+  refreshSession,
+} from "./auth/session";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL;
+
+type ErrorResponseData = Partial<ApiProblemDetails> &
+  Partial<JwtResponseDto> & {
+    message?: string;
+  };
+
+type RetryableRequestConfig = InternalAxiosRequestConfig & {
+  _retry?: boolean;
+};
 
 export const api = axios.create({
   baseURL: API_URL,
@@ -10,7 +28,7 @@ export const api = axios.create({
 
 // Request interceptor — attach access token to every request
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("accessToken");
+  const token = getAccessToken();
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
@@ -18,37 +36,28 @@ api.interceptors.request.use((config) => {
 // Response interceptor to handle token refresh
 api.interceptors.response.use(
   (response) => response,
-  async (error) => {
+  async (error: AxiosError<ErrorResponseData>) => {
     const status = error.response?.status;
-    const originalRequest = error.config;
-
-    console.log(error.response);
+    const originalRequest = error.config as RetryableRequestConfig | undefined;
 
     // If 401 and not already retried, attempt refresh
     if (
       status === 401 &&
-      error.response.data.Error === "You are not Authorized" &&
+      error.response?.data?.Error === "You are not Authorized" &&
+      originalRequest &&
       !originalRequest._retry
     ) {
       originalRequest._retry = true;
 
       try {
-        const refreshToken = localStorage.getItem("refreshToken");
+        const accessToken = await refreshSession();
 
-        const res = await axios.post(`${API_URL}/auth/refresh-token`, {
-          refreshToken,
-        });
-
-        localStorage.setItem("accessToken", res.data.accessToken);
-        localStorage.setItem("refreshToken", res.data.refreshToken);
-        originalRequest.headers["Authorization"] =
-          `Bearer ${res.data.accessToken}`;
+        originalRequest.headers["Authorization"] = `Bearer ${accessToken}`;
 
         return api(originalRequest);
-      } catch (_refreshError) {
+      } catch {
         // Refresh failed — clear tokens and redirect to login
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("refreshToken");
+        clearStoredSession();
         window.location.href = "/auth/login";
         return Promise.reject(
           new ApiError("Session expired, please log in again", 401),

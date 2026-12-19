@@ -10,7 +10,7 @@ const RecentBooksSection = () => {
   const { data: recentBooks, isFetching } = useGetBooks("", { order: "desc" });
 
   return (
-    <section className="mb-4 flex max-h-142 w-full flex-col rounded-lg bg-white p-4 shadow-sm">
+    <section className="mb-4 flex max-h-142 w-full flex-col rounded-lg bg-white p-4 shadow-sm lg:mb-0 lg:max-h-none lg:min-h-0 lg:flex-1">
       <div className="mb-4 flex w-full items-center justify-between">
         <h1 className="text-xl font-[550]">Recently added books</h1>
         <Link
@@ -32,7 +32,7 @@ const RecentBooksSection = () => {
         <p className="text-base font-medium text-gray-900">Add new book</p>
       </Link>
 
-      <div className="hide-scrollbar flex flex-col gap-3 divide-y overflow-y-auto">
+      <div className="hide-scrollbar flex min-h-0 flex-1 flex-col gap-3 divide-y overflow-y-auto overscroll-contain">
         {isFetching ? (
           <>
             {Array.from({ length: 4 }).map((_, i) => (
@@ -41,7 +41,7 @@ const RecentBooksSection = () => {
           </>
         ) : (
           <>
-            {recentBooks.data.map((book: Book) => (
+            {recentBooks?.data.map((book: Book) => (
               <Link
                 to={`/admin/books/${book.bookId}`}
                 key={book.bookId}

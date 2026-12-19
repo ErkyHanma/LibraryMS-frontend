@@ -61,7 +61,7 @@ const AccountRequest = () => {
         />
       </div>
 
-      {isFetching ? (
+      {isFetching || !data ? (
         <TableSkeleton />
       ) : (
         <TableWrapper

@@ -12,7 +12,7 @@ const BorrowedBooksSection = () => {
   });
 
   return (
-    <section className="flex h-100 max-h-100 w-full flex-col rounded-lg bg-white p-4 shadow-sm md:max-h-88">
+    <section className="flex h-100 max-h-100 w-full flex-col rounded-lg bg-white p-4 shadow-sm lg:h-auto lg:max-h-none lg:min-h-0 lg:flex-1">
       <div className="mb-4 flex w-full shrink items-center justify-between">
         <h1 className="text-xl font-[550]">Borrowed Books</h1>
         <Link
@@ -23,12 +23,12 @@ const BorrowedBooksSection = () => {
         </Link>
       </div>
 
-      <div className="hide-scrollbar flex h-full flex-col gap-3 overflow-y-scroll">
+      <div className="hide-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-scroll overscroll-contain">
         {isFetching ? (
           Array.from({ length: 4 }).map((_, i) => (
             <AdminBookWithUserSkeleton key={i} />
           ))
-        ) : borrowedBooks.data.length > 0 ? (
+        ) : borrowedBooks && borrowedBooks.data.length > 0 ? (
           borrowedBooks.data.map((book: BorrowRecord) => (
             <div
               key={book.borrowRecordId}
@@ -53,7 +53,6 @@ const BorrowedBooksSection = () => {
                         <span className="flex items-center gap-1 truncate">
                           <UserAvatar
                             fullname={book.user.name + " " + book.user.lastName}
-                            profileImageUrl={book.user.profileImageUrl}
                             width={26}
                             height={26}
                             textSize={13}

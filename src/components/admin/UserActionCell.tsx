@@ -12,12 +12,12 @@ const UserActionCell = ({
   status,
 }: {
   userId: string;
-  status: string;
+  status: UserStatus;
 }) => {
   const { user } = useAuth();
   const { mutate: changeStatus, isPending } = useChangeUserStatus();
 
-  const isBlocked = status.toLowerCase() === "blocked";
+  const isBlocked = status.toUpperCase() === "BLOCKED";
   const isSelfAction = user?.id === userId;
   const isDisabled = isPending || isSelfAction;
 

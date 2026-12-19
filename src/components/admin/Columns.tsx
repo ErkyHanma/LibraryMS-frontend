@@ -2,10 +2,13 @@
 
 import type {
   AccountRequest,
+  AccountRequestStatus,
   Book,
+  BorrowingRequestDto,
   BorrowRecord,
   Category,
   TableUser,
+  UserStatus,
 } from "@/types";
 import { capitalize, formatDate, getBorrowStatus } from "@/lib/utils";
 import type { ColumnDef } from "@tanstack/react-table";
@@ -15,10 +18,12 @@ import BookActionsCell from "./BookActionCell";
 import {
   ACCOUNT_REQUEST_STATUS_STYLES,
   BORROWED_BOOK_STATUS_STYLES,
+  BORROWING_REQUEST_STATUS_STYLES,
 } from "@/constants";
 import UserActionCell from "./UserActionCell";
 import AccountRequestActionCell from "./AccountRequestActionCell";
 import BorrowedBooksActionCell from "./BorrowedBooksActionCell";
+import BorrowingRequestActionCell from "./BorrowingRequestActionCell";
 import CategoryActionCell from "./CategoryActionCell";
 import RoleCell from "./RoleCell";
 
@@ -59,7 +64,11 @@ export const usersColumns: ColumnDef<TableUser>[] = [
     accessorKey: "role",
     header: "Role",
     cell: ({ row }) => (
-      <RoleCell userId={row.original.id} userRole={row.getValue("role")} />
+      <RoleCell
+        userId={row.original.id}
+        userRole={row.original.role}
+        userStatus={row.original.status}
+      />
     ),
   },
   {
@@ -70,27 +79,30 @@ export const usersColumns: ColumnDef<TableUser>[] = [
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => {
-      const status = row.getValue("status") as string;
+      const status = row.original.status.toUpperCase() as UserStatus;
 
-      const statusConfig = {
-        Approved: {
+      const statusConfig: Record<
+        UserStatus,
+        { bg: string; text: string; label: string }
+      > = {
+        APPROVED: {
           bg: "bg-green-100",
           text: "text-green-700",
           label: "Approved",
         },
-        Blocked: {
+        BLOCKED: {
           bg: "bg-red-100",
           text: "text-red-700",
           label: "Blocked",
         },
-        Pending: {
+        PENDING: {
           bg: "bg-yellow-100",
           text: "text-yellow-700",
           label: "Pending",
         },
       };
 
-      const config = statusConfig[status as keyof typeof statusConfig] || {
+      const config = statusConfig[status] ?? {
         bg: "bg-gray-100",
         text: "text-gray-700",
         label: status,
@@ -193,7 +205,7 @@ export const borrowedBooksColumns: ColumnDef<BorrowRecord>[] = [
       return (
         <div className="flex items-center gap-2">
           <img
-            className="h-auto w-10 min-h-12 rounded-xs object-cover"
+            className="h-auto min-h-12 w-10 rounded-xs object-cover"
             src={coverUrl}
             alt={`${title} cover`}
           />
@@ -207,18 +219,16 @@ export const borrowedBooksColumns: ColumnDef<BorrowRecord>[] = [
     cell: ({ row }) => {
       const name = row.original.user.name;
       const lastName = row.original.user.lastName;
-      const email = row.original.user.email;
-      const profileImageUrl = row.original.user.profileImageUrl;
+      const universityId = row.original.user.universityId;
 
       return (
         <div className="flex flex-row items-center gap-2">
           <UserAvatar
             fullname={name + " " + lastName}
-            profileImageUrl={profileImageUrl}
           />
           <div className="flex flex-col">
             <h5 className="font-semibold">{name + " " + lastName}</h5>
-            <p className="text-sm text-gray-400">{email}</p>
+            <p className="text-sm text-gray-400">{universityId}</p>
           </div>
         </div>
       );
@@ -283,6 +293,81 @@ export const borrowedBooksColumns: ColumnDef<BorrowRecord>[] = [
   },
 ];
 
+export const borrowingRequestsColumns: ColumnDef<BorrowingRequestDto>[] = [
+  {
+    header: "Book",
+    cell: ({ row }) => {
+      const book = row.original.book;
+
+      return (
+        <h5 className={book ? "truncate font-semibold" : "text-gray-400"}>
+          {book?.title ?? "Unknown book"}
+        </h5>
+      );
+    },
+  },
+  {
+    header: "User",
+    cell: ({ row }) => {
+      const user = row.original.user;
+
+      if (!user) {
+        return <span className="text-gray-400">Unknown user</span>;
+      }
+
+      return (
+        <div className="flex flex-row items-center gap-2">
+          <UserAvatar
+            fullname={`${user.name} ${user.lastName}`}
+          />
+          <div className="flex flex-col">
+            <h5 className="font-semibold">{`${user.name} ${user.lastName}`}</h5>
+            <p className="text-sm text-gray-400">{user.universityId}</p>
+          </div>
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "status",
+    header: "Status",
+    cell: ({ row }) => {
+      const style = BORROWING_REQUEST_STATUS_STYLES[row.original.status];
+
+      return (
+        <span
+          className={`${style.bg} ${style.text} rounded-2xl px-2.5 py-0.5 text-sm font-medium`}
+        >
+          {row.original.status}
+        </span>
+      );
+    },
+  },
+  {
+    accessorKey: "requestedAt",
+    header: "Request Date",
+    cell: ({ row }) => <div>{formatDate(row.getValue("requestedAt"))}</div>,
+  },
+  {
+    accessorKey: "reviewedAt",
+    header: "Review Date",
+    cell: ({ row }) => <div>{formatDate(row.getValue("reviewedAt"))}</div>,
+  },
+  {
+    accessorKey: "pickupExpiresAt",
+    header: "Pickup Deadline",
+    cell: ({ row }) => <div>{formatDate(row.getValue("pickupExpiresAt"))}</div>,
+  },
+  {
+    header: "Action",
+    cell: ({ row }) => (
+      <BorrowingRequestActionCell
+        borrowingRequestId={row.original.borrowingRequestId}
+      />
+    ),
+  },
+];
+
 export const accountRequestsColumns: ColumnDef<AccountRequest>[] = [
   {
     accessorKey: "userInfo",
@@ -330,7 +415,7 @@ export const accountRequestsColumns: ColumnDef<AccountRequest>[] = [
     accessorKey: "status",
     header: "Status",
     cell: ({ row }) => {
-      const status = row.original.status.toUpperCase();
+      const status = row.original.status.toUpperCase() as AccountRequestStatus;
       const currentStyle = ACCOUNT_REQUEST_STATUS_STYLES[status];
 
       return (

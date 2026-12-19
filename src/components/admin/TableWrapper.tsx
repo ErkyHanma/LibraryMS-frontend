@@ -2,7 +2,9 @@ import type {
   AccountRequest,
   Pagination,
   Book,
+  BorrowingRequestDto,
   BorrowRecord,
+  Category,
   TableUser,
 } from "@/types";
 import {
@@ -14,6 +16,7 @@ import {
   accountRequestsColumns,
   booksColumns,
   borrowedBooksColumns,
+  borrowingRequestsColumns,
   categoriesColumns,
   usersColumns,
 } from "./Columns";
@@ -42,7 +45,13 @@ import CategoryForm from "./forms/CategoryForm";
 interface TableWrapperProps<T> {
   data: T[];
   meta?: Pagination;
-  type: "Books" | "Users" | "BorrowedBooks" | "AccountRequests" | "Categories";
+  type:
+    | "Books"
+    | "Users"
+    | "BorrowedBooks"
+    | "BorrowingRequests"
+    | "AccountRequests"
+    | "Categories";
   order?: string;
   setOrder?: (order: string) => void;
   status?: string;
@@ -105,12 +114,50 @@ const STATUS_FILTER_CONFIGS: Record<
       icon: <XCircle className="h-4 w-4" />,
     },
   ],
+  BorrowingRequests: [
+    {
+      value: "ALL",
+      label: "All",
+      icon: <ListFilter className="h-4 w-4" />,
+    },
+    {
+      value: "Pending",
+      label: "Pending",
+      icon: <Hourglass className="h-4 w-4" />,
+    },
+    {
+      value: "Approved",
+      label: "Approved",
+      icon: <CheckCircle className="h-4 w-4" />,
+    },
+    {
+      value: "Rejected",
+      label: "Rejected",
+      icon: <XCircle className="h-4 w-4" />,
+    },
+    {
+      value: "Cancelled",
+      label: "Cancelled",
+      icon: <Ban className="h-4 w-4" />,
+    },
+    {
+      value: "Expired",
+      label: "Expired",
+      icon: <Clock className="h-4 w-4" />,
+    },
+    {
+      value: "Fulfilled",
+      label: "Fulfilled",
+      icon: <BookCheck className="h-4 w-4" />,
+    },
+  ],
 };
 
 const PAGE_TITLES = {
   Users: "All Users",
   Books: "All Books",
   BorrowedBooks: "Borrowed Books",
+  BorrowingRequests: "Borrowing Requests",
   AccountRequests: "Account Requests",
   Categories: "All Categories",
 } as const;
@@ -119,12 +166,19 @@ const PAGE_COLUMNS = {
   Users: usersColumns,
   Books: booksColumns,
   BorrowedBooks: borrowedBooksColumns,
+  BorrowingRequests: borrowingRequestsColumns,
   AccountRequests: accountRequestsColumns,
   Categories: categoriesColumns,
 } as const;
 
 const TableWrapper = <
-  T extends Book | TableUser | BorrowRecord | AccountRequest,
+  T extends
+    | Book
+    | TableUser
+    | BorrowRecord
+    | BorrowingRequestDto
+    | AccountRequest
+    | Category,
 >({
   data,
   type,
@@ -137,7 +191,7 @@ const TableWrapper = <
 }: TableWrapperProps<T>) => {
   const table = useReactTable({
     data: data,
-    columns: PAGE_COLUMNS[type] as ColumnDef<T, any>[],
+    columns: PAGE_COLUMNS[type] as ColumnDef<T, unknown>[],
     getCoreRowModel: getCoreRowModel(),
     manualPagination: true,
     manualFiltering: true,
@@ -184,7 +238,12 @@ const TableWrapper = <
       </div>
 
       <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-        <div className="overflow-auto thin-scrollbar md:max-h-96 lg:max-h-105 xl:max-h-112">
+        <div
+          className="thin-scrollbar max-h-96 overflow-auto lg:max-h-105 xl:max-h-112"
+          role="region"
+          aria-label={PAGE_TITLES[type]}
+          tabIndex={0}
+        >
           <DataTable
             type={type}
             table={table}

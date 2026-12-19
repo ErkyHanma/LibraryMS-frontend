@@ -34,8 +34,12 @@ const BookDetails = () => {
     );
   }
 
+  if (!book) {
+    return null;
+  }
+
   // Get first category ID from book
-  const firstCategoryId = book?.categories?.[0]?.categoryId;
+  const firstCategoryId = book.categories[0]?.categoryId;
 
   return (
     <main className="w-full p-8 pt-14 pb-28">

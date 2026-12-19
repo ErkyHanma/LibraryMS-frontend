@@ -93,7 +93,7 @@ const BookFiltersModal = ({
           )}
 
           {!isFetching &&
-            popularCategories.map(({ name, categoryId }: Category) => {
+            popularCategories?.map(({ name, categoryId }: Category) => {
               return (
                 <div key={categoryId} className="flex items-center gap-4">
                   <Checkbox
