@@ -11,12 +11,12 @@ const AccountRequestSection = () => {
   });
 
   return (
-    <section className="flex max-h-50 w-full flex-col rounded-lg bg-white px-4 py-4 shadow-sm md:max-h-none md:min-h-0 md:flex-1">
+    <section className="flex max-h-50 w-full flex-col rounded-lg bg-card px-4 py-4 shadow-sm md:max-h-none md:min-h-0 md:flex-1">
       <div className="mb-2 flex w-full items-center justify-between">
         <h1 className="text-xl font-[550]">Account Requests</h1>
         <Link
           to={"/admin/account-requests"}
-          className="text-primary cursor-pointer rounded-md bg-gray-50 px-2 py-1 text-sm font-medium shadow transition-colors duration-100 hover:opacity-65 active:scale-95"
+          className="text-primary cursor-pointer rounded-md bg-muted/40 px-2 py-1 text-sm font-medium shadow transition-colors duration-100 hover:opacity-65 active:scale-95"
         >
           View All
         </Link>
@@ -51,10 +51,10 @@ const AccountRequestSection = () => {
           <div className="bg-primary/10 flex h-13 w-13 items-center justify-center rounded-full">
             <UserRound className="size-8 text-white" />
           </div>
-          <h3 className="mt-1 text-lg font-semibold text-gray-900">
+          <h3 className="mt-1 text-lg font-semibold text-ink">
             No Pending Account Requests
           </h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted-foreground">
             There are currently no account requests awaiting approval.
           </p>
         </div>

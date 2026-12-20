@@ -30,8 +30,8 @@ const Checkout = () => {
     return (
       <div className="min-h-screen w-full pt-20 pb-8 md:pt-4">
         <div className="mb-6">
-          <h1 className="text-3xl font-semibold text-gray-900">Checkout</h1>
-          <p className="text-sm text-gray-600">The loan is complete.</p>
+          <h1 className="text-3xl font-semibold text-ink">Checkout</h1>
+          <p className="text-sm text-muted-foreground">The loan is complete.</p>
         </div>
 
         <div className="max-w-3xl">
@@ -49,8 +49,8 @@ const Checkout = () => {
     <div className="min-h-screen w-full pt-20 pb-8 md:pt-4">
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-3xl font-semibold text-gray-900">Checkout</h1>
-          <p className="text-sm text-gray-600">
+          <h1 className="text-3xl font-semibold text-ink">Checkout</h1>
+          <p className="text-sm text-muted-foreground">
             Check out a walk-in loan or scan a pickup pass.
           </p>
         </div>

@@ -22,7 +22,7 @@ const SimilarBooks = ({ categoryId, currentBookId }: SimilarBooksProps) => {
     [];
 
   if (filteredBooks.length === 0) {
-    return <p className="text-sm text-gray-400">No similar books found</p>;
+    return <p className="text-sm text-muted-foreground">No similar books found</p>;
   }
 
   return (

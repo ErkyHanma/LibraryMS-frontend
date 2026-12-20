@@ -134,7 +134,7 @@ const EditProfileDialog = ({
                   />
                   <label
                     htmlFor="profile-image-file"
-                    className="absolute -right-2 -bottom-2 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gray-800 text-white shadow-lg transition-all duration-200 hover:bg-gray-700"
+                    className="bg-primary text-primary-foreground hover:bg-ink absolute -right-2 -bottom-2 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full shadow-lg transition-all duration-200"
                   >
                     <Edit2Icon className="h-4 w-4" />
                     <input
@@ -160,13 +160,13 @@ const EditProfileDialog = ({
               </Label>
               <div className="flex flex-6 flex-col justify-center space-y-2">
                 <Input
-                  className="rounded-sm border border-gray-300 bg-white text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0"
+                  className="rounded-sm border border-border bg-card text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0"
                   placeholder={"Joe"}
                   id={"name"}
                   {...register("name")}
                 />
                 {errors?.name && (
-                  <p className="text-sm text-red-500">{errors.name.message}</p>
+                  <p className="text-sm text-destructive">{errors.name.message}</p>
                 )}
               </div>
               <div className="flex-1 sm:flex-2"></div>
@@ -182,13 +182,13 @@ const EditProfileDialog = ({
               </Label>
               <div className="flex flex-6 flex-col justify-center space-y-2">
                 <Input
-                  className="rounded-sm border border-gray-300 bg-white text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0"
+                  className="rounded-sm border border-border bg-card text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0"
                   placeholder={"Doe"}
                   id={"lastName"}
                   {...register("lastName")}
                 />
                 {errors?.lastName && (
-                  <p className="text-sm text-red-500">
+                  <p className="text-sm text-destructive">
                     {errors.lastName.message}
                   </p>
                 )}
@@ -206,7 +206,7 @@ const EditProfileDialog = ({
                   <Input
                     id="lastName"
                     value={user.universityId}
-                    className="rounded-sm border border-gray-300 bg-white text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0"
+                    className="rounded-sm border border-border bg-card text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0"
                     disabled
                   />
                   <p className="text-muted-foreground mt-2 text-xs">
@@ -227,7 +227,7 @@ const EditProfileDialog = ({
             </DialogClose>
             <Button
               disabled={isPending}
-              className="bg-primary hover:bg-primary/90 min-w-25 px-14 text-white"
+              className="bg-primary hover:bg-ink min-w-25 px-14 text-white"
             >
               {isPending ? "Saving" : "Save"}
             </Button>

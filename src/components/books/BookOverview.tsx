@@ -49,7 +49,7 @@ const BookOverview = ({ book, isHome = false }: Props) => {
           {categories.map((c) => (
             <span
               key={c.categoryId}
-              className="rounded-full border border-white/20 bg-black/10 px-3 py-1 text-xs font-medium tracking-widest backdrop-blur-sm"
+              className="rounded-full border border-white/20 bg-ink/10 px-3 py-1 text-xs font-medium tracking-widest backdrop-blur-sm"
             >
               {c.name}
             </span>
@@ -66,7 +66,7 @@ const BookOverview = ({ book, isHome = false }: Props) => {
           By <span className="text-primary font-semibold">{author}</span>
         </p>
 
-        <div className="mb-6 h-px w-16 bg-gray-300" />
+        <div className="mb-6 h-px w-16 bg-border" />
 
         {/* Stats */}
         <div className="flex gap-8">
@@ -85,7 +85,7 @@ const BookOverview = ({ book, isHome = false }: Props) => {
             <span className="text-xs font-medium tracking-widest uppercase">
               Available
             </span>
-            <span className="text-3xl font-bold text-emerald-400">
+            <span className="text-3xl font-bold text-status-returned">
               {availableCopies}
             </span>
           </div>

@@ -9,7 +9,7 @@ type LogoProps = {
 
 const Logo = ({
   route,
-  color = "text-foreground",
+  color = "text-ink",
   textClassName,
 }: LogoProps) => {
   return (

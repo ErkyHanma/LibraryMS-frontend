@@ -18,29 +18,29 @@ const StatsSection = () => {
       ) : (
         <>
           <StatCard
-            iconBgColor="bg-green-100"
-            iconColor="text-green-600"
+            iconBgColor="bg-status-returned/10"
+            iconColor="text-status-returned"
             value={stats.totalBooks}
             label="Total Books"
             icon={<LibraryBig />}
           />
           <StatCard
-            iconBgColor="bg-blue-100"
-            iconColor="text-blue-600"
+            iconBgColor="bg-primary/10"
+            iconColor="text-primary"
             value={stats.totalBorrowedRecords}
             label="Borrowed Books"
             icon={<BookMarked />}
           />
           <StatCard
-            iconBgColor="bg-red-100"
-            iconColor="text-red-600"
+            iconBgColor="bg-destructive/10"
+            iconColor="text-destructive"
             value={stats.totalOverdueBooks}
             label="Overdue Books"
             icon={<TriangleAlert />}
           />
           <StatCard
-            iconBgColor="bg-purple-100"
-            iconColor="text-purple-600"
+            iconBgColor="bg-marigold/20"
+            iconColor="text-ink"
             value={stats.totalUsers}
             label="Total Users"
             icon={<Users />}

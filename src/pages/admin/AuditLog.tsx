@@ -18,15 +18,15 @@ const AuditLog = () => {
   return (
     <div className="min-h-screen w-full space-y-6 pt-20 pb-8 md:pt-4">
       <header>
-        <h1 className="text-3xl font-semibold text-gray-900">Security audit</h1>
-        <p className="mt-1 text-sm text-gray-600">
+        <h1 className="text-3xl font-semibold text-ink">Security audit</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
           Staff invitations, role changes, and account status changes.
         </p>
       </header>
 
-      {isLoading && <p className="text-sm text-gray-500">Loading audit events…</p>}
+      {isLoading && <p className="text-sm text-muted-foreground">Loading audit events…</p>}
       {isError && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-destructive">
           Security audit events could not be loaded.
         </p>
       )}
@@ -34,14 +34,14 @@ const AuditLog = () => {
       {data && (
         <>
           <div
-            className="max-w-full overflow-auto rounded-xl border border-gray-200 bg-white shadow-sm"
+            className="max-w-full overflow-auto rounded-xl border border-border bg-card shadow-sm"
             role="region"
             aria-label="Security audit events"
             tabIndex={0}
           >
             <table className="w-full min-w-[820px] text-left text-sm">
               <caption className="sr-only">Security audit events, newest first</caption>
-              <thead className="bg-gray-50 text-xs font-semibold tracking-wide text-gray-600 uppercase">
+              <thead className="bg-muted/40 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
                 <tr>
                   <th scope="col" className="px-4 py-3">When</th>
                   <th scope="col" className="px-4 py-3">Actor</th>
@@ -50,7 +50,7 @@ const AuditLog = () => {
                   <th scope="col" className="px-4 py-3">Outcome</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-border">
                 {data.data.map((event) => (
                   <tr key={event.id}>
                     <td className="whitespace-nowrap px-4 py-3">
@@ -59,12 +59,12 @@ const AuditLog = () => {
                       </time>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-medium text-gray-900">{event.actorName}</p>
-                      <code className="text-xs text-gray-500">{event.actorUserId}</code>
+                      <p className="font-medium text-ink">{event.actorName}</p>
+                      <code className="text-xs text-muted-foreground">{event.actorUserId}</code>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-medium text-gray-900">{event.targetName}</p>
-                      <code className="text-xs text-gray-500">{event.targetUserId}</code>
+                      <p className="font-medium text-ink">{event.targetName}</p>
+                      <code className="text-xs text-muted-foreground">{event.targetUserId}</code>
                     </td>
                     <td className="px-4 py-3">{event.action}</td>
                     <td className="px-4 py-3">{event.outcome}</td>
@@ -72,7 +72,7 @@ const AuditLog = () => {
                 ))}
                 {data.data.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="px-4 py-10 text-center text-gray-500">
+                    <td colSpan={5} className="px-4 py-10 text-center text-muted-foreground">
                       No security events have been recorded.
                     </td>
                   </tr>
@@ -90,7 +90,7 @@ const AuditLog = () => {
               />
             </div>
           )}
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-muted-foreground">
             Timestamps are displayed in your device’s local timezone.
           </p>
         </>

@@ -45,10 +45,10 @@ const BorrowedBooks = () => {
       {/* Header Section */}
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-3xl font-semibold text-gray-900">
+          <h1 className="text-3xl font-semibold text-ink">
             Borrowed Books
           </h1>
-          <p className="text-sm text-gray-600">Check all your borrowed books</p>
+          <p className="text-sm text-muted-foreground">Check all your borrowed books</p>
         </div>
 
         <SearchInput

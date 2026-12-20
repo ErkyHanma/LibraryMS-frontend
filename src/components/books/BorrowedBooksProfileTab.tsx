@@ -101,25 +101,25 @@ const BorrowedBooksProfileTab = ({
 
   return (
     <>
-      <div className="border-b border-gray-200 p-6">
+      <div className="border-b border-border p-6">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-bold text-gray-900">
+            <h3 className="text-lg font-bold text-ink">
               Borrowing History
             </h3>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted-foreground">
               Manage and view book circulation history
             </p>
           </div>
           <div className="flex items-center gap-2">
             <div className="relative">
-              <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="text"
                 placeholder="Search history..."
                 value={search}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                className="rounded-lg border border-gray-300 py-2 pr-4 pl-10 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                className="focus:ring-ring rounded-lg border border-border bg-card py-2 pr-4 pl-10 text-sm focus:ring-2 focus:outline-none"
               />
             </div>
             <SortFilter
@@ -131,15 +131,15 @@ const BorrowedBooksProfileTab = ({
         </div>
 
         {!isDemo && (
-          <div className="mb-4 flex gap-1 rounded-lg bg-gray-100 p-1">
+          <div className="mb-4 flex gap-1 rounded-lg bg-muted p-1">
             {resourceTabs.map((tab) => (
               <button
                 key={tab.value}
                 onClick={() => onResourceTabChange(tab.value)}
                 className={`flex-1 cursor-pointer rounded-md px-4 py-2 text-sm font-medium transition-colors ${
                   resourceTab === tab.value
-                    ? "bg-white text-gray-900 shadow-sm"
-                    : "text-gray-500 hover:text-gray-700"
+                    ? "bg-card text-ink shadow-sm"
+                    : "text-muted-foreground hover:text-ink"
                 }`}
               >
                 {tab.label}
@@ -161,11 +161,11 @@ const BorrowedBooksProfileTab = ({
         ))
       ) : (
         <div className="flex w-full flex-col">
-          <div className="max-h-78.75 divide-y divide-gray-200 overflow-y-auto">
+          <div className="max-h-78.75 divide-y divide-border overflow-y-auto">
             {data.data.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
-                <BookOpen className="mb-3 h-12 w-12 text-gray-400" />
-                <p className="font-medium text-gray-600">No records found</p>
+                <BookOpen className="mb-3 h-12 w-12 text-muted-foreground" />
+                <p className="font-medium text-muted-foreground">No records found</p>
               </div>
             ) : (
               data.data.map((book: BorrowRecord) => (
@@ -173,7 +173,7 @@ const BorrowedBooksProfileTab = ({
               ))
             )}
           </div>
-          <div className="flex w-full justify-end border-t border-gray-200 p-6">
+          <div className="flex w-full justify-end border-t border-border p-6">
             <div className="w-auto">
               <AppPagination
                 totalPage={data.meta.totalPage}

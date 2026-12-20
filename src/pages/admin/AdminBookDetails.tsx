@@ -72,7 +72,7 @@ const AdminBookDetails = () => {
           <section className="flex w-full flex-col gap-8 lg:flex-row lg:gap-12">
             {/* Book Cover */}
             <div className="flex items-start justify-center lg:w-54">
-              <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black/5">
+              <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-ink/5">
                 <img
                   className="h-auto min-h-68 w-full max-w-70 object-cover lg:max-w-full"
                   src={coverUrl}
@@ -98,7 +98,7 @@ const AdminBookDetails = () => {
                 </p>
 
                 {/* Published Year & Pages */}
-                <div className="-mt-2 mb-4 flex items-center gap-2 border-gray-100 text-xs text-gray-500">
+                <div className="-mt-2 mb-4 flex items-center gap-2 border-border text-xs text-muted-foreground">
                   <div className="flex items-center gap-1">
                     <Calendar className="h-3.5 w-3.5" />
                     <span>{formatDate(publishDate)}</span>
@@ -163,7 +163,7 @@ const AdminBookDetails = () => {
               {description && (
                 <section className="bg-card space-y-4 rounded-lg border p-6 shadow-sm">
                   <h2 className="text-2xl font-semibold">Description</h2>
-                  <p className="text-base leading-relaxed text-[#64748B]">
+                  <p className="text-muted-foreground text-base leading-relaxed">
                     {description}
                   </p>
                 </section>
@@ -172,7 +172,7 @@ const AdminBookDetails = () => {
               {/* Summary Section */}
               <section className="bg-card mt-8 space-y-4 rounded-lg border p-6 shadow-sm">
                 <h2 className="text-2xl font-semibold">Summary</h2>
-                <div className="space-y-4 text-base text-[#64748B]">
+                <div className="text-muted-foreground space-y-4 text-base">
                   {summary.split("\n").map((line: string, i: number) => (
                     <p key={i}>{line}</p>
                   ))}
@@ -189,8 +189,8 @@ const AdminBookDetails = () => {
                   <span
                     className={`rounded-md px-3 py-1.5 text-xs font-semibold ${
                       availableCopies > 0
-                        ? "bg-green-500/20 text-green-500"
-                        : "bg-red-500/20 text-red-400"
+                        ? "bg-status-returned/20 text-status-returned"
+                        : "bg-destructive/20 text-destructive"
                     }`}
                   >
                     {availableCopies > 0 ? "IN STOCK" : "OUT OF STOCK"}
@@ -201,16 +201,16 @@ const AdminBookDetails = () => {
                   {/* Availability Progress */}
                   <div>
                     <div className="mb-3 flex items-center justify-between">
-                      <span className="text-sm text-slate-400">
+                      <span className="text-sm text-muted-foreground">
                         Availability
                       </span>
                       <span className="text-lg font-bold">
                         {availableCopies} of {totalCopies} copies
                       </span>
                     </div>
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-700">
+                    <div className="bg-muted h-2.5 w-full overflow-hidden rounded-full">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-blue-500 to-blue-600 transition-all duration-500"
+                        className="from-ink to-primary h-full rounded-full bg-gradient-to-r transition-all duration-500"
                         style={{
                           width: `${(availableCopies / totalCopies) * 100}%`,
                         }}
@@ -220,16 +220,16 @@ const AdminBookDetails = () => {
 
                   {/* Available and Total */}
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="rounded-lg bg-gray-100 p-4">
-                      <p className="mb-1 text-xs font-medium tracking-wider text-slate-400 uppercase">
+                    <div className="rounded-lg bg-muted p-4">
+                      <p className="mb-1 text-xs font-medium tracking-wider text-muted-foreground uppercase">
                         Available
                       </p>
                       <p className="text-2xl font-bold">
                         {availableCopies.toString().padStart(2, "0")}
                       </p>
                     </div>
-                    <div className="rounded-lg bg-gray-100 p-4">
-                      <p className="mb-1 text-xs font-medium tracking-wider text-slate-400 uppercase">
+                    <div className="rounded-lg bg-muted p-4">
+                      <p className="mb-1 text-xs font-medium tracking-wider text-muted-foreground uppercase">
                         Total
                       </p>
                       <p className="text-2xl font-bold">

@@ -45,9 +45,9 @@ const DialogWrapper = ({
             className={cn(
               "flex h-22 w-22 items-center justify-center rounded-full",
               {
-                "bg-red-700/25": type === "DANGER",
-                "bg-green-800/25": type === "SUCCESS",
-                "bg-amber-500/25": type === "WARNING",
+                "bg-destructive/25": type === "DANGER",
+                "bg-status-returned/25": type === "SUCCESS",
+                "bg-marigold/25": type === "WARNING",
               },
             )}
           >
@@ -55,16 +55,16 @@ const DialogWrapper = ({
               className={cn(
                 "flex h-16 w-16 items-center justify-center rounded-full",
                 {
-                  "bg-red-700": type === "DANGER",
-                  "bg-green-800": type === "SUCCESS",
-                  "bg-amber-500": type === "WARNING",
+                  "bg-destructive": type === "DANGER",
+                  "bg-status-returned": type === "SUCCESS",
+                  "bg-marigold": type === "WARNING",
                 },
               )}
             >
               {type === "SUCCESS" ? (
                 <Check className="size-8 text-white" />
               ) : type === "WARNING" ? (
-                <TriangleAlert className="size-8 text-white" />
+                <TriangleAlert className="text-ink size-8" />
               ) : (
                 <CircleAlert className="size-8 text-white" />
               )}
@@ -82,9 +82,10 @@ const DialogWrapper = ({
           <Button
             disabled={disabled}
             className={cn("w-full text-white", {
-              "bg-red-700 hover:bg-red-600": type === "DANGER",
-              "bg-green-800 hover:bg-green-700": type === "SUCCESS",
-              "bg-amber-500 hover:bg-amber-600": type === "WARNING",
+              "bg-destructive hover:bg-destructive/90": type === "DANGER",
+              "bg-status-returned hover:bg-status-returned/90":
+                type === "SUCCESS",
+              "bg-marigold text-ink hover:bg-marigold/90": type === "WARNING",
             })}
             onClick={handleConfirm}
           >

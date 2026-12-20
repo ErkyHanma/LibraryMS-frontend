@@ -101,7 +101,7 @@ const ReceiptVerification = () => {
     <div>
       <form
         onSubmit={handleSubmit}
-        className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm"
+        className="rounded-lg border border-border bg-card p-6 shadow-sm"
       >
         <Label htmlFor="receipt-id">Receipt ID</Label>
         <Input
@@ -118,12 +118,12 @@ const ReceiptVerification = () => {
           className="mt-2 h-12 font-mono"
         />
 
-        <p className="mt-2 text-xs text-gray-500">
+        <p className="mt-2 text-xs text-muted-foreground">
           Find the loan behind a receipt presented at the desk.
         </p>
 
         {errorMessage && (
-          <p role="alert" className="mt-4 text-sm text-red-700">
+          <p role="alert" className="mt-4 text-sm text-destructive">
             {errorMessage}
           </p>
         )}
@@ -141,11 +141,11 @@ const ReceiptVerification = () => {
       </form>
 
       {record && verificationStatus && statusStyle && (
-        <div className="mt-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="flex items-start justify-between gap-4 border-b border-gray-100 pb-4">
+        <div className="mt-4 rounded-lg border border-border bg-card p-6 shadow-sm">
+          <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
             <div>
-              <h3 className="text-lg font-bold text-gray-900">Loan found</h3>
-              <code className="mt-2 block rounded bg-gray-50 p-2 font-mono text-xs break-all text-gray-900">
+              <h3 className="text-lg font-bold text-ink">Loan found</h3>
+              <code className="mt-2 block rounded bg-muted/40 p-2 font-mono text-xs break-all text-ink">
                 {record.receiptId}
               </code>
             </div>
@@ -159,44 +159,44 @@ const ReceiptVerification = () => {
 
           <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Book
               </dt>
-              <dd className="mt-1 text-gray-900">{record.bookTitle}</dd>
-              <dd className="text-gray-500">{record.bookAuthor}</dd>
+              <dd className="mt-1 text-ink">{record.bookTitle}</dd>
+              <dd className="text-muted-foreground">{record.bookAuthor}</dd>
             </div>
 
             <div>
-              <dt className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Borrower
               </dt>
-              <dd className="mt-1 text-gray-900">{record.userFullName}</dd>
-              <dd className="font-mono text-gray-500">{record.universityId}</dd>
+              <dd className="mt-1 text-ink">{record.userFullName}</dd>
+              <dd className="font-mono text-muted-foreground">{record.universityId}</dd>
             </div>
 
             <div>
-              <dt className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Borrowed
               </dt>
-              <dd className="mt-1 text-gray-900">
+              <dd className="mt-1 text-ink">
                 {formatDate(record.borrowDate)}
               </dd>
             </div>
 
             <div>
-              <dt className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Due
               </dt>
-              <dd className="mt-1 text-gray-900">
+              <dd className="mt-1 text-ink">
                 {formatDate(record.dueDate)}
               </dd>
             </div>
 
             <div>
-              <dt className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <dt className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Returned
               </dt>
-              <dd className="mt-1 text-gray-900">
+              <dd className="mt-1 text-ink">
                 {record.returnDate
                   ? formatDate(record.returnDate)
                   : "Not returned"}

@@ -8,10 +8,10 @@ const Dashboard = () => {
     <div className="flex min-h-screen w-full flex-col pt-20 lg:h-dvh lg:min-h-0 lg:overflow-clip md:pt-4 pb-4">
       {/* Header Section */}
       <div className="shrink-0">
-        <h1 className="text-3xl font-semibold text-gray-900 lg:text-2xl">
+        <h1 className="text-3xl font-semibold text-ink lg:text-2xl">
           Dashboard
         </h1>
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-muted-foreground">
           Welcome back! Here's what's happening with your library today.
         </p>
       </div>

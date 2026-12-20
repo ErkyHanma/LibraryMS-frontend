@@ -52,7 +52,7 @@ const BookFiltersModal = ({
         </div>
         <button
           onClick={() => resetAllFilters()}
-          className="cursor-pointer text-sm text-gray-400 transition-colors duration-75 hover:text-gray-600"
+          className="cursor-pointer text-sm text-muted-foreground transition-colors duration-75 hover:text-muted-foreground"
         >
           RESET
         </button>
@@ -86,7 +86,7 @@ const BookFiltersModal = ({
               {Array.from({ length: 5 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-5 w-[80%] animate-pulse rounded bg-gray-100"
+                  className="h-5 w-[80%] animate-pulse rounded bg-muted"
                 />
               ))}
             </div>

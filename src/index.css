@@ -4,7 +4,7 @@
 
 @layer components {
   .form-btn {
-    @apply bg-primary cursor-pointer rounded-sm py-5 text-white;
+    @apply bg-primary cursor-pointer rounded-sm py-5 text-primary-foreground;
   }
 }
 
@@ -126,10 +126,10 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-primary: #25388c;
+  --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-ink: #1b2350;
-  --color-marigold: #e8a93a;
+  --color-ink: var(--ink);
+  --color-marigold: var(--marigold);
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -208,12 +208,6 @@
     }
   }
 
-  /* Status Colors - Background*/
-  --background-color-status-active: #eef2ff;
-  --background-color-status-returned: #dcfce7;
-  --background-color-status-lateReturn: #fdf2f8;
-  --background-color-status-overdue: #fef2f2;
-
   /* Status Colors - Text */
   --color-status-active: #1447e6;
   --color-status-returned: oklch(52.7% 0.154 150.069);
@@ -224,13 +218,15 @@
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: #1b2350;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: #1b2350;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --popover-foreground: #1b2350;
+  --primary: #25388c;
+  --primary-foreground: #ffffff;
+  --ink: #1b2350;
+  --marigold: #e8a93a;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -240,7 +236,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: #25388c;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);

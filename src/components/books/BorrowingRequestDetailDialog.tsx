@@ -152,16 +152,16 @@ const BorrowingRequestDetailDialog = ({
                   className="h-24 w-16 rounded object-cover shadow-sm"
                 />
               ) : (
-                <div className="flex h-24 w-16 items-center justify-center rounded bg-gray-100 text-gray-400">
+                <div className="flex h-24 w-16 items-center justify-center rounded bg-muted text-muted-foreground">
                   <BookOpen className="h-6 w-6" />
                 </div>
               )}
 
               <div className="flex-1">
-                <h4 className="font-semibold text-gray-900">
+                <h4 className="font-semibold text-ink">
                   {request.book?.title ?? "Unknown book"}
                 </h4>
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-muted-foreground">
                   {request.book
                     ? `${request.book.author} • ${request.book.categories[0]?.name ?? "Uncategorized"}`
                     : "Book details unavailable"}
@@ -173,20 +173,20 @@ const BorrowingRequestDetailDialog = ({
             </div>
 
             <div className="space-y-3 text-sm">
-              <div className="flex items-center gap-2 text-gray-600">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <Calendar className="h-4 w-4 shrink-0" />
                 <span>Requested: {formatDate(request.requestedAt)}</span>
               </div>
 
               {request.reviewedAt && (
-                <div className="flex items-center gap-2 text-gray-600">
+                <div className="flex items-center gap-2 text-muted-foreground">
                   <Clock className="h-4 w-4 shrink-0" />
                   <span>Reviewed: {formatDate(request.reviewedAt)}</span>
                 </div>
               )}
 
               {request.status === "Approved" && request.pickupExpiresAt && (
-                <div className="flex items-center gap-2 text-gray-600">
+                <div className="flex items-center gap-2 text-muted-foreground">
                   <Clock className="h-4 w-4 shrink-0" />
                   <span>Pick up by: {formatDate(request.pickupExpiresAt)}</span>
                 </div>
@@ -194,8 +194,8 @@ const BorrowingRequestDetailDialog = ({
             </div>
 
             {request.status === "Approved" && (
-              <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm">
-                <p className="flex items-center gap-2 font-medium text-gray-700">
+              <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm">
+                <p className="flex items-center gap-2 font-medium text-ink">
                   <Ticket className="h-4 w-4" />
                   Pickup pass
                 </p>
@@ -203,7 +203,7 @@ const BorrowingRequestDetailDialog = ({
                 {activePass ? (
                   <>
                     <div className="mt-2 flex items-center gap-2">
-                      <code className="min-w-0 flex-1 rounded bg-white p-3 font-mono text-xs break-all text-gray-900">
+                      <code className="min-w-0 flex-1 rounded bg-card p-3 font-mono text-xs break-all text-ink">
                         {activePass.token ?? "Unavailable"}
                       </code>
                       {activePass.token && (
@@ -220,7 +220,7 @@ const BorrowingRequestDetailDialog = ({
                       )}
                     </div>
 
-                    <p className="mt-3 text-gray-600">
+                    <p className="mt-3 text-muted-foreground">
                       Expires: {formatDate(activePass.expiresAt)}
                     </p>
                     {activePass.token && (
@@ -244,13 +244,13 @@ const BorrowingRequestDetailDialog = ({
                         )}
                       </Button>
                     )}
-                    <p className="mt-2 text-gray-600">
+                    <p className="mt-2 text-muted-foreground">
                       Show this at the desk to collect the book.
                     </p>
                   </>
                 ) : (
                   <>
-                    <p className="mt-1 text-gray-600">
+                    <p className="mt-1 text-muted-foreground">
                       Load your pickup pass when you are ready to collect the
                       book.
                     </p>
@@ -275,12 +275,12 @@ const BorrowingRequestDetailDialog = ({
             )}
 
             {request.status === "Rejected" && (
-              <div className="rounded-lg bg-red-50 p-3 text-sm">
-                <p className="flex items-center gap-2 font-medium text-red-700">
+              <div className="rounded-lg bg-destructive/5 p-3 text-sm">
+                <p className="flex items-center gap-2 font-medium text-destructive">
                   <MessageSquareX className="h-4 w-4" />
                   Rejection reason
                 </p>
-                <p className="mt-2 text-red-600">
+                <p className="mt-2 text-destructive">
                   {request.rejectionReason || "No reason provided"}
                 </p>
               </div>

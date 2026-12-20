@@ -15,7 +15,7 @@ const BookItem = ({ book }: { book: Book }) => {
       />
       <div className="mt-2">
         <p className="book-title">{title}</p>
-        <p className="text-gray-400">
+        <p className="text-muted-foreground">
           {categories.map((categorie, i) => {
             if (categories.length - 1 === i)
               return <span key={categorie.categoryId}>{categorie.name} </span>;

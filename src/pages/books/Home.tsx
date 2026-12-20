@@ -70,10 +70,10 @@ const HomeContent = () => {
       >
         {/* Text */}
         <div className="text-center">
-          <p className="group-hover:text-primary text-lg font-semibold text-gray-800 transition-colors duration-200 md:text-2xl">
+          <p className="group-hover:text-primary text-lg font-semibold text-ink transition-colors duration-200 md:text-2xl">
             Browse the full catalog
           </p>
-          <p className="group-hover:text-primary mt-0.5 flex items-center justify-center gap-1 text-sm text-gray-500 transition-colors duration-200 md:text-lg">
+          <p className="group-hover:text-primary mt-0.5 flex items-center justify-center gap-1 text-sm text-muted-foreground transition-colors duration-200 md:text-lg">
             Hundreds of books across all genres
             <svg
               xmlns="http://www.w3.org/2000/svg"

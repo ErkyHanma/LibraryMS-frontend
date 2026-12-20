@@ -26,8 +26,8 @@ const SortFilter = ({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <button className="cursor-pointer rounded-lg border border-gray-300 p-2 transition-colors hover:bg-gray-50">
-          {icon ?? <Filter className="h-4 w-4 text-gray-600" />}
+        <button className="cursor-pointer rounded-lg border border-border p-2 transition-colors hover:bg-muted/40">
+          {icon ?? <Filter className="h-4 w-4 text-muted-foreground" />}
         </button>
       </PopoverTrigger>
       <PopoverContent className="w-38 p-2 mr-1">
@@ -36,10 +36,10 @@ const SortFilter = ({
             <button
               key={option.value}
               onClick={() => onSortChange(option.value)}
-              className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors hover:bg-gray-100 ${
+              className={`flex items-center gap-2 rounded-md px-3 py-2 text-sm transition-colors hover:bg-muted ${
                 currentSort === option.value
-                  ? "text-primary bg-blue-500/15 font-medium"
-                  : "text-gray-700"
+                  ? "text-primary bg-primary/15 font-medium"
+                  : "text-ink"
               }`}
             >
               {option.icon}

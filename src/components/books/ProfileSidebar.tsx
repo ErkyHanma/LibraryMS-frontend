@@ -12,18 +12,18 @@ const statusStyles: Record<
   { bg: string; text: string; label: string }
 > = {
   APPROVED: {
-    bg: "bg-green-100",
-    text: "text-green-700",
+    bg: "bg-status-returned/10",
+    text: "text-status-returned",
     label: "Approved",
   },
   BLOCKED: {
-    bg: "bg-red-100",
-    text: "text-red-700",
+    bg: "bg-destructive/10",
+    text: "text-destructive",
     label: "Blocked",
   },
   PENDING: {
-    bg: "bg-gray-100",
-    text: "text-gray-700",
+    bg: "bg-marigold/20",
+    text: "text-ink",
     label: "Pending",
   },
 };
@@ -37,14 +37,14 @@ const ProfileSidebar = ({ user }: { user: UserProfileDto }) => {
       authenticatedUser.role.toUpperCase() === "ADMIN");
 
   const status = statusStyles[user.status.toUpperCase() as UserStatus] ?? {
-    bg: "bg-gray-100",
-    text: "text-gray-700",
+    bg: "bg-muted",
+    text: "text-ink",
     label: user.status,
   };
 
   return (
     <div className="w-full md:max-w-75 lg:max-w-87.5">
-      <div className="sticky top-22 rounded-lg bg-white p-6 shadow-sm">
+      <div className="sticky top-22 rounded-lg bg-card p-6 shadow-sm">
         <div className="flex flex-col items-center">
           <div className="group relative mb-2">
             <UserAvatar
@@ -68,7 +68,7 @@ const ProfileSidebar = ({ user }: { user: UserProfileDto }) => {
             )}
           </div>
 
-          <h2 className="text-xl font-bold text-gray-900">
+          <h2 className="text-xl font-bold text-ink">
             {user.name + " " + user.lastName}
           </h2>
           <span
@@ -80,28 +80,28 @@ const ProfileSidebar = ({ user }: { user: UserProfileDto }) => {
 
         <div className="mt-6 space-y-4 border-t pt-6">
           <div className="flex items-start gap-3">
-            <Mail className="mt-0.5 h-5 w-5 text-gray-400" />
+            <Mail className="mt-0.5 h-5 w-5 text-muted-foreground" />
             <div>
-              <p className="text-xs text-gray-500">Email</p>
-              <p className="text-sm break-all text-gray-900">{user.email}</p>
+              <p className="text-xs text-muted-foreground">Email</p>
+              <p className="text-sm break-all text-ink">{user.email}</p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <IdCard className="mt-0.5 h-5 w-5 text-gray-400" />
+            <IdCard className="mt-0.5 h-5 w-5 text-muted-foreground" />
             <div>
-              <p className="text-xs text-gray-500">University ID</p>
-              <p className="text-sm text-wrap text-gray-900">
+              <p className="text-xs text-muted-foreground">University ID</p>
+              <p className="text-sm text-wrap text-ink">
                 {user.universityId}
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <Calendar className="mt-0.5 h-5 w-5 text-gray-400" />
+            <Calendar className="mt-0.5 h-5 w-5 text-muted-foreground" />
             <div>
-              <p className="text-xs text-gray-500">Member Since</p>
-              <p className="text-sm text-gray-900">
+              <p className="text-xs text-muted-foreground">Member Since</p>
+              <p className="text-sm text-ink">
                 {formatDate(user.joinedAt)}
               </p>
             </div>

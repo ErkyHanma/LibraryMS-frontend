@@ -103,7 +103,7 @@ const BorrowingRequestBtnAction = ({
           <Button
             onClick={handleCreateBorrowingRequest}
             disabled={isPending || isDemo}
-            className="bg-primary hover:bg-primary/90 w-full text-white"
+            className="bg-primary hover:bg-ink w-full text-white"
           >
             {isPending ? "Sending..." : "Send Request"}
           </Button>

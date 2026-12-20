@@ -6,8 +6,8 @@ const HomeEmpty = () => {
       <div className="bg-primary/10 flex h-28 w-28 items-center justify-center rounded-full">
         <BookOpen className="text-primary size-12" />
       </div>
-      <h2 className="text-2xl font-semibold text-gray-900">No books yet</h2>
-      <p className="max-w-md text-gray-500">
+      <h2 className="text-2xl font-semibold text-ink">No books yet</h2>
+      <p className="max-w-md text-muted-foreground">
         The library catalog is empty. Check back soon for new arrivals.
       </p>
     </section>

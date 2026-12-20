@@ -33,8 +33,8 @@ const Books = () => {
       {/* Header Section */}
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-3xl font-semibold text-gray-900">Books</h1>
-          <p className="text-sm text-gray-600">Manage your library's books</p>
+          <h1 className="text-3xl font-semibold text-ink">Books</h1>
+          <p className="text-sm text-muted-foreground">Manage your library's books</p>
         </div>
         <SearchInput
           placeholder="Search books by title or author"

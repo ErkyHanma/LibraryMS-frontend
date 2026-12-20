@@ -12,8 +12,8 @@ const SearchInput = ({
   handleSearch,
 }: SearchInputProps) => {
   return (
-    <div className="flex w-full items-center rounded-sm border border-gray-400 px-2 py-2 md:max-w-80">
-      <Search className="size-5 text-gray-500" />
+    <div className="focus-within:border-primary flex w-full items-center rounded-sm border border-border bg-card px-2 py-2 transition-colors md:max-w-80">
+      <Search className="size-5 text-muted-foreground" />
       <input
         value={searchValue}
         placeholder={placeholder ?? "Search..."}

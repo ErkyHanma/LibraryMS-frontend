@@ -32,16 +32,16 @@ const DemoLoading = () => {
             <img src="/images/Logo.png" alt="" className="h-auto w-7" />
             <p className="text-primary text-2xl font-semibold">LibraryMs</p>
           </div>
-          <p className="text-lg font-medium text-gray-900">
+          <p className="text-ink text-lg font-medium">
             Preparing your demo library…
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="text-muted-foreground text-sm">
             Signing you in with read-only access. This only takes a moment.
           </p>
         </div>
 
         <div
-          className="h-1.5 w-56 overflow-hidden rounded-full bg-gray-100"
+          className="bg-muted h-1.5 w-56 overflow-hidden rounded-full"
           aria-hidden="true"
         >
           <div className="bg-primary animate-loading-progress h-full w-1/2 rounded-full motion-reduce:animate-none" />

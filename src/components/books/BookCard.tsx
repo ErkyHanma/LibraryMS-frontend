@@ -9,7 +9,7 @@ const BookCard = ({ book }: { book: Book }) => {
   return (
     <a
       href={`/book/${bookId}`}
-      className="group block w-full overflow-hidden rounded-2xl bg-white shadow-md transition-all duration-300"
+      className="group block w-full overflow-hidden rounded-2xl bg-card shadow-md ring-1 ring-ink/5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:ring-marigold/50"
       key={bookId}
     >
       {/* Book Image */}
@@ -29,17 +29,17 @@ const BookCard = ({ book }: { book: Book }) => {
         </span>
 
         {/* Title */}
-        <h3 className="group-hover:text-primary line-clamp-2 text-base leading-snug font-bold text-gray-900 transition-colors">
+        <h3 className="group-hover:text-primary line-clamp-2 text-base leading-snug font-bold text-ink transition-colors">
           {title}
         </h3>
 
         {/* Author */}
-        <p className="text-sm text-gray-600">
-          by <span className="font-medium text-gray-900">{author}</span>
+        <p className="text-sm text-muted-foreground">
+          by <span className="font-medium text-ink">{author}</span>
         </p>
 
         {/* Footer: Year & Pages */}
-        <div className="flex items-center gap-2 border-t border-gray-100 pt-2 text-xs text-gray-500">
+        <div className="flex items-center gap-2 border-t border-border pt-2 text-xs text-muted-foreground">
           <div className="flex items-center gap-1">
             <Calendar className="h-3.5 w-3.5" />
             <span>{GetYear(publishDate)}</span>

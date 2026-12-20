@@ -181,7 +181,7 @@ const Search = () => {
       <div className="mx-auto max-w-7xl">
         <section className="flex w-full max-w-2xl flex-col space-y-2">
           <h1 className="text-3xl font-bold">Browse Catalog</h1>
-          <p className="text-gray-400">
+          <p className="text-muted-foreground">
             Discover a wide range of books by exploring and searching our
             library catalog.
           </p>
@@ -189,7 +189,7 @@ const Search = () => {
           <div className="flex gap-2">
             <Input
               value={searchTerm}
-              className="bg-white"
+              className="bg-card"
               placeholder="Search by title or author"
               onChange={(e) => updateParams("search", e.target.value)}
             />
@@ -216,7 +216,7 @@ const Search = () => {
               <div className="flex items-center gap-2">
                 <button
                   onClick={openFiltersModal}
-                  className="flex cursor-pointer items-center gap-2 rounded-full border border-gray-300 bg-white px-3 py-2 text-sm font-medium shadow-sm transition-all hover:border-gray-400 hover:shadow active:scale-95 lg:hidden"
+                  className="flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-sm font-medium shadow-sm transition-all hover:border-muted-foreground hover:shadow active:scale-95 lg:hidden"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -240,7 +240,7 @@ const Search = () => {
 
                 <button
                   onClick={clearAllSearchAndFilters}
-                  className="cursor-pointer rounded-full p-2 text-sm transition duration-100 hover:bg-gray-200"
+                  className="cursor-pointer rounded-full p-2 text-sm transition duration-100 hover:bg-muted"
                 >
                   CLEAR
                 </button>
@@ -261,13 +261,13 @@ const Search = () => {
             ) : (
               // Empty state
               <div className="flex flex-col items-center justify-center py-16">
-                <div className="mb-6 flex h-32 w-32 items-center justify-center rounded-full bg-gray-200">
+                <div className="mb-6 flex h-32 w-32 items-center justify-center rounded-full bg-muted">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.5"
-                    className="h-12 w-12 text-gray-600"
+                    className="h-12 w-12 text-muted-foreground"
                     viewBox="0 0 24 24"
                   >
                     <path
@@ -277,13 +277,13 @@ const Search = () => {
                     />
                   </svg>
                 </div>
-                <h2 className="mb-2 text-2xl font-bold text-gray-900">
+                <h2 className="mb-2 text-2xl font-bold text-ink">
                   No results found
                 </h2>
                 {searchTerm && (
-                  <p className="max-w-lg text-center text-gray-500">
+                  <p className="max-w-lg text-center text-muted-foreground">
                     We couldn't find any books matching
-                    <span className="font-semibold text-black">
+                    <span className="font-semibold text-ink">
                       {" "}
                       "{searchTerm}"
                     </span>

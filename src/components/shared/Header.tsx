@@ -11,13 +11,17 @@ const Header = () => {
   const isLibrarian = user?.role.toUpperCase() === "LIBRARIAN";
 
   return (
-    <header className="fixed top-0 z-50 w-full bg-white">
-      <div className="flex items-center justify-between px-6 py-3 shadow-md md:px-12">
+    <header className="border-ink/10 bg-card/95 fixed top-0 z-50 w-full border-b backdrop-blur-md">
+      <div className="flex items-center justify-between px-6 py-3 md:px-12">
         <Logo route="/home" />
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           {HEADER_NAV_LINKS.map(({ label, route }) => (
             <Link
-              className={`text-gray-400 hover:text-gray-500 ${pathname === route && "text-primary hover:text-primary/90 font-medium"}`}
+              className={`relative py-1 text-sm font-medium transition-colors ${
+                pathname === route
+                  ? "text-ink after:bg-marigold after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:rounded-full"
+                  : "text-muted-foreground hover:text-ink"
+              }`}
               to={route}
               key={label}
             >
@@ -26,14 +30,18 @@ const Header = () => {
           ))}
           <Link
             to={isLibrarian ? "/admin/borrowing-requests" : "/profile"}
-            className="flex items-center gap-1"
+            className="flex items-center gap-2"
           >
             <UserAvatar
               fullname={user?.name + " " + (user?.lastName ?? "")}
               profileImageUrl={user?.profileImageUrl ?? ""}
             />
             <p
-              className={`hidden font-medium md:flex ${pathname === "/profile" && "text-primary hover:text-primary/90"}`}
+              className={`hidden text-sm font-medium md:flex ${
+                pathname === "/profile"
+                  ? "text-ink"
+                  : "text-muted-foreground hover:text-ink transition-colors"
+              }`}
             >
               {user?.name + " " + (user?.lastName ?? "")}
             </p>
@@ -58,7 +66,7 @@ const Header = () => {
 
             <button
               onClick={logout}
-              className="cursor-pointer rounded-md p-1 hover:bg-red-100"
+              className="hover:bg-destructive/10 cursor-pointer rounded-md p-1 transition-colors"
             >
               <img
                 className="h-7 transition-all duration-75 hover:scale-105"

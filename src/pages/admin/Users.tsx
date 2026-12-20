@@ -43,8 +43,8 @@ const Users = () => {
       {/* Header Section */}
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-3xl font-semibold text-gray-900">Users</h1>
-          <p className="text-sm text-gray-600">Check all the approved users</p>
+          <h1 className="text-3xl font-semibold text-ink">Users</h1>
+          <p className="text-sm text-muted-foreground">Check all the approved users</p>
         </div>
         <SearchInput
           placeholder="Search users by name, email or university ID"

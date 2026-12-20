@@ -69,7 +69,7 @@ export function ErrorBoundary() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
             onClick={() => navigate(-1)}
-            className="bg-foreground text-background flex items-center gap-2 rounded-md px-6 py-2.5 text-sm font-medium transition-all duration-150 hover:opacity-90 active:scale-95"
+            className="bg-ink text-background hover:bg-primary flex items-center gap-2 rounded-md px-6 py-2.5 text-sm font-medium transition-all duration-150 active:scale-95"
           >
             <ArrowLeft className="h-4 w-4" />
             Go back

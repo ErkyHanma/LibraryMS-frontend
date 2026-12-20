@@ -5,18 +5,18 @@ const AdminBookItemSkeleton = () => {
     <div className="px-2 py-2">
       <div className="flex items-start gap-4">
         {/* Cover */}
-        <Skeleton className="h-20 w-14 rounded bg-gray-200" />
+        <Skeleton className="h-20 w-14 rounded bg-muted" />
 
         <div className="flex-1">
           {/* Title */}
-          <Skeleton className="h-4 w-3/4 rounded bg-gray-200" />
-          <Skeleton className="mt-2 h-4 w-2/3 rounded bg-gray-200" />
+          <Skeleton className="h-4 w-3/4 rounded bg-muted" />
+          <Skeleton className="mt-2 h-4 w-2/3 rounded bg-muted" />
 
           {/* Author + Category */}
-          <Skeleton className="mt-2 h-3 w-1/2 rounded bg-gray-200" />
+          <Skeleton className="mt-2 h-3 w-1/2 rounded bg-muted" />
 
           {/* Date */}
-          <Skeleton className="mt-4 h-3 w-32 rounded bg-gray-200" />
+          <Skeleton className="mt-4 h-3 w-32 rounded bg-muted" />
         </div>
       </div>
     </div>

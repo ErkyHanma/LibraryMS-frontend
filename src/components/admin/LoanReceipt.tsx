@@ -55,17 +55,17 @@ const LoanReceipt = ({
   };
 
   return (
-    <div className="rounded-lg border border-green-200 bg-green-50 p-6 shadow-sm">
-      <div className="flex items-start gap-4 border-b border-green-200 pb-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-green-800">
+    <div className="rounded-lg border border-status-returned/25 bg-status-returned/10 p-6 shadow-sm">
+      <div className="flex items-start gap-4 border-b border-status-returned/25 pb-4">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-status-returned">
           <CheckCircle2 className="h-6 w-6 text-white" />
         </div>
 
         <div>
-          <h2 className="text-lg font-bold text-gray-900">
+          <h2 className="text-lg font-bold text-ink">
             {isReservation ? "Reservation fulfilled" : "Walk-in loan created"}
           </h2>
-          <p className="mt-1 text-sm text-gray-600">
+          <p className="mt-1 text-sm text-muted-foreground">
             {isReservation
               ? "The pickup pass was used and the loan now appears in Borrowed Books."
               : "The walk-in loan now appears in Borrowed Books. No pickup reservation was created or used."}
@@ -74,11 +74,11 @@ const LoanReceipt = ({
       </div>
 
       <div className="mt-6">
-        <p className="text-xs font-medium tracking-wider text-gray-500 uppercase">
+        <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
           Receipt ID
         </p>
         <div className="mt-1 flex items-center gap-2">
-          <code className="min-w-0 flex-1 rounded bg-white p-3 font-mono text-sm break-all text-gray-900">
+          <code className="min-w-0 flex-1 rounded bg-card p-3 font-mono text-sm break-all text-ink">
             {record.receiptId}
           </code>
           <Button
@@ -102,45 +102,45 @@ const LoanReceipt = ({
         />
 
         <div className="min-w-0 flex-1">
-          <h3 className="text-xl font-bold text-gray-900">
+          <h3 className="text-xl font-bold text-ink">
             {record.book.title}
           </h3>
-          <p className="mt-1 text-sm text-gray-500">{record.book.author}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{record.book.author}</p>
 
           <div className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
             <div>
-              <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Borrower
               </p>
-              <p className="mt-1 text-gray-900">
+              <p className="mt-1 text-ink">
                 {record.user.name} {record.user.lastName}
               </p>
-              <p className="font-mono text-gray-500">
+              <p className="font-mono text-muted-foreground">
                 {record.user.universityId}
               </p>
             </div>
 
             <div>
-              <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Processed by
               </p>
-              <p className="mt-1 text-gray-900">{processedByName}</p>
+              <p className="mt-1 text-ink">{processedByName}</p>
             </div>
 
             <div>
-              <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Borrowed
               </p>
-              <p className="mt-1 text-gray-900">
+              <p className="mt-1 text-ink">
                 {formatDate(record.borrowDate)}
               </p>
             </div>
 
             <div>
-              <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Due
               </p>
-              <p className="mt-1 text-gray-900">
+              <p className="mt-1 text-ink">
                 {formatDate(record.dueDate)}
               </p>
             </div>
@@ -148,7 +148,7 @@ const LoanReceipt = ({
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-3 border-t border-green-200 pt-4">
+      <div className="mt-6 flex flex-wrap gap-3 border-t border-status-returned/25 pt-4">
         <Button type="button" onClick={onCheckoutAnother}>
           Check out another
         </Button>

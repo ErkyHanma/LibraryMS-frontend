@@ -42,7 +42,7 @@ const BorrowedBooksActionCell = ({
       >
         <button
           disabled={isReturned}
-          className={`flex items-center justify-center gap-1 rounded-full bg-green-50 px-2 py-1.5 font-medium text-green-700 transition duration-100 hover:bg-green-100 ${isReturned ? "opacity-50 hover:bg-green-100" : "cursor-pointer"} `}
+          className={`flex items-center justify-center gap-1 rounded-full bg-status-returned/10 px-2 py-1.5 font-medium text-status-returned transition duration-100 hover:bg-status-returned/15 ${isReturned ? "opacity-50 hover:bg-status-returned/15" : "cursor-pointer"} `}
         >
           <Tooltip>
             <TooltipTrigger asChild>
@@ -50,7 +50,7 @@ const BorrowedBooksActionCell = ({
                 <CheckCircle className="size-5" />
               </span>
             </TooltipTrigger>
-            <TooltipContent className="border-2 border-gray-300 bg-gray-100 font-medium text-gray-700">
+            <TooltipContent className="border-2 border-border bg-muted font-medium text-ink">
               <p>
                 {isReturned ? "Book already returned" : "Mark book as returned"}
               </p>

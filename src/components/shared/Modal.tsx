@@ -41,7 +41,7 @@ const Modal = ({ open, onClose, onApply, children }: ModalProps) => {
 
   return (
     <div
-      className={`fixed inset-0 flex flex-col items-center justify-between space-y-8 bg-white p-8 transition-all duration-300 ease-out lg:invisible ${
+      className={`fixed inset-0 flex flex-col items-center justify-between space-y-8 bg-card p-8 transition-all duration-300 ease-out lg:invisible ${
         open ? "visible translate-y-0" : "invisible translate-y-full"
       }`}
     >

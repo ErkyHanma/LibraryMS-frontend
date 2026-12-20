@@ -75,7 +75,7 @@ const BookDetails = () => {
                 />
               </Suspense>
             ) : (
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-muted-foreground">
                 No similar books available
               </p>
             )}

@@ -81,7 +81,7 @@ const RoleCell = ({ userId, userRole, userStatus }: RoleCellProps) => {
         <button
           className={`${
             userRole.toUpperCase() === "ADMIN"
-              ? "bg-pink-50 text-pink-700"
+              ? "bg-marigold/20 text-ink"
               : "bg-primary/10 text-primary"
           } cursor-pointer rounded-2xl px-2.5 py-0.5 text-sm font-medium transition-all hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50`}
           disabled={isDisabled}
@@ -102,11 +102,11 @@ const RoleCell = ({ userId, userRole, userStatus }: RoleCellProps) => {
             onSelect={(e) => e.preventDefault()}
             className="flex cursor-pointer justify-between p-2"
           >
-            <span className="bg-primary/10 text-primary rounded-2xl px-2.5 py-0.5 text-sm font-medium">
+            <span className="bg-muted text-ink rounded-2xl px-2.5 py-0.5 text-sm font-medium">
               User
             </span>
             {userRole.toUpperCase() === "USER" && (
-              <Check className="text-primary h-4 w-4" />
+              <Check className="text-ink h-4 w-4" />
             )}
           </DropdownMenuItem>
         </DialogWrapper>
@@ -123,11 +123,11 @@ const RoleCell = ({ userId, userRole, userStatus }: RoleCellProps) => {
             onSelect={(e) => e.preventDefault()}
             className="flex cursor-pointer justify-between p-2"
           >
-            <span className="rounded-2xl bg-pink-50 px-2.5 py-0.5 text-sm font-medium text-pink-700">
+            <span className="bg-marigold/20 text-ink rounded-2xl px-2.5 py-0.5 text-sm font-medium">
               Admin
             </span>
             {userRole.toUpperCase() === "ADMIN" && (
-              <Check className="h-4 w-4 text-pink-700" />
+              <Check className="text-ink h-4 w-4" />
             )}
           </DropdownMenuItem>
         </DialogWrapper>
@@ -143,11 +143,11 @@ const RoleCell = ({ userId, userRole, userStatus }: RoleCellProps) => {
             onSelect={(e) => e.preventDefault()}
             className="flex cursor-pointer justify-between p-2"
           >
-            <span className="rounded-2xl bg-amber-50 px-2.5 py-0.5 text-sm font-medium text-amber-800">
+            <span className="bg-primary/10 text-primary rounded-2xl px-2.5 py-0.5 text-sm font-medium">
               Librarian
             </span>
             {userRole.toUpperCase() === "LIBRARIAN" && (
-              <Check className="h-4 w-4 text-amber-800" />
+              <Check className="text-primary h-4 w-4" />
             )}
           </DropdownMenuItem>
         </DialogWrapper>
