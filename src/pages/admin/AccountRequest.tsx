@@ -46,10 +46,10 @@ const AccountRequest = () => {
       {/* Header Section */}
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-3xl font-semibold text-gray-900">
+          <h1 className="text-3xl font-semibold text-ink">
             Account Requests
           </h1>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-muted-foreground">
             Check all your account requests
           </p>
         </div>

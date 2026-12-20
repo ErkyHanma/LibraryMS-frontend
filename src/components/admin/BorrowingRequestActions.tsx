@@ -108,13 +108,13 @@ const BorrowingRequestActions = ({
 
   if (status === "Pending") {
     return (
-      <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-        <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-          <ClipboardCheck className="h-5 w-5 text-gray-600" />
-          <h2 className="text-lg font-bold text-gray-900">Decision</h2>
+      <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
+        <div className="mb-6 flex items-center gap-3 border-b border-border pb-4">
+          <ClipboardCheck className="h-5 w-5 text-muted-foreground" />
+          <h2 className="text-lg font-bold text-ink">Decision</h2>
         </div>
 
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-muted-foreground">
           Approve this request to create a pickup pass, or reject it with an
           optional reason.
         </p>
@@ -130,7 +130,7 @@ const BorrowingRequestActions = ({
           >
             <Button
               disabled={isApproving}
-              className="bg-green-800 text-white hover:bg-green-700"
+              className="bg-status-returned text-white hover:bg-status-returned/90"
             >
               Approve request
             </Button>
@@ -148,8 +148,8 @@ const BorrowingRequestActions = ({
         <Dialog open={isRejectOpen} onOpenChange={setIsRejectOpen}>
           <DialogContent className="sm:max-w-100">
             <DialogHeader className="flex flex-col items-center gap-4">
-              <div className="flex h-22 w-22 items-center justify-center rounded-full bg-red-700/25">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-700">
+              <div className="flex h-22 w-22 items-center justify-center rounded-full bg-destructive/25">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-destructive">
                   <CircleAlert className="size-8 text-white" />
                 </div>
               </div>
@@ -170,15 +170,15 @@ const BorrowingRequestActions = ({
                 value={rejectionReason}
                 onChange={(e) => setRejectionReason(e.target.value)}
                 placeholder="Optional reason for rejection"
-                className="max-h-60 min-h-32 resize-none border border-gray-300 bg-white text-sm"
+                className="max-h-60 min-h-32 resize-none border border-border bg-card text-sm"
               />
-              <p className="text-right text-xs text-gray-500">
+              <p className="text-right text-xs text-muted-foreground">
                 {rejectionReason.length}/500
               </p>
 
               <Button
                 disabled={isRejecting}
-                className="w-full bg-red-700 text-white hover:bg-red-600"
+                className="bg-destructive hover:bg-destructive/90 w-full text-white"
                 onClick={handleReject}
               >
                 {isRejecting ? "Rejecting..." : "Reject request"}
@@ -197,15 +197,15 @@ const BorrowingRequestActions = ({
 
   if (status === "Approved") {
     return (
-      <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-        <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-          <Ticket className="h-5 w-5 text-gray-600" />
-          <h2 className="text-lg font-bold text-gray-900">Pickup & Checkout</h2>
+      <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
+        <div className="mb-6 flex items-center gap-3 border-b border-border pb-4">
+          <Ticket className="h-5 w-5 text-muted-foreground" />
+          <h2 className="text-lg font-bold text-ink">Pickup & Checkout</h2>
         </div>
 
         {!pickupPass ? (
           <>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               Load the pickup pass before checking out the book.
             </p>
             <Button
@@ -218,12 +218,12 @@ const BorrowingRequestActions = ({
           </>
         ) : (
           <>
-            <div className="rounded-lg bg-gray-50 p-4 text-sm">
-              <p className="font-medium text-gray-700">Pickup pass token</p>
-              <code className="mt-2 block rounded bg-white p-2 font-mono text-xs break-all text-gray-900">
+            <div className="rounded-lg bg-muted/40 p-4 text-sm">
+              <p className="font-medium text-ink">Pickup pass token</p>
+              <code className="mt-2 block rounded bg-card p-2 font-mono text-xs break-all text-ink">
                 {pickupPass.token ?? "Unavailable"}
               </code>
-              <p className="mt-3 text-gray-600">
+              <p className="mt-3 text-muted-foreground">
                 Expires: {formatDate(pickupPass.expiresAt)}
               </p>
             </div>

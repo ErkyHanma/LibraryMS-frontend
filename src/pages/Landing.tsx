@@ -1,8 +1,9 @@
 import PublicHeader from "@/components/shared/PublicHeader";
+import DemoLoading from "@/components/shared/DemoLoading";
+import HeroIllustration from "@/components/shared/HeroIllustration";
 import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
 import { useAuth } from "@/contexts/AuthContext";
-import { ArrowUpRightIcon, BookOpen, Search, User } from "lucide-react";
+import { ArrowRightIcon, ArrowUpRightIcon, Check } from "lucide-react";
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
@@ -20,11 +21,7 @@ const Landing = () => {
   }, [isAuthenticated, isLoggingIn, navigate]);
 
   if (isLoggingIn) {
-    return (
-      <div className="bg-background text-foreground flex h-screen items-center justify-center">
-        <Spinner className="size-15 text-primary" />
-      </div>
-    );
+    return <DemoLoading />;
   }
 
   // Auto-login handler for the demo
@@ -44,94 +41,115 @@ const Landing = () => {
   };
 
   return (
-    <main className="flex min-h-screen w-full flex-col overflow-hidden">
+    <div className="bg-background text-ink flex min-h-svh flex-col overflow-x-clip">
       <PublicHeader />
-      <div className="animate-fade-in w-full p-8 pt-16">
-        <div className="mx-auto mt-6 flex max-w-6xl flex-col md:mt-18 lg:flex-row">
-          <section className="animate-slide-up mt-6 flex flex-1 flex-col items-center space-y-2 md:mt-0 lg:mr-36 lg:items-start">
-            <h1 className="text-center text-5xl font-bold md:text-6xl lg:text-start xl:text-7xl">
-              Empower Your Learning with LibraryMs
-            </h1>
-            <p className="max-w-md text-center lg:text-start">
-              Discover, organize, and access academic resources effortlessly
-              with our comprehensive university library management system.
-            </p>
-            <div className="mt-4 flex justify-center space-x-4 md:items-center lg:justify-start">
-              <Link to="/auth/signup">
-                <Button className="text-md cursor-pointer p-5">
-                  Get Started
-                </Button>
-              </Link>
-              <Button
-                className="text-md cursor-pointer p-5"
-                variant="outline"
-                onClick={handleDemoLogin}
+
+      <main className="flex flex-1 flex-col">
+        {/* Hero */}
+        <section
+          aria-labelledby="hero-heading"
+          className="relative isolate flex flex-1 items-center overflow-hidden"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10"
+          >
+            <div className="bg-marigold/10 absolute top-40 -left-24 size-72 rounded-full blur-3xl" />
+           
+          </div>
+
+          <div className="mx-auto w-full max-w-7xl px-5 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-6 xl:py-8">
+            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-6 xl:gap-10">
+              <div className="relative z-10 text-center lg:text-left">
+                <h1
+                  id="hero-heading"
+                  className="font-display text-ink mt-4 text-[clamp(2.75rem,min(8.5vw,13svh),6.25rem)] leading-[0.9] tracking-[-0.02em] xl:text-[clamp(3rem,min(8.5vw,13svh),7rem)]"
+                >
+                  A better way
+                  <span className="block">
+                    to{" "}
+                    <span className="text-primary relative inline-block whitespace-nowrap italic">
+                      borrow.
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 240 16"
+                        fill="none"
+                        className="text-marigold absolute -bottom-2 left-0 h-3 w-full sm:-bottom-3 sm:h-4"
+                      >
+                        <path
+                          d="M4 11.5C48 3.5 102 2.5 148 6.5C181 9.3 205 9.4 236 5.5"
+                          stroke="currentColor"
+                          strokeWidth="6"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </h1>
+
+                <p
+                  className="landing-rise text-ink/75 mx-auto mt-4 max-w-xl text-lg leading-7 sm:text-xl sm:leading-8 lg:mx-0"
+                  style={{ animationDelay: "100ms" }}
+                >
+                  Search your campus catalog, request what you need, and pick it
+                  up when it’s ready — all in one place.
+                </p>
+
+                <div
+                  className="landing-rise mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start"
+                  style={{ animationDelay: "200ms" }}
+                >
+                  <Button
+                    type="button"
+                    size="lg"
+                    onClick={handleDemoLogin}
+                    className="group bg-ink text-background hover:bg-primary hover:text-primary-foreground focus-visible:ring-ink focus-visible:ring-offset-background shadow-ink/25 h-12 rounded-full px-6 text-base font-medium shadow-lg focus-visible:ring-offset-2"
+                  >
+                    Try the live demo
+                    <ArrowUpRightIcon
+                      aria-hidden="true"
+                      className="size-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                    />
+                  </Button>
+
+                  <Link
+                    to="/auth/signup"
+                    className="group border-ink/20 text-ink hover:border-ink/35 hover:bg-muted focus-visible:ring-ink focus-visible:ring-offset-background inline-flex h-12 items-center justify-center gap-2 rounded-full border px-6 text-base font-medium transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  >
+                    Create an account
+                    <ArrowRightIcon
+                      aria-hidden="true"
+                      className="size-4 motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </div>
+
+                <p
+                  className="landing-rise text-ink/70 mt-4 flex items-center justify-center gap-2 text-sm lg:justify-start"
+                  style={{ animationDelay: "300ms" }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="bg-status-returned/15 text-status-returned flex size-4 items-center justify-center rounded-full"
+                  >
+                    <Check className="size-3" strokeWidth={3} />
+                  </span>
+                  No account needed for the demo.
+                </p>
+              </div>
+
+              {/* Hero illustration */}
+              <div
+                className="landing-rise relative mx-auto w-full max-w-[500px] sm:max-w-[560px] lg:max-w-[min(580px,calc((100svh_-_200px)*1.1))]"
+                style={{ animationDelay: "120ms" }}
               >
-                Try Demo <ArrowUpRightIcon />
-              </Button>
-            </div>
-
-            {/* Features Section */}
-            <div className="hidden grid-cols-3 gap-3 pt-8 lg:grid">
-              <div className="animate-slide-up space-y-3 opacity-0 [animation-delay:200ms]">
-                <BookOpen className="text-primary size-8" />
-                <h3 className="font-bold text-slate-900">Smart Search</h3>
-                <p className="text-sm text-slate-500">
-                  Easily find and borrow books with our intelligent search
-                  system.
-                </p>
-              </div>
-              <div className="animate-slide-up space-y-3 opacity-0 [animation-delay:400ms]">
-                <Search className="text-primary size-8" />
-                <h3 className="font-bold text-slate-900">Recommendations</h3>
-                <p className="text-sm text-slate-500">
-                  Get tailored book suggestions based on your reading
-                  preferences.
-                </p>
-              </div>
-              <div className="animate-slide-up space-y-3 opacity-0 [animation-delay:600ms]">
-                <User className="text-primary size-8" />
-                <h3 className="font-bold text-slate-900">User Dashboard</h3>
-                <p className="text-sm text-slate-500">
-                  Manage your borrowed books and history through an intuitive
-                  interface.
-                </p>
+                <HeroIllustration />
               </div>
             </div>
-          </section>
-
-          {/* Product Showcase Section */}
-          <section className="animate-fade-in relative mt-12 flex flex-1 items-center justify-center opacity-0 [animation-delay:800ms]">
-            {/* Background Glow */}
-            <div className="bg-primary/20 absolute h-75 w-125 rounded-full blur-3xl" />
-
-            {/* Floating Stats */}
-            <div className="absolute -left-10 z-20 hidden flex-col items-center rounded-xl border bg-white p-4 shadow-lg lg:flex xl:top-10">
-              <p className="text-muted-foreground text-xs">Books Available</p>
-              <p className="text-primary text-2xl font-bold">500+</p>
-            </div>
-
-            <div className="absolute -right-10 z-20 hidden flex-col items-center rounded-xl border bg-white p-4 shadow-lg lg:flex xl:bottom-10">
-              <p className="text-muted-foreground text-xs">Active Users</p>
-              <p className="text-primary text-2xl font-bold">100+</p>
-            </div>
-
-            {/* Tablet Mockup */}
-            <div className="relative z-10 overflow-hidden rounded-[2rem] border-12 border-black bg-black shadow-2xl transition-transform duration-300 hover:-translate-y-2 md:mt-0">
-              <div className="absolute top-3 left-1/2 z-20 h-2 w-16 -translate-x-1/2 rounded-full bg-zinc-700" />
-
-              <img
-                src="/images/books_feed.webp"
-                alt="LibraryMS Dashboard"
-                className="h-auto w-162.5 rounded-xl"
-                loading="eager"
-                fetchPriority="high"
-              />
-            </div>
-          </section>
-        </div>
-      </div>
-    </main>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 };
 

@@ -51,7 +51,7 @@ const Profile = () => {
   return (
     <>
       {/* Keep the layout mounted so tab state survives a query error and retry. */}
-      <div className={pageError ? "hidden" : "bg-gray-50"}>
+      <div className={pageError ? "hidden" : "bg-muted/40"}>
         <div className="mx-auto max-w-7xl p-6">
           <div className="flex flex-col gap-6 md:flex-row">
             {/* Left Sidebar - Profile Card */}
@@ -79,31 +79,31 @@ const Profile = () => {
                         icon={<BookOpen className="h-5 w-5" />}
                         value={data.totalBorrowed}
                         label="Total Borrowed"
-                        iconBgColor="bg-blue-100"
-                        iconColor="text-blue-600"
+                        iconBgColor="bg-primary/10"
+                        iconColor="text-primary"
                       />
 
                       <StatCard
                         icon={<Bookmark className="h-5 w-5" />}
                         value={`${data.currentlyActive}/${data.maxAllowedBooks}`}
                         label="Currently Active"
-                        iconBgColor="bg-green-100"
-                        iconColor="text-green-600"
+                        iconBgColor="bg-status-returned/10"
+                        iconColor="text-status-returned"
                       />
 
                       <StatCard
                         icon={<AlertTriangle className="h-5 w-5" />}
                         value={data.overdueBooks}
                         label="Overdue Books"
-                        iconBgColor="bg-orange-100"
-                        iconColor="text-orange-600"
+                        iconBgColor="bg-status-overdue/10"
+                        iconColor="text-status-overdue"
                       />
                     </div>
                   )
                 ))}
 
               {/* Borrowing History Section */}
-              <div className="rounded-lg bg-white shadow-sm">
+              <div className="rounded-lg bg-card shadow-sm">
                 <BorrowedBooksProfileTab
                   userId={userId}
                   isDemo={isDemo}

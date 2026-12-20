@@ -7,10 +7,10 @@ const Footer = () => {
   if (pathname === "/profile") return null;
 
   return (
-    <footer className="bg-primary w-full px-6 pt-16 text-white/70 md:px-16 lg:px-24 xl:px-32">
-      <div className="flex w-full flex-col justify-between gap-10 border-b border-white/10 pb-10 md:flex-row">
+    <footer className="bg-ink text-background/70 w-full px-6 pt-16 md:px-16 lg:px-24 xl:px-32">
+      <div className="border-background/10 flex w-full flex-col justify-between gap-10 border-b pb-10 md:flex-row">
         <div className="md:max-w-96">
-          <Logo route="/" color="text-white" />
+          <Logo route="/" color="text-background" />
           <p className="mt-6 text-sm leading-6">
             LibraryMs is a modern university library management system designed
             to empower learning. Discover, organize, and access academic
@@ -19,17 +19,20 @@ const Footer = () => {
         </div>
         <div className="flex flex-1 items-start gap-20 md:justify-end">
           <div>
-            <h2 className="mb-5 font-semibold text-white">Navigation</h2>
+            <h2 className="text-marigold mb-5 font-semibold">Navigation</h2>
             <ul className="space-y-3 text-sm">
               <li>
-                <Link to="/home" className="transition-colors hover:text-white">
+                <Link
+                  to="/home"
+                  className="hover:text-background transition-colors"
+                >
                   Home
                 </Link>
               </li>
               <li>
                 <Link
                   to="/search"
-                  className="transition-colors hover:text-white"
+                  className="hover:text-background transition-colors"
                 >
                   Search
                 </Link>
@@ -37,7 +40,7 @@ const Footer = () => {
               <li>
                 <Link
                   to="/profile"
-                  className="transition-colors hover:text-white"
+                  className="hover:text-background transition-colors"
                 >
                   Profile
                 </Link>
@@ -45,7 +48,7 @@ const Footer = () => {
             </ul>
           </div>
           <div>
-            <h2 className="mb-5 font-semibold text-white">Get in touch</h2>
+            <h2 className="text-marigold mb-5 font-semibold">Get in touch</h2>
             <div className="space-y-3 text-sm">
               <p>+1-809-302-0207</p>
               <p>yenzel.bt@gmail.com</p>
@@ -53,7 +56,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
-      <p className="py-8 text-center text-xs md:text-sm">
+      <p className="text-background/55 py-8 text-center text-xs md:text-sm">
         Copyright {new Date().getFullYear()} © LibraryMs. All Rights Reserved.
       </p>
     </footer>

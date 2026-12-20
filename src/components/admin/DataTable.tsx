@@ -58,14 +58,14 @@ export function DataTable<
     <Table containerClassName="overflow-visible">
       <TableHeader>
         {table.getHeaderGroups().map((headerGroup) => (
-          <TableRow key={headerGroup.id} className="bg-gray-100">
+          <TableRow key={headerGroup.id} className="bg-muted">
             {headerGroup.headers.map((header) => {
               if (header.column.id === "id") return null;
 
               return (
                 <TableHead
                   key={header.id}
-                  className="mx-4 px-6 py-3.5 text-left text-sm font-semibold tracking-tight text-gray-700"
+                  className="mx-4 px-6 py-3.5 text-left text-sm font-semibold tracking-tight text-ink"
                 >
                   <span
                     className={cn("", {
@@ -99,7 +99,7 @@ export function DataTable<
             <TableRow
               key={row.id}
               data-state={row.getIsSelected() && "selected"}
-              className={`cursor-pointer border-b border-gray-100 transition-colors hover:bg-gray-50/50 ${row.getIsSelected() ? "bg-blue-50/50" : ""} ${index % 2 === 0 ? "bg-white" : "bg-gray-50/30"} `}
+              className={`cursor-pointer border-b border-border transition-colors hover:bg-muted/50 ${row.getIsSelected() ? "bg-primary/10" : ""} ${index % 2 === 0 ? "bg-card" : "bg-muted/30"} `}
             >
               {row.getVisibleCells().map((cell) => {
                 if (cell.column.id === "id") return null;
@@ -107,7 +107,7 @@ export function DataTable<
                 return (
                   <TableCell
                     key={cell.id}
-                    className="px-6 py-3 align-middle text-sm text-gray-900"
+                    className="px-6 py-3 align-middle text-sm text-ink"
                   >
                     <div
                       className={cn("max-w-60 truncate", {
@@ -135,13 +135,13 @@ export function DataTable<
         ) : (
           <TableRow>
             <TableCell colSpan={columns.length} className="h-40 text-center">
-              <div className="flex flex-col items-center justify-center gap-3 text-gray-500">
-                <FileX className="h-10 w-10 text-gray-300" />
+              <div className="flex flex-col items-center justify-center gap-3 text-muted-foreground">
+                <FileX className="h-10 w-10 text-muted-foreground/60" />
                 <div>
-                  <p className="text-sm font-medium text-gray-900">
+                  <p className="text-sm font-medium text-ink">
                     No results found
                   </p>
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     {type === "Books"
                       ? "Try creating your first book"
                       : type === "Users"

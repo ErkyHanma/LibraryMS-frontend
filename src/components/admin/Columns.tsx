@@ -44,7 +44,7 @@ export const usersColumns: ColumnDef<TableUser>[] = [
           />
           <div className="flex flex-col">
             <h5 className="font-semibold">{name + " " + lastName}</h5>
-            <p className="text-sm text-gray-400">{email}</p>
+            <p className="text-sm text-muted-foreground">{email}</p>
           </div>
         </div>
       );
@@ -86,25 +86,25 @@ export const usersColumns: ColumnDef<TableUser>[] = [
         { bg: string; text: string; label: string }
       > = {
         APPROVED: {
-          bg: "bg-green-100",
-          text: "text-green-700",
+          bg: "bg-status-returned/10",
+          text: "text-status-returned",
           label: "Approved",
         },
         BLOCKED: {
-          bg: "bg-red-100",
-          text: "text-red-700",
+          bg: "bg-destructive/10",
+          text: "text-destructive",
           label: "Blocked",
         },
         PENDING: {
-          bg: "bg-yellow-100",
-          text: "text-yellow-700",
+          bg: "bg-marigold/20",
+          text: "text-ink",
           label: "Pending",
         },
       };
 
       const config = statusConfig[status] ?? {
-        bg: "bg-gray-100",
-        text: "text-gray-700",
+        bg: "bg-muted",
+        text: "text-ink",
         label: status,
       };
 
@@ -180,7 +180,7 @@ export const booksColumns: ColumnDef<Book>[] = [
       return (
         <a
           href={`/admin/books/${bookId}`}
-          className="flex cursor-pointer gap-4 rounded-md bg-gray-200 px-3 py-1 transition duration-100 hover:bg-gray-300"
+          className="flex cursor-pointer gap-4 rounded-md bg-muted px-3 py-1 transition duration-100 hover:bg-border"
         >
           View
         </a>
@@ -228,7 +228,7 @@ export const borrowedBooksColumns: ColumnDef<BorrowRecord>[] = [
           />
           <div className="flex flex-col">
             <h5 className="font-semibold">{name + " " + lastName}</h5>
-            <p className="text-sm text-gray-400">{universityId}</p>
+            <p className="text-sm text-muted-foreground">{universityId}</p>
           </div>
         </div>
       );
@@ -300,7 +300,7 @@ export const borrowingRequestsColumns: ColumnDef<BorrowingRequestDto>[] = [
       const book = row.original.book;
 
       return (
-        <h5 className={book ? "truncate font-semibold" : "text-gray-400"}>
+        <h5 className={book ? "truncate font-semibold" : "text-muted-foreground"}>
           {book?.title ?? "Unknown book"}
         </h5>
       );
@@ -312,7 +312,7 @@ export const borrowingRequestsColumns: ColumnDef<BorrowingRequestDto>[] = [
       const user = row.original.user;
 
       if (!user) {
-        return <span className="text-gray-400">Unknown user</span>;
+        return <span className="text-muted-foreground">Unknown user</span>;
       }
 
       return (
@@ -322,7 +322,7 @@ export const borrowingRequestsColumns: ColumnDef<BorrowingRequestDto>[] = [
           />
           <div className="flex flex-col">
             <h5 className="font-semibold">{`${user.name} ${user.lastName}`}</h5>
-            <p className="text-sm text-gray-400">{user.universityId}</p>
+            <p className="text-sm text-muted-foreground">{user.universityId}</p>
           </div>
         </div>
       );
@@ -388,7 +388,7 @@ export const accountRequestsColumns: ColumnDef<AccountRequest>[] = [
           />
           <div className="flex flex-col">
             <h5 className="font-semibold">{name + " " + lastName}</h5>
-            <p className="text-sm text-gray-400">{email}</p>
+            <p className="text-sm text-muted-foreground">{email}</p>
           </div>
         </div>
       );

@@ -54,8 +54,8 @@ const UserActionCell = ({
         disabled={isDisabled}
         className={clsx(
           "flex items-center justify-center gap-4 rounded-full p-1.5 transition duration-100",
-          !isDisabled && ["cursor-pointer hover:scale-105 hover:bg-green-100"],
-          isDisabled && "cursor-not-allowed bg-gray-100 opacity-60",
+          !isDisabled && ["cursor-pointer hover:scale-105 hover:bg-status-returned/10"],
+          isDisabled && "cursor-not-allowed bg-muted opacity-60",
         )}
       >
         <Tooltip>
@@ -64,12 +64,12 @@ const UserActionCell = ({
               <UserCheck
                 className={clsx(
                   "size-5",
-                  isDisabled ? "text-gray-400" : "text-green-500",
+                  isDisabled ? "text-muted-foreground" : "text-status-returned",
                 )}
               />
             </span>
           </TooltipTrigger>
-          <TooltipContent className="border-2 border-gray-300 bg-gray-100 font-medium text-gray-700">
+          <TooltipContent className="border-2 border-border bg-muted font-medium text-ink">
             <p>
               {isSelfAction
                 ? "You cannot change your own status"
@@ -94,8 +94,8 @@ const UserActionCell = ({
         disabled={isDisabled}
         className={clsx(
           "flex items-center justify-center gap-4 rounded-full p-1.5 transition duration-100",
-          !isDisabled && ["cursor-pointer hover:scale-105 hover:bg-red-100"],
-          isDisabled && "cursor-not-allowed bg-gray-100 opacity-60",
+          !isDisabled && ["cursor-pointer hover:scale-105 hover:bg-destructive/10"],
+          isDisabled && "cursor-not-allowed bg-muted opacity-60",
         )}
       >
         <Tooltip>
@@ -104,12 +104,12 @@ const UserActionCell = ({
               <Ban
                 className={clsx(
                   "size-5",
-                  isDisabled ? "text-gray-400" : "text-red-500",
+                  isDisabled ? "text-muted-foreground" : "text-destructive",
                 )}
               />
             </span>
           </TooltipTrigger>
-          <TooltipContent className="border-2 border-gray-300 bg-gray-100 font-medium text-gray-700">
+          <TooltipContent className="border-2 border-border bg-muted font-medium text-ink">
             <p>
               {isSelfAction
                 ? "You cannot change your own status"

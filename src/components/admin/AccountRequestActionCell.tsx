@@ -70,7 +70,7 @@ const AccountRequestActionCell = ({
       >
         <button
           disabled={isPending}
-          className="flex cursor-pointer items-center justify-center gap-1 rounded-full bg-green-100 p-2 font-medium text-green-700 transition duration-100 hover:bg-green-50"
+          className="flex cursor-pointer items-center justify-center gap-1 rounded-full bg-status-returned/10 p-2 font-medium text-status-returned transition duration-100 hover:bg-status-returned/15"
         >
           <Tooltip>
             <TooltipTrigger asChild>
@@ -78,7 +78,7 @@ const AccountRequestActionCell = ({
                 <Check className="size-5" />
               </span>
             </TooltipTrigger>
-            <TooltipContent className="border-2 border-gray-300 bg-gray-100 font-medium text-gray-700">
+            <TooltipContent className="border-2 border-border bg-muted font-medium text-ink">
               <p>Approve</p>
             </TooltipContent>
           </Tooltip>
@@ -89,7 +89,7 @@ const AccountRequestActionCell = ({
         <DialogTrigger asChild>
           <button
             disabled={isPending}
-            className="flex cursor-pointer items-center justify-center gap-1 rounded-full bg-red-100 p-2 font-medium text-red-700 transition duration-100 hover:bg-red-50"
+            className="flex cursor-pointer items-center justify-center gap-1 rounded-full bg-destructive/10 p-2 font-medium text-destructive transition duration-100 hover:bg-destructive/5"
           >
             <Tooltip>
               <TooltipTrigger asChild>
@@ -97,7 +97,7 @@ const AccountRequestActionCell = ({
                   <X className="size-5" />
                 </span>
               </TooltipTrigger>
-              <TooltipContent className="border-2 border-gray-300 bg-gray-100 font-medium text-gray-700">
+              <TooltipContent className="border-2 border-border bg-muted font-medium text-ink">
                 <p>Reject</p>
               </TooltipContent>
             </Tooltip>
@@ -105,8 +105,8 @@ const AccountRequestActionCell = ({
         </DialogTrigger>
         <DialogContent className="sm:max-w-100">
           <DialogHeader className="flex flex-col items-center gap-4">
-            <div className="flex h-22 w-22 items-center justify-center rounded-full bg-red-700/25">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-700">
+            <div className="flex h-22 w-22 items-center justify-center rounded-full bg-destructive/25">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-destructive">
                 <CircleAlert className="size-8 text-white" />
               </div>
             </div>
@@ -123,13 +123,13 @@ const AccountRequestActionCell = ({
               rows={8}
               onChange={(e) => setRejectionReason(e.target.value)}
               placeholder="Send an optional reason for rejection"
-              className="mb-8 max-h-60 min-h-32 resize-none rounded-sm border border-gray-300 bg-white text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0"
+              className="mb-8 max-h-60 min-h-32 resize-none rounded-sm border border-border bg-card text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0"
               id="rejectionReason"
             />
 
             <Button
               disabled={isPending}
-              className="w-full bg-red-700 text-white hover:bg-red-600"
+              className="bg-destructive hover:bg-destructive/90 w-full text-white"
               onClick={() => handleStatusChange("REJECTED", rejectionReason)}
             >
               {isPending ? "Sending decision" : "Reject & Send decision"}
@@ -146,7 +146,7 @@ const AccountRequestActionCell = ({
   ) : (
     <a
       href={`/admin/account-requests/${accountRequestId}`}
-      className="flex cursor-pointer gap-4 rounded-md bg-gray-200 px-3 py-1 transition duration-100 hover:bg-gray-300"
+      className="flex cursor-pointer gap-4 rounded-md bg-muted px-3 py-1 transition duration-100 hover:bg-border"
     >
       View
     </a>

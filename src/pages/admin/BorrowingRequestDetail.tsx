@@ -65,10 +65,10 @@ const BorrowingRequestDetail = () => {
 
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">
+            <h1 className="text-3xl font-bold text-ink">
               Request #{borrowingRequestId}
             </h1>
-            <p className="mt-2 flex items-center gap-2 text-sm text-gray-500">
+            <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
               <Calendar className="h-4 w-4" />
               Requested {formatDate(requestedAt)}
             </p>
@@ -86,10 +86,10 @@ const BorrowingRequestDetail = () => {
 
         <div className="mt-8 flex flex-col gap-6">
           <div className="flex flex-col gap-6 lg:flex-row">
-            <div className="min-w-0 rounded-lg border border-gray-200 bg-white p-6 shadow-sm lg:flex-2">
-              <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-                <BookOpen className="h-6 w-6 text-gray-600" />
-                <h2 className="text-lg font-bold text-gray-900">
+            <div className="min-w-0 rounded-lg border border-border bg-card p-6 shadow-sm lg:flex-2">
+              <div className="mb-6 flex items-center gap-3 border-b border-border pb-4">
+                <BookOpen className="h-6 w-6 text-muted-foreground" />
+                <h2 className="text-lg font-bold text-ink">
                   Book Information
                 </h2>
               </div>
@@ -103,11 +103,11 @@ const BorrowingRequestDetail = () => {
                   />
 
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold text-gray-900">
+                    <h3 className="text-xl font-bold text-ink">
                       {book.title}
                     </h3>
-                    <p className="mt-1 text-sm text-gray-500">{book.author}</p>
-                    <p className="mt-2 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted-foreground">{book.author}</p>
+                    <p className="mt-2 text-sm text-muted-foreground">
                       {book.categories
                         .map((category) => category.name)
                         .join(", ")}
@@ -115,30 +115,30 @@ const BorrowingRequestDetail = () => {
 
                     <div className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
                       <div>
-                        <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                        <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                           Pages
                         </p>
-                        <p className="mt-1 text-gray-900">{book.pages}</p>
+                        <p className="mt-1 text-ink">{book.pages}</p>
                       </div>
                       <div>
-                        <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                        <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                           Published
                         </p>
-                        <p className="mt-1 text-gray-900">
+                        <p className="mt-1 text-ink">
                           {formatDate(book.publishDate)}
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                        <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                           Total Copies
                         </p>
-                        <p className="mt-1 text-gray-900">{book.totalCopies}</p>
+                        <p className="mt-1 text-ink">{book.totalCopies}</p>
                       </div>
                       <div>
-                        <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                        <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                           Available Copies
                         </p>
-                        <p className="mt-1 text-gray-900">
+                        <p className="mt-1 text-ink">
                           {book.availableCopies}
                         </p>
                       </div>
@@ -146,26 +146,26 @@ const BorrowingRequestDetail = () => {
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted-foreground">
                   Book details are unavailable.
                 </p>
               )}
 
               {book && (
-                <div className="mt-6 grid gap-6 border-t border-gray-100 pt-6 text-sm md:grid-cols-2">
+                <div className="mt-6 grid gap-6 border-t border-border pt-6 text-sm md:grid-cols-2">
                   <div>
-                    <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                    <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                       Description
                     </p>
-                    <p className="mt-2 leading-relaxed text-gray-700">
+                    <p className="mt-2 leading-relaxed text-ink">
                       {book.description}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                    <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                       Summary
                     </p>
-                    <p className="mt-2 leading-relaxed text-gray-700">
+                    <p className="mt-2 leading-relaxed text-ink">
                       {book.summary}
                     </p>
                   </div>
@@ -174,17 +174,17 @@ const BorrowingRequestDetail = () => {
             </div>
 
             <div className="flex min-w-0 flex-col gap-6 lg:flex-1">
-              <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-                <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-                  <IdCard className="h-6 w-6 text-gray-600" />
-                  <h2 className="text-lg font-bold text-gray-900">
+              <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
+                <div className="mb-6 flex items-center gap-3 border-b border-border pb-4">
+                  <IdCard className="h-6 w-6 text-muted-foreground" />
+                  <h2 className="text-lg font-bold text-ink">
                     Requester Information
                   </h2>
                 </div>
 
                 {user ? (
                   <div className="space-y-5">
-                    <div className="flex items-center gap-4 border-b border-gray-50 pb-4">
+                    <div className="flex items-center gap-4 border-b border-border pb-4">
                       <UserAvatar
                         width={56}
                         height={56}
@@ -192,10 +192,10 @@ const BorrowingRequestDetail = () => {
                         fullname={`${user.name} ${user.lastName}`}
                       />
                       <div>
-                        <p className="text-base font-semibold text-gray-900">
+                        <p className="text-base font-semibold text-ink">
                           {user.name} {user.lastName}
                         </p>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-muted-foreground">
                           {user.universityId}
                         </p>
                       </div>
@@ -203,12 +203,12 @@ const BorrowingRequestDetail = () => {
 
                     <div className="flex gap-5">
                       <div className="flex items-start gap-3">
-                        <User className="mt-1 h-5 w-5 text-gray-400" />
+                        <User className="mt-1 h-5 w-5 text-muted-foreground" />
                         <div className="flex flex-col">
-                          <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                             University ID
                           </p>
-                          <p className="mt-1 font-mono text-gray-900">
+                          <p className="mt-1 font-mono text-ink">
                             {user.universityId}
                           </p>
                         </div>
@@ -216,51 +216,51 @@ const BorrowingRequestDetail = () => {
                     </div>
                   </div>
                 ) : (
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-muted-foreground">
                     Requester details are unavailable.
                   </p>
                 )}
               </div>
 
               {rejectionReason && (
-                <div className="rounded-lg border border-red-200 bg-red-50 p-6 shadow-sm">
+                <div className="rounded-lg border border-destructive/25 bg-destructive/5 p-6 shadow-sm">
                   <div className="mb-4 flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red-100">
-                      <span className="text-sm font-bold text-red-600">!</span>
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-destructive/10">
+                      <span className="text-sm font-bold text-destructive">!</span>
                     </div>
-                    <h2 className="text-lg font-bold text-red-900">
+                    <h2 className="text-lg font-bold text-destructive">
                       Rejection Reason
                     </h2>
                   </div>
-                  <p className="text-sm leading-relaxed text-red-800">
+                  <p className="text-sm leading-relaxed text-destructive">
                     {rejectionReason}
                   </p>
                 </div>
               )}
 
-              <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-                <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-                  <Shield className="h-5 w-5 text-gray-600" />
-                  <h2 className="text-lg font-bold text-gray-900">
+              <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
+                <div className="mb-6 flex items-center gap-3 border-b border-border pb-4">
+                  <Shield className="h-5 w-5 text-muted-foreground" />
+                  <h2 className="text-lg font-bold text-ink">
                     Request Details
                   </h2>
                 </div>
 
                 <div className="space-y-5 text-sm">
                   <div>
-                    <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                    <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                       Request ID
                     </p>
-                    <p className="mt-1 font-mono font-bold text-gray-900">
+                    <p className="mt-1 font-mono font-bold text-ink">
                       #{borrowingRequestId}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                    <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                       Requested On
                     </p>
-                    <p className="mt-1 text-gray-900">
+                    <p className="mt-1 text-ink">
                       {formatDate(requestedAt)} at {formatDateTime(requestedAt)}
                     </p>
                   </div>
@@ -268,10 +268,10 @@ const BorrowingRequestDetail = () => {
                   {reviewedAt && (
                     <>
                       <div>
-                        <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                        <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                           Reviewed On
                         </p>
-                        <p className="mt-1 text-gray-900">
+                        <p className="mt-1 text-ink">
                           {formatDate(reviewedAt)} at{" "}
                           {formatDateTime(reviewedAt)}
                         </p>
@@ -279,10 +279,10 @@ const BorrowingRequestDetail = () => {
 
                       {reviewedBy && (
                         <div>
-                          <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                          <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                             Reviewed By
                           </p>
-                          <p className="mt-1 text-gray-900">
+                          <p className="mt-1 text-ink">
                             {reviewedBy.name} {reviewedBy.lastName}
                           </p>
                         </div>
@@ -292,10 +292,10 @@ const BorrowingRequestDetail = () => {
 
                   {pickupExpiresAt && (
                     <div>
-                      <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                      <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                         Pickup Deadline
                       </p>
-                      <p className="mt-1 text-gray-900">
+                      <p className="mt-1 text-ink">
                         {formatDate(pickupExpiresAt)}
                       </p>
                     </div>
@@ -303,10 +303,10 @@ const BorrowingRequestDetail = () => {
 
                   {cancelledAt && (
                     <div>
-                      <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+                      <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                         Cancelled On
                       </p>
-                      <p className="mt-1 text-gray-900">
+                      <p className="mt-1 text-ink">
                         {formatDate(cancelledAt)} at{" "}
                         {formatDateTime(cancelledAt)}
                       </p>

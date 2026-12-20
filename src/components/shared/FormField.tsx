@@ -37,7 +37,7 @@ export const FormField = <TFieldValues extends FieldValues>({
       <div className="relative">
         <Input
           className={cn(
-            "rounded-sm border border-gray-300 bg-white text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0",
+            "rounded-sm border border-border bg-card text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0",
             isPassword && "pr-10",
           )}
           placeholder={placeholder ?? ""}
@@ -53,7 +53,7 @@ export const FormField = <TFieldValues extends FieldValues>({
             aria-label={showPassword ? "Hide password" : "Show password"}
             aria-pressed={showPassword}
             aria-controls={id}
-            className="focus-visible:outline-primary absolute inset-y-0 right-0 flex w-10 cursor-pointer items-center justify-center text-gray-500 transition-colors hover:text-gray-900 focus-visible:outline-2 focus-visible:-outline-offset-2"
+            className="focus-visible:outline-primary absolute inset-y-0 right-0 flex w-10 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2"
           >
             {showPassword ? (
               <EyeOff className="size-4" />
@@ -64,7 +64,7 @@ export const FormField = <TFieldValues extends FieldValues>({
         )}
       </div>
       {error?.message && (
-        <p className="text-sm text-red-500">{error.message}</p>
+        <p className="text-sm text-destructive">{error.message}</p>
       )}
     </div>
   );

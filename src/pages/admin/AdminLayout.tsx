@@ -43,7 +43,7 @@ const AdminLayout = () => {
   }
 
   return (
-    <div className="bg-primary/5 flex min-h-screen w-full">
+    <div className="bg-muted/30 flex min-h-screen w-full">
       <Sidebar />
 
       <main className="min-h-screen w-full min-w-0 md:pl-80">

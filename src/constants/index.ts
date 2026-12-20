@@ -19,19 +19,19 @@ export const BORROWED_BOOK_STATUS_STYLES: Record<
   { bg: string; text: string }
 > = {
   BORROWED: {
-    bg: "bg-status-active",
+    bg: "bg-status-active/10",
     text: "text-status-active",
   },
   RETURNED: {
-    bg: "bg-status-returned",
+    bg: "bg-status-returned/10",
     text: "text-status-returned",
   },
   OVERDUE: {
-    bg: "bg-status-overdue",
+    bg: "bg-status-overdue/10",
     text: "text-status-overdue",
   },
   "LATE RETURN": {
-    bg: "bg-status-lateReturn",
+    bg: "bg-status-lateReturn/10",
     text: "text-status-lateReturn",
   },
 };
@@ -41,16 +41,16 @@ export const ACCOUNT_REQUEST_STATUS_STYLES: Record<
   { bg: string; text: string }
 > = {
   PENDING: {
-    bg: "bg-gray-100",
-    text: "text-gray-700",
+    bg: "bg-marigold/20",
+    text: "text-ink",
   },
   APPROVED: {
-    bg: "bg-green-100",
-    text: "text-green-700",
+    bg: "bg-status-returned/10",
+    text: "text-status-returned",
   },
   REJECTED: {
-    bg: "bg-red-100",
-    text: "text-red-700",
+    bg: "bg-destructive/10",
+    text: "text-destructive",
   },
 };
 
@@ -59,27 +59,27 @@ export const BORROWING_REQUEST_STATUS_STYLES: Record<
   { bg: string; text: string }
 > = {
   Pending: {
-    bg: "bg-amber-100",
-    text: "text-amber-700",
+    bg: "bg-marigold/20",
+    text: "text-ink",
   },
   Approved: {
-    bg: "bg-green-100",
-    text: "text-green-700",
+    bg: "bg-status-returned/10",
+    text: "text-status-returned",
   },
   Rejected: {
-    bg: "bg-red-100",
-    text: "text-red-700",
+    bg: "bg-destructive/10",
+    text: "text-destructive",
   },
   Cancelled: {
-    bg: "bg-gray-100",
-    text: "text-gray-700",
+    bg: "bg-muted",
+    text: "text-ink",
   },
   Expired: {
-    bg: "bg-orange-100",
-    text: "text-orange-700",
+    bg: "bg-marigold/20",
+    text: "text-ink",
   },
   Fulfilled: {
-    bg: "bg-blue-100",
-    text: "text-blue-700",
+    bg: "bg-primary/10",
+    text: "text-primary",
   },
 };

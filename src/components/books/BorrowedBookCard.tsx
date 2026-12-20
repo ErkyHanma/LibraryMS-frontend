@@ -4,7 +4,7 @@ import { Calendar } from "lucide-react";
 
 const BorrowedBookCard = ({ book }: { book: BorrowRecord }) => {
   return (
-    <div className="px-6 py-4 transition-colors hover:bg-gray-50">
+    <div className="px-6 py-4 transition-colors hover:bg-muted/40">
       <div className="flex items-start gap-4">
         <img
           src={book.book.coverUrl}
@@ -14,18 +14,18 @@ const BorrowedBookCard = ({ book }: { book: BorrowRecord }) => {
         <div className="relative flex-1">
           <div className="flex items-start justify-between">
             <div>
-              <h4 className="font-semibold text-gray-900">{book.book.title}</h4>
-              <p className="mt-1 text-sm text-gray-500">
+              <h4 className="font-semibold text-ink">{book.book.title}</h4>
+              <p className="mt-1 text-sm text-muted-foreground">
                 {book.book.author} • {book.book.categories[0].name}
               </p>
-              <div className="mt-3 flex items-center gap-4 text-sm text-gray-600">
+              <div className="mt-3 flex items-center gap-4 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1">
                   <Calendar className="h-4 w-4" />
                   Borrowed: {formatDate(book.createdAt)}
                 </span>
                 {getBorrowStatus(book) === "RETURNED" ? (
-                  <span className="flex items-center gap-1 text-green-600">
-                    <div className="flex h-3 w-3 items-center justify-center rounded-full bg-green-500">
+                  <span className="flex items-center gap-1 text-status-returned">
+                    <div className="flex h-3 w-3 items-center justify-center rounded-full bg-status-returned">
                       <svg
                         fill="currentColor"
                         className="h-3 w-3 text-white"
@@ -42,7 +42,7 @@ const BorrowedBookCard = ({ book }: { book: BorrowRecord }) => {
                   </span>
                 ) : getBorrowStatus(book) === "LATE RETURN" ? (
                   <span className="text-status-lateReturn flex items-center gap-1">
-                    <div className="flex h-3 w-3 items-center justify-center rounded-full bg-pink-500">
+                    <div className="flex h-3 w-3 items-center justify-center rounded-full bg-status-lateReturn">
                       <svg
                         fill="currentColor"
                         className="h-3 w-3 text-white"
@@ -69,19 +69,19 @@ const BorrowedBookCard = ({ book }: { book: BorrowRecord }) => {
             </div>
             <div className="flex flex-col items-center gap-2">
               {getBorrowStatus(book) === "RETURNED" ? (
-                <span className="bg-status-returned text-status-returned rounded px-3 py-1 text-xs font-medium">
+                <span className="bg-status-returned/15 text-status-returned rounded px-3 py-1 text-xs font-medium">
                   Returned
                 </span>
               ) : getBorrowStatus(book) === "OVERDUE" ? (
-                <span className="bg-status-overdue text-status-overdue rounded px-3 py-1 text-xs font-medium">
+                <span className="bg-status-overdue/15 text-status-overdue rounded px-3 py-1 text-xs font-medium">
                   Overdue
                 </span>
               ) : getBorrowStatus(book) === "LATE RETURN" ? (
-                <span className="bg-status-lateReturn text-status-lateReturn rounded px-3 py-1 text-center text-xs font-medium">
+                <span className="bg-status-lateReturn/15 text-status-lateReturn rounded px-3 py-1 text-center text-xs font-medium">
                   Late Return
                 </span>
               ) : (
-                <span className="bg-status-active text-status-active rounded px-3 py-1 text-xs font-medium">
+                <span className="bg-status-active/10 text-status-active rounded px-3 py-1 text-xs font-medium">
                   Borrowed
                 </span>
               )}

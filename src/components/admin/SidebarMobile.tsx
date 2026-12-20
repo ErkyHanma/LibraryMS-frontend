@@ -35,7 +35,7 @@ const SidebarMobile = ({ isOpen, onToggle }: SidebarMobileProps) => {
 
   return (
     <div
-      className={`fixed top-0 z-50 block w-full px-6 py-4 shadow-sm md:hidden ${
+      className={`text-ink fixed top-0 z-50 block w-full px-6 py-4 shadow-sm md:hidden ${
         !isOpen && "glassmorphism"
       }`}
     >
@@ -53,7 +53,7 @@ const SidebarMobile = ({ isOpen, onToggle }: SidebarMobileProps) => {
           aria-label={isOpen ? "Close menu" : "Open menu"}
         >
           {isOpen ? (
-            <X className="mr-3 h-7 w-7 text-white" />
+            <X className="text-background mr-3 h-7 w-7" />
           ) : (
             <Menu className="h-6 w-6" />
           )}

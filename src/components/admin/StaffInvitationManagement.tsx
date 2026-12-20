@@ -39,10 +39,10 @@ function formatTimestamp(value: string) {
 }
 
 function getStatusStyle(status: StaffInvitation["status"]) {
-  if (status === "Accepted") return "bg-green-100 text-green-700";
-  if (status === "Revoked") return "bg-gray-100 text-gray-700";
-  if (status === "Expired") return "bg-red-100 text-red-700";
-  return "bg-amber-100 text-amber-800";
+  if (status === "Accepted") return "bg-status-returned/10 text-status-returned";
+  if (status === "Revoked") return "bg-muted text-ink";
+  if (status === "Expired") return "bg-destructive/10 text-destructive";
+  return "bg-marigold/20 text-ink";
 }
 
 const StaffInvitationManagement = () => {
@@ -91,11 +91,11 @@ const StaffInvitationManagement = () => {
   }
 
   return (
-    <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+    <section className="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900">Staff invitations</h2>
-          <p className="text-sm text-gray-600">
+          <h2 className="text-xl font-semibold text-ink">Staff invitations</h2>
+          <p className="text-sm text-muted-foreground">
             Setup links expire after 72 hours. Resending replaces the previous link.
           </p>
         </div>
@@ -130,7 +130,7 @@ const StaffInvitationManagement = () => {
                     {...register("name")}
                   />
                   {errors.name?.message && (
-                    <p id="staff-name-error" aria-live="polite" className="text-sm text-red-700">
+                    <p id="staff-name-error" aria-live="polite" className="text-sm text-destructive">
                       {errors.name.message}
                     </p>
                   )}
@@ -148,7 +148,7 @@ const StaffInvitationManagement = () => {
                     {...register("lastName")}
                   />
                   {errors.lastName?.message && (
-                    <p id="staff-last-name-error" aria-live="polite" className="text-sm text-red-700">
+                    <p id="staff-last-name-error" aria-live="polite" className="text-sm text-destructive">
                       {errors.lastName.message}
                     </p>
                   )}
@@ -168,7 +168,7 @@ const StaffInvitationManagement = () => {
                   {...register("email")}
                 />
                 {errors.email?.message && (
-                  <p id="staff-email-error" aria-live="polite" className="text-sm text-red-700">
+                  <p id="staff-email-error" aria-live="polite" className="text-sm text-destructive">
                     {errors.email.message}
                   </p>
                 )}
@@ -187,7 +187,7 @@ const StaffInvitationManagement = () => {
                   {...register("universityId")}
                 />
                 {errors.universityId?.message && (
-                  <p id="staff-id-error" aria-live="polite" className="text-sm text-red-700">
+                  <p id="staff-id-error" aria-live="polite" className="text-sm text-destructive">
                     {errors.universityId.message}
                   </p>
                 )}
@@ -203,23 +203,23 @@ const StaffInvitationManagement = () => {
         </Dialog>
       </div>
 
-      {isLoading && <p className="text-sm text-gray-500">Loading invitations…</p>}
+      {isLoading && <p className="text-sm text-muted-foreground">Loading invitations…</p>}
       {isError && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-destructive">
           Staff invitations could not be loaded.
         </p>
       )}
 
       {!isLoading && !isError && (
         <div
-          className="max-w-full overflow-auto rounded-lg border border-gray-200"
+          className="max-w-full overflow-auto rounded-lg border border-border"
           role="region"
           aria-label="Staff invitations"
           tabIndex={0}
         >
           <table className="w-full min-w-[760px] text-left text-sm">
             <caption className="sr-only">Staff invitations and their current status</caption>
-            <thead className="bg-gray-50 text-xs font-semibold tracking-wide text-gray-600 uppercase">
+            <thead className="bg-muted/40 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
               <tr>
                 <th scope="col" className="px-4 py-3">Staff member</th>
                 <th scope="col" className="px-4 py-3">University ID</th>
@@ -228,7 +228,7 @@ const StaffInvitationManagement = () => {
                 <th scope="col" className="px-4 py-3">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-border">
               {invitations.map((invitation) => {
                 let canManage = false;
                 let canRevoke = false;
@@ -250,10 +250,10 @@ const StaffInvitationManagement = () => {
                 return (
                   <tr key={invitation.id}>
                     <td className="px-4 py-3">
-                      <p className="font-medium text-gray-900">
+                      <p className="font-medium text-ink">
                         {invitation.name} {invitation.lastName}
                       </p>
-                      <p className="text-xs text-gray-500">{invitation.email}</p>
+                      <p className="text-xs text-muted-foreground">{invitation.email}</p>
                     </td>
                     <td className="px-4 py-3">{invitation.universityId}</td>
                     <td className="px-4 py-3">
@@ -290,7 +290,7 @@ const StaffInvitationManagement = () => {
                           )}
                         </div>
                       ) : (
-                        <span className="text-gray-400">—</span>
+                        <span className="text-muted-foreground">—</span>
                       )}
                     </td>
                   </tr>
@@ -298,7 +298,7 @@ const StaffInvitationManagement = () => {
               })}
               {invitations.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-gray-500">
+                  <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">
                     No staff invitations yet.
                   </td>
                 </tr>
@@ -307,7 +307,7 @@ const StaffInvitationManagement = () => {
           </table>
         </div>
       )}
-      <p className="text-xs text-gray-500">Invitation and expiration times use your device’s local timezone.</p>
+      <p className="text-xs text-muted-foreground">Invitation and expiration times use your device’s local timezone.</p>
     </section>
   );
 };

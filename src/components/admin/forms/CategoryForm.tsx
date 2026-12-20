@@ -94,8 +94,8 @@ const CategoryForm = ({ type, children, category }: CategoryFormProps) => {
 
   const isCreateMode = type === "CREATE";
   const Icon = isCreateMode ? FolderPlus : FolderEdit;
-  const iconBgColor = isCreateMode ? "bg-primary/25" : "bg-blue-500/25";
-  const iconColor = isCreateMode ? "bg-primary" : "bg-blue-500";
+  const iconBgColor = isCreateMode ? "bg-primary/10" : "bg-marigold/20";
+  const iconColor = isCreateMode ? "bg-primary" : "bg-ink";
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -153,7 +153,7 @@ const CategoryForm = ({ type, children, category }: CategoryFormProps) => {
             </DialogClose>
             <Button
               type="submit"
-              className={`flex-1 ${isCreateMode ? "bg-primary hover:bg-primary/90" : "bg-blue-600 hover:bg-blue-700"} text-white`}
+              className="hover:bg-ink flex-1 bg-primary text-white"
               disabled={isPending}
             >
               {isPending

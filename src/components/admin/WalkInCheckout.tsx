@@ -130,14 +130,14 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
   };
 
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-      <div className="mb-6 flex items-center gap-3 border-b border-gray-100 pb-4">
-        <UserRound className="h-5 w-5 text-gray-600" />
+    <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
+      <div className="mb-6 flex items-center gap-3 border-b border-border pb-4">
+        <UserRound className="h-5 w-5 text-muted-foreground" />
         <div>
-          <h2 className="text-lg font-bold text-gray-900">
+          <h2 className="text-lg font-bold text-ink">
             Walk-in checkout
           </h2>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-muted-foreground">
             For a member at the counter without an approved pickup reservation.
           </p>
         </div>
@@ -179,7 +179,7 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
             />
             <ComboboxContent>
               {memberQuery.isFetching ? (
-                <div className="p-3 text-sm text-gray-500">Searching...</div>
+                <div className="p-3 text-sm text-muted-foreground">Searching...</div>
               ) : (
                 <ComboboxEmpty>No approved members found.</ComboboxEmpty>
               )}
@@ -190,7 +190,7 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
                       <span className="truncate font-medium">
                         {member.name} {member.lastName}
                       </span>
-                      <span className="truncate text-xs text-gray-500">
+                      <span className="truncate text-xs text-muted-foreground">
                           {member.universityId}
                           {"email" in member && member.email ? ` · ${member.email}` : ""}
                       </span>
@@ -202,11 +202,11 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
           </Combobox>
 
           {selectedMember && (
-            <div className="mt-2 rounded-md bg-gray-50 p-3 text-sm">
-              <p className="font-medium text-gray-900">
+            <div className="mt-2 rounded-md bg-muted/40 p-3 text-sm">
+              <p className="font-medium text-ink">
                 {selectedMember.name} {selectedMember.lastName}
               </p>
-              <p className="text-gray-500">
+              <p className="text-muted-foreground">
                 {selectedMember.universityId}
                 {"email" in selectedMember && selectedMember.email
                   ? ` · ${selectedMember.email}`
@@ -243,7 +243,7 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
             />
             <ComboboxContent>
               {bookQuery.isFetching ? (
-                <div className="p-3 text-sm text-gray-500">Searching...</div>
+                <div className="p-3 text-sm text-muted-foreground">Searching...</div>
               ) : (
                 <ComboboxEmpty>No available books found.</ComboboxEmpty>
               )}
@@ -252,7 +252,7 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
                   <ComboboxItem key={book.bookId} value={book}>
                     <div className="flex min-w-0 flex-col">
                       <span className="truncate font-medium">{book.title}</span>
-                      <span className="truncate text-xs text-gray-500">
+                      <span className="truncate text-xs text-muted-foreground">
                         {book.author} · {book.availableCopies} available
                       </span>
                     </div>
@@ -263,53 +263,53 @@ const WalkInCheckout = ({ onSuccess }: WalkInCheckoutProps) => {
           </Combobox>
 
           {selectedBook && (
-            <div className="mt-2 rounded-md bg-gray-50 p-3 text-sm">
-              <p className="font-medium text-gray-900">{selectedBook.title}</p>
-              <p className="text-gray-500">
+            <div className="mt-2 rounded-md bg-muted/40 p-3 text-sm">
+              <p className="font-medium text-ink">{selectedBook.title}</p>
+              <p className="text-muted-foreground">
                 {selectedBook.author} · {selectedBook.availableCopies} available
               </p>
             </div>
           )}
         </div>
 
-        <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+        <div className="rounded-lg border border-border bg-muted/40 p-4">
           <div className="grid gap-4 text-sm sm:grid-cols-2">
             <div>
-              <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Loan date
               </p>
-              <p className="mt-1 flex items-center gap-2 text-gray-900">
-                <CalendarDays className="h-4 w-4 text-gray-400" />
+              <p className="mt-1 flex items-center gap-2 text-ink">
+                <CalendarDays className="h-4 w-4 text-muted-foreground" />
                 {formatDate(today)}
               </p>
             </div>
 
             <div>
-              <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Due date
               </p>
-              <p className="mt-1 flex items-center gap-2 text-gray-900">
-                <CalendarDays className="h-4 w-4 text-gray-400" />
+              <p className="mt-1 flex items-center gap-2 text-ink">
+                <CalendarDays className="h-4 w-4 text-muted-foreground" />
                 {formatDate(dueDate)}
               </p>
             </div>
 
             <div>
-              <p className="text-xs font-medium tracking-wider text-gray-400 uppercase">
+              <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Processed by
               </p>
-              <p className="mt-1 text-gray-900">{staffName}</p>
+              <p className="mt-1 text-ink">{staffName}</p>
             </div>
           </div>
 
-          <p className="mt-4 text-xs text-gray-500">
+          <p className="mt-4 text-xs text-muted-foreground">
             This creates a walk-in loan. No pickup reservation will be created
             or used.
           </p>
         </div>
 
         {error && (
-          <p role="alert" className="text-sm text-red-700">
+          <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
         )}

@@ -67,7 +67,7 @@ const SignUp = () => {
 
   return (
     <>
-      <p className="mb-3 text-sm text-gray-400">
+      <p className="mb-3 text-sm text-muted-foreground">
         Please complete all fields to gain access to the library
       </p>
       <form
@@ -131,7 +131,7 @@ const SignUp = () => {
       </form>
 
       <div className="mt-6 w-full text-center">
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-muted-foreground">
           Have an account already?{" "}
           <Link
             to={"/auth/login"}

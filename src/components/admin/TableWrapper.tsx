@@ -198,7 +198,7 @@ const TableWrapper = <
   });
 
   return (
-    <div className="w-full space-y-6 rounded-xl bg-linear-to-br from-gray-50 to-white px-6 pt-6 pb-4 shadow-lg">
+    <div className="w-full space-y-6 rounded-xl border border-ink/10 bg-card px-6 pt-6 pb-4 shadow-lg">
       <div className="mb-4 flex w-full items-center justify-between">
         <h1 className="text-2xl font-medium">{PAGE_TITLES[type]}</h1>
 
@@ -237,7 +237,7 @@ const TableWrapper = <
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-lg border border-border bg-card shadow-sm">
         <div
           className="thin-scrollbar max-h-96 overflow-auto lg:max-h-105 xl:max-h-112"
           role="region"

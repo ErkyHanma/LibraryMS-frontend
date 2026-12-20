@@ -165,11 +165,11 @@ const BookForm = ({ type = "CREATE", book }: BookFormProps) => {
       <div className="flex flex-col gap-2">
         <Label htmlFor="categories">Categories</Label>
         {isFetching ? (
-          <div className="p-4 text-center text-sm text-gray-500">
+          <div className="p-4 text-center text-sm text-muted-foreground">
             Loading categories...
           </div>
         ) : categoryOptions.length === 0 ? (
-          <div className="p-4 text-center text-sm text-gray-500">
+          <div className="p-4 text-center text-sm text-muted-foreground">
             No categories available
           </div>
         ) : (
@@ -212,12 +212,12 @@ const BookForm = ({ type = "CREATE", book }: BookFormProps) => {
               return category ? (
                 <span
                   key={categoryId}
-                  className="relative rounded bg-gray-200 px-2 py-1 text-sm"
+                  className="relative rounded bg-muted px-2 py-1 text-sm"
                 >
                   {category.name}
                   <button
                     type="button"
-                    className="ml-1 cursor-pointer rounded-full px-1.5 hover:bg-gray-300"
+                    className="ml-1 cursor-pointer rounded-full px-1.5 hover:bg-border"
                     onClick={() =>
                       setCategoryList((prev) =>
                         prev.filter((id) => id !== categoryId),
@@ -263,7 +263,7 @@ const BookForm = ({ type = "CREATE", book }: BookFormProps) => {
               "group relative flex cursor-pointer overflow-hidden rounded-lg border-2 transition-all",
               previewUrl || book?.coverUrl
                 ? "border-primary/50 bg-primary/5"
-                : "hover:border-primary/50 hover:bg-primary/5 border-gray-300 bg-gray-50",
+                : "hover:border-primary/50 hover:bg-primary/5 border-border bg-muted/40",
             )}
           >
             {previewUrl || book?.coverUrl ? (
@@ -275,7 +275,7 @@ const BookForm = ({ type = "CREATE", book }: BookFormProps) => {
                   alt="Book cover preview"
                 />
                 {/* Overlay on hover */}
-                <div className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 transition-opacity group-hover:opacity-100">
+                <div className="absolute inset-0 flex items-center justify-center bg-ink/60 opacity-0 transition-opacity group-hover:opacity-100">
                   <div className="text-center text-white">
                     <Image className="mx-auto mb-2 h-8 w-8" />
                     <p className="text-sm font-medium">Change cover image</p>
@@ -292,20 +292,20 @@ const BookForm = ({ type = "CREATE", book }: BookFormProps) => {
                   <Image className="text-primary h-8 w-8" />
                 </div>
                 <div className="text-center">
-                  <p className="text-sm font-medium text-gray-700">
+                  <p className="text-sm font-medium text-ink">
                     Upload book cover
                   </p>
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-muted-foreground">
                     Click to browse or drag and drop
                   </p>
                 </div>
-                <p className="text-xs text-gray-400">PNG, JPG up to 5MB</p>
+                <p className="text-xs text-muted-foreground">PNG, JPG up to 5MB</p>
               </div>
             )}
           </label>
         </div>
         {errors.coverFile && (
-          <p className="text-sm text-red-500">{errors.coverFile.message}</p>
+          <p className="text-sm text-destructive">{errors.coverFile.message}</p>
         )}
       </div>
 
@@ -338,14 +338,14 @@ const BookForm = ({ type = "CREATE", book }: BookFormProps) => {
       <div className="flex flex-col gap-2">
         <Label htmlFor="summary">Book Summary</Label>
         <Textarea
-          className="max-h-60 min-h-32 resize-none rounded-sm border border-gray-300 bg-white text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0"
+          className="max-h-60 min-h-32 resize-none rounded-sm border border-border bg-card text-sm transition-all focus-within:ring-0 focus-within:outline-0 focus:border-transparent focus:ring-0"
           placeholder="Write a compelling summary that captures the essence of your book..."
           id="summary"
           rows={4}
           {...register("summary")}
         />
         {errors.summary && (
-          <p className="text-sm text-red-500">{errors.summary.message}</p>
+          <p className="text-sm text-destructive">{errors.summary.message}</p>
         )}
       </div>
 

@@ -117,12 +117,12 @@ const ScanPickupPassDialog = ({
             className="mt-2 h-12 font-mono"
           />
 
-          <p className="mt-2 text-xs text-gray-500">
+          <p className="mt-2 text-xs text-muted-foreground">
             A scanner's Enter key submits immediately.
           </p>
 
           {error && (
-            <p role="alert" className="mt-4 text-sm text-red-700">
+            <p role="alert" className="mt-4 text-sm text-destructive">
               {error}
             </p>
           )}

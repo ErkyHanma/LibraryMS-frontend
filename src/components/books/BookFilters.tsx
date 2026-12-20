@@ -20,7 +20,7 @@ const BookFilters = ({
   const { data: popularCategories, isFetching } = useGetPopularCategories(9);
 
   return (
-    <section className="sticky top-20 hidden max-h-120 w-full max-w-90 rounded-lg bg-white p-5 shadow-md lg:block">
+    <section className="sticky top-20 hidden max-h-120 w-full max-w-90 rounded-lg bg-card p-5 shadow-md lg:block">
       <div className="mb-4 flex items-center justify-between">
         <div className="flex gap-1">
           <svg
@@ -41,7 +41,7 @@ const BookFilters = ({
         </div>
         <button
           onClick={() => resetAllFilters()}
-          className="cursor-pointer text-sm text-gray-400 duration-75 hover:text-gray-300"
+          className="cursor-pointer text-sm text-muted-foreground duration-75 hover:text-muted-foreground/60"
         >
           RESET
         </button>
@@ -69,7 +69,7 @@ const BookFilters = ({
         </div>
       </div>
 
-      <div className="my-4 ml-4 flex h-px w-[90%] bg-gray-200 px-8"></div>
+      <div className="my-4 ml-4 flex h-px w-[90%] bg-muted px-8"></div>
 
       {/*Category Filters*/}
       <div className="flex flex-col space-y-1.5">
@@ -81,7 +81,7 @@ const BookFilters = ({
             {Array.from({ length: 5 }).map((_, i) => (
               <div
                 key={i}
-                className="h-5 w-[80%] animate-pulse rounded bg-gray-100"
+                className="h-5 w-[80%] animate-pulse rounded bg-muted"
               />
             ))}
           </div>

@@ -25,7 +25,7 @@ const MainLayout = () => {
   return (
     <>
       <Header />
-      <div className="min-h-screen w-full bg-gray-50 pt-16">
+      <div className="bg-muted/30 min-h-screen w-full pt-16">
         {isDemo && <DemoBanner />}
         <Outlet />
       </div>

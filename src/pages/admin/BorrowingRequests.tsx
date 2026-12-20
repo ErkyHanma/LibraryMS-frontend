@@ -54,10 +54,10 @@ const BorrowingRequests = () => {
     <div className="min-h-screen w-full pt-20 pb-4 md:pt-4">
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-3xl font-semibold text-gray-900">
+          <h1 className="text-3xl font-semibold text-ink">
             Borrowing Requests
           </h1>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-muted-foreground">
             Review and manage borrowing requests
           </p>
         </div>

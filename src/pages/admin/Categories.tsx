@@ -36,8 +36,8 @@ const Categories = () => {
       {/* Header Section */}
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="text-3xl font-semibold text-gray-900">Categories</h1>
-          <p className="text-sm text-gray-600">Check all categories</p>
+          <h1 className="text-3xl font-semibold text-ink">Categories</h1>
+          <p className="text-sm text-muted-foreground">Check all categories</p>
         </div>
         <SearchInput
           placeholder="Search categories by name"

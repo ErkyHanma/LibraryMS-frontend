@@ -1,10 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @layer components {
   .form-btn {
-    @apply bg-primary cursor-pointer rounded-sm py-5 text-white;
+    @apply bg-primary cursor-pointer rounded-sm py-5 text-primary-foreground;
   }
 }
 
@@ -126,8 +126,11 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  --color-primary: #25388c;
+  --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-ink: var(--ink);
+  --color-marigold: var(--marigold);
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -174,8 +177,18 @@
 
   --animate-fade-in: fade-in 1s ease-out forwards;
   --animate-slide-up: slide-up 1s ease-out forwards;
+  --animate-loading-progress: loading-progress 1.4s ease-in-out infinite;
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes loading-progress {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
 
   @keyframes accordion-down {
     from {
@@ -195,12 +208,6 @@
     }
   }
 
-  /* Status Colors - Background*/
-  --background-color-status-active: #eef2ff;
-  --background-color-status-returned: #dcfce7;
-  --background-color-status-lateReturn: #fdf2f8;
-  --background-color-status-overdue: #fef2f2;
-
   /* Status Colors - Text */
   --color-status-active: #1447e6;
   --color-status-returned: oklch(52.7% 0.154 150.069);
@@ -211,13 +218,15 @@
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: #1b2350;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: #1b2350;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --popover-foreground: #1b2350;
+  --primary: #25388c;
+  --primary-foreground: #ffffff;
+  --ink: #1b2350;
+  --marigold: #e8a93a;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -227,7 +236,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --ring: #25388c;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -275,4 +284,27 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* Landing page motion and decorative helpers */
+.landing-dots {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes landing-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .landing-rise {
+    animation: landing-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }

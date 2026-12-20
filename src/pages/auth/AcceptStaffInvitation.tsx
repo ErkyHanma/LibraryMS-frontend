@@ -73,17 +73,17 @@ const AcceptStaffInvitation = () => {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-10">
-      <section className="w-full max-w-lg rounded-xl bg-white p-6 shadow-sm sm:p-8">
+    <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-10">
+      <section className="w-full max-w-lg rounded-xl bg-card p-6 shadow-sm sm:p-8">
         <img className="mb-4 h-auto w-14" src="/images/Logo.png" alt="LibraryMS" />
-        <h1 className="text-2xl font-semibold text-gray-900">Set up your staff account</h1>
+        <h1 className="text-2xl font-semibold text-ink">Set up your staff account</h1>
 
         {!token ? (
           <div className="mt-4 space-y-4">
-            <p role="alert" className="text-sm text-red-700">
+            <p role="alert" className="text-sm text-destructive">
               This invitation link is missing or has already been removed from the address bar.
             </p>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               Ask an administrator to send you a new invitation.
             </p>
             <Link className="text-primary font-medium underline" to="/auth/login">
@@ -92,7 +92,7 @@ const AcceptStaffInvitation = () => {
           </div>
         ) : isAccepted ? (
           <div className="mt-4 space-y-4">
-            <p role="status" className="text-sm text-green-800">
+            <p role="status" className="text-sm text-status-returned">
               Your Librarian account is active. Sign in with the invited email address.
             </p>
             {user ? (
@@ -113,7 +113,7 @@ const AcceptStaffInvitation = () => {
           </div>
         ) : (
           <>
-            <p className="mb-5 mt-2 text-sm text-gray-600">
+            <p className="mb-5 mt-2 text-sm text-muted-foreground">
               Choose a password to activate your Librarian account.
             </p>
             <form
@@ -141,11 +141,11 @@ const AcceptStaffInvitation = () => {
                   }
                   {...register("password")}
                 />
-                <p id="password-help" className="text-xs text-gray-500">
+                <p id="password-help" className="text-xs text-muted-foreground">
                   Use 8 or more characters with uppercase, lowercase, a number, and a symbol.
                 </p>
                 {errors.password?.message && (
-                  <p id="password-error" aria-live="polite" className="text-sm text-red-700">
+                  <p id="password-error" aria-live="polite" className="text-sm text-destructive">
                     {errors.password.message}
                   </p>
                 )}
@@ -163,14 +163,14 @@ const AcceptStaffInvitation = () => {
                   {...register("confirmPassword")}
                 />
                 {errors.confirmPassword?.message && (
-                  <p id="confirm-password-error" aria-live="polite" className="text-sm text-red-700">
+                  <p id="confirm-password-error" aria-live="polite" className="text-sm text-destructive">
                     {errors.confirmPassword.message}
                   </p>
                 )}
               </div>
 
               {serverError && (
-                <p role="alert" className="text-sm text-red-700">
+                <p role="alert" className="text-sm text-destructive">
                   {serverError}
                 </p>
               )}

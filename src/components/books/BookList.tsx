@@ -34,14 +34,14 @@ const BookList = ({ title, books }: BookList) => {
           to={"/search"}
           className="flex flex-col items-center justify-center gap-3 sm:hidden"
         >
-          <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gray-200 transition-colors hover:bg-gray-300">
+          <div className="flex h-24 w-24 items-center justify-center rounded-full bg-muted transition-colors hover:bg-border">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
               strokeWidth="2"
               stroke="currentColor"
-              className="h-6 w-6 text-gray-700"
+              className="h-6 w-6 text-ink"
             >
               <path
                 strokeLinecap="round"
@@ -50,7 +50,7 @@ const BookList = ({ title, books }: BookList) => {
               />
             </svg>
           </div>
-          <p className="text-xl font-medium text-gray-700">More books</p>
+          <p className="text-xl font-medium text-ink">More books</p>
         </Link>
       </div>
     </section>
